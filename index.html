@@ -6,7 +6,7 @@
 <title>NES Tools</title>
 <script>
 /* Apply the saved theme and language before first paint so there is no flash. */
-try { var __nts = JSON.parse(localStorage.getItem('nes_tools_settings') || '{}'); if (__nts.theme === 'dark') document.documentElement.classList.add('dark'); if (__nts.lang === 'my') document.documentElement.lang = 'my'; } catch (e) {}
+try { var __nts = JSON.parse(localStorage.getItem('nes_tools_settings') || '{}'); if (__nts.theme === 'dark') document.documentElement.classList.add('dark'); if (__nts.lang === 'my') document.documentElement.lang = 'my'; if (__nts.accent && __nts.accent !== 'red') document.documentElement.setAttribute('data-accent', __nts.accent); } catch (e) {}
 </script>
 <meta name="description" content="NES Tools: download manager, media player, fonts studio, PDF viewer and notes. All in your browser.">
 <link rel="icon" type="image/png" href="logo-red-512.png">
@@ -64,6 +64,20 @@ html.dark {
   --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.3);
   --shadow-lg: 0 12px 32px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.4);
 }
+/* Free accent themes: one token override per accent, light and dark.
+   The --red family drives every button, active state, link, and
+   highlight, so one override recolors the whole app. Red is the
+   default and needs no override. Every accent stays readable in both
+   modes: light accents are dark enough for white button text, dark
+   accents are light enough for dark text on soft surfaces. */
+html[data-accent="blue"] { --red: #2563eb; --red-dark: #1e40af; --red-soft: #eff6ff; --red-ring: rgba(37, 99, 235, 0.22); }
+html.dark[data-accent="blue"] { --red: #3b82f6; --red-dark: #2563eb; --red-soft: #17233d; --red-ring: rgba(59, 130, 246, 0.3); }
+html[data-accent="green"] { --red: #15803d; --red-dark: #166534; --red-soft: #f0fdf4; --red-ring: rgba(21, 128, 61, 0.22); }
+html.dark[data-accent="green"] { --red: #22c55e; --red-dark: #16a34a; --red-soft: #12281a; --red-ring: rgba(34, 197, 94, 0.3); }
+html[data-accent="purple"] { --red: #7c3aed; --red-dark: #5b21b6; --red-soft: #f5f3ff; --red-ring: rgba(124, 58, 237, 0.22); }
+html.dark[data-accent="purple"] { --red: #a78bfa; --red-dark: #8b5cf6; --red-soft: #241a38; --red-ring: rgba(167, 139, 250, 0.3); }
+html[data-accent="orange"] { --red: #ea580c; --red-dark: #9a3412; --red-soft: #fff7ed; --red-ring: rgba(234, 88, 12, 0.22); }
+html.dark[data-accent="orange"] { --red: #fb923c; --red-dark: #f97316; --red-soft: #2b1a10; --red-ring: rgba(251, 146, 60, 0.3); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -101,6 +115,31 @@ img, svg { display: block; }
   box-shadow: var(--shadow);
 }
 .brand-tile img { width: 32px; height: 32px; object-fit: contain; }
+.brand-icon { width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; color: var(--red); }
+.brand-icon svg { width: 24px; height: 24px; }
+/* ---------- Patch Notes timeline ---------- */
+.pn-timeline { position: relative; margin-top: 8px; padding-left: 28px; }
+.pn-timeline::before { content: ""; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 1px; background: var(--line-strong); }
+.pn-item { position: relative; padding-bottom: 28px; }
+.pn-item:last-child { padding-bottom: 0; }
+.pn-dot { position: absolute; left: -28px; top: 5px; width: 17px; height: 17px; border-radius: 50%; background: var(--surface); border: 2px solid var(--red); box-shadow: 0 0 0 3px var(--bg); }
+.pn-item.latest .pn-dot { background: var(--red); }
+.pn-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pn-ver { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 99px; background: var(--red-soft); color: var(--red); font-weight: 700; font-size: 14px; line-height: 1.4; }
+.pn-latest { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; line-height: 1.4; }
+html.dark .pn-latest { color: #171a21; }
+.pn-date { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-size: 12px; line-height: 1.4; }
+.pn-list { margin-top: 10px; list-style: none; }
+.pn-list li { position: relative; padding-left: 16px; margin-top: 6px; line-height: 1.55; }
+.pn-list li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+/* ---------- Theme picker (Settings) ---------- */
+.theme-picker { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.theme-opt { display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.theme-opt:hover { border-color: var(--line-strong); }
+.theme-opt.on { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-ring); }
+.theme-swatch { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; }
+.theme-swatch svg { width: 16px; height: 16px; }
+.theme-free { font-size: 11px; font-weight: 700; color: var(--red); background: var(--red-soft); border-radius: 99px; padding: 2px 8px; }
 .brand-name { font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.1; white-space: nowrap; }
 .brand-tag { font-size: 12px; color: var(--muted); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .header-spacer { flex: 1; }
@@ -337,12 +376,9 @@ html.dark .job-error { color: #fca5a5; background: rgba(220,38,38,0.12); border-
 .lofi-btn:active { transform: scale(.94); }
 .lofi-track { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
 
-/* ---------- Footer blocks: Contact us and Buy a coffee ---------- */
-.footer-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto 28px; text-align: left; }
-.footer-block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.footer-block h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
-.footer-block p { color: var(--muted); font-size: 14px; line-height: 1.5; }
-.footer-block .btn { margin-top: 6px; }
+/* ---------- Support: Contact us and Buy a coffee, one view ---------- */
+.support-subhead { font-family: var(--font-head); font-size: 20px; font-weight: 700; line-height: 1.3; margin: 28px 0 0; }
+.support-subhead + .view-desc { margin-top: 4px; }
 
 /* ---------- Donate: Buy a coffee ---------- */
 .view-title-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-md); background: var(--red-soft); color: var(--red); vertical-align: -8px; margin-right: 8px; }
@@ -761,6 +797,19 @@ html.dark .preview-box.checker { background-color: #1f232d; }
   .slash-menu { width: calc(100vw - 32px); max-width: 280px; }
   .pdf-page-input { height: 44px; }
 }
+/* Phones 400px and under: tighten the header so the logo, the tools
+   icon, the name, the language switch and the theme button all fit. */
+@media (max-width: 400px) {
+  .header-inner { padding: 0 12px; gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-tile { width: 36px; height: 36px; }
+  .brand-tile img { width: 28px; height: 28px; }
+  .brand-icon { width: 24px; height: 24px; }
+  .brand-icon svg { width: 20px; height: 20px; }
+  .brand-name { font-size: 17px; }
+  .header-inner .icon-btn { width: 36px; height: 36px; }
+  .header-inner .lang-seg button { padding: 10px; }
+}
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
@@ -826,6 +875,7 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
   <div class="header-inner">
     <a class="brand" href="#home" id="brandLink">
       <span class="brand-tile"><img src="logo-red.png" alt="NES Tools logo"></span>
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
       <span>
         <span class="brand-name">NES Tools</span><br>
         <span class="brand-tag">Download, play and create.</span>
@@ -901,13 +951,6 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
         <p>Learn every tool in a few short steps.</p>
         <p class="tool-do">See how each tool works.</p>
         <a class="btn ghost open-btn" href="#how-to-use">Open guide<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
-      </article>
-      <article class="tool-card">
-        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 10h1a3.5 3.5 0 0 1 0 7h-1"/><path d="M8 2.5c0 1.2 1.2 1.2 1.2 2.4"/><path d="M12.5 2.5c0 1.2 1.2 1.2 1.2 2.4"/></svg></span>
-        <h2>Buy the creator a cup of coffee</h2>
-        <p>Help keep NES Tools free with a cup of coffee.</p>
-        <p class="tool-do">Buy a coffee with KBZPay to support the app.</p>
-        <a class="btn ghost open-btn" href="#donate">Buy a coffee<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
 
@@ -1334,7 +1377,7 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
       <p>These terms are governed by the laws of Myanmar.</p>
       <p>Any dispute about these terms or the app will be handled under the laws of Myanmar.</p>
       <h3>11. Contact</h3>
-      <p>If you have questions about these terms, contact us through the NES Digital Hub store or on the <a href="#contact">Contact us</a> page.</p>
+      <p>If you have questions about these terms, contact us through the NES Digital Hub store or on the <a href="#support">Support</a> page.</p>
       <p>For problems with a purchase from the store, contact the store directly, since store purchases are separate from this app.</p>
     </div>
   </section>
@@ -1437,14 +1480,16 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
-  <section class="view" id="view-contact">
+  <!-- ================= SUPPORT ================= -->
+  <section class="view" id="view-support">
     <div class="view-head">
       <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
-      <h1><span class="view-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg></span>Contact us</h1>
+      <h1>Support</h1>
     </div>
-    <p class="view-desc">Ask us anything, we will get back to you.</p>
+    <p class="view-desc">Questions, or a coffee to keep the app free.</p>
     <div class="card" style="max-width: 560px;">
+      <h3>Contact us</h3>
+      <p class="sub">Ask us anything, we will get back to you.</p>
       <form id="contactForm">
         <label class="lbl" for="contactName">Your name (optional)</label>
         <input class="field" id="contactName" type="text" autocomplete="name">
@@ -1459,14 +1504,7 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
         <p class="note" style="margin-top: 10px;">Email: <a href="mailto:hezlabdev@gmail.com">hezlabdev@gmail.com</a></p>
       </form>
     </div>
-  </section>
-
-  <!-- ================= DONATE: BUY A COFFEE ================= -->
-  <section class="view" id="view-donate">
-    <div class="view-head">
-      <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
-      <h1><span class="view-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 10h1a3.5 3.5 0 0 1 0 7h-1"/><path d="M8 2.5c0 1.2 1.2 1.2 1.2 2.4"/><path d="M12.5 2.5c0 1.2 1.2 1.2 1.2 2.4"/></svg></span>Buy the creator a cup of coffee</h1>
-    </div>
+    <h2 class="support-subhead">Buy the creator a cup of coffee</h2>
     <p class="view-desc">Help keep NES Tools free with a cup of coffee.</p>
     <div class="donate-layout">
       <div class="card donate-qr-card">
@@ -1503,11 +1541,11 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
             <g clip-path="url(#brewClip)">
               <rect class="brew-coffee" x="25" y="45" width="70" height="48" fill="#8b5e34"/>
             </g>
-            <path d="M25 45h70v32a16 16 0 0 1-16 16H41a16 16 0 0 1-16-16z" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M95 52h6a10 10 0 0 1 0 20h-6" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+            <path d="M25 45h70v32a16 16 0 0 1-16 16H41a16 16 0 0 1-16-16z" style="stroke: var(--red)" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M95 52h6a10 10 0 0 1 0 20h-6" style="stroke: var(--red)" stroke-width="4" stroke-linecap="round"/>
             <path class="brew-steam s1" d="M45 34c0-6 6-6 6-12" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
             <path class="brew-steam s2" d="M60 34c0-6 6-6 6-12" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
-            <path d="M20 100h80" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20 100h80" style="stroke: var(--red)" stroke-width="4" stroke-linecap="round"/>
           </svg>
         </div>
         <p class="brew-text">Brewing your cup of coffee...</p>
@@ -1519,8 +1557,8 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
         </div>
         <div class="thanks-check">
           <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
-            <circle class="thanks-circle" cx="40" cy="40" r="34" stroke="#dc2626" stroke-width="5" stroke-linecap="round" pathLength="100"/>
-            <path class="thanks-tick" d="M26 41l10 10 18-20" stroke="#dc2626" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+            <circle class="thanks-circle" cx="40" cy="40" r="34" style="stroke: var(--red)" stroke-width="5" stroke-linecap="round" pathLength="100"/>
+            <path class="thanks-tick" d="M26 41l10 10 18-20" style="stroke: var(--red)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
           </svg>
         </div>
         <h3 class="thanks-title">Thanks for the coffee</h3>
@@ -1537,27 +1575,39 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
     </div>
   </section>
 
+  <!-- ================= PATCH NOTES ================= -->
+  <section class="view" id="view-patchnotes">
+    <div class="view-head">
+      <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
+      <h1>Patch Notes</h1>
+    </div>
+    <p class="view-desc">Every version of NES Tools, newest first.</p>
+    <div id="patchNotesList"></div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="view" id="view-settings">
+    <div class="view-head">
+      <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
+      <h1>Settings</h1>
+    </div>
+    <p class="view-desc">Make NES Tools yours.</p>
+    <div class="card" style="max-width: 680px;">
+      <h3>App theme</h3>
+      <p class="sub">Pick an accent color for the whole app. Every theme is free.</p>
+      <div class="theme-picker" id="themePicker"></div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
-  <div class="footer-blocks">
-    <div class="footer-block">
-      <h3>Contact us</h3>
-      <p>Ask us anything, we will get back to you.</p>
-      <a class="btn" href="https://t.me/henzofflimits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg>Message us on Telegram</a>
-    </div>
-    <div class="footer-block">
-      <h3>Buy the creator a cup of coffee</h3>
-      <p>Help keep NES Tools free with a cup of coffee.</p>
-      <a class="btn" href="#donate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 10h1a3.5 3.5 0 0 1 0 7h-1"/><path d="M8 2.5c0 1.2 1.2 1.2 1.2 2.4"/><path d="M12.5 2.5c0 1.2 1.2 1.2 1.2 2.4"/></svg>Buy a coffee</a>
-    </div>
-  </div>
   <p>NES Tools runs fully in your browser. Files you download or open stay on your device.</p>
   <p class="version-line" id="footerVersion" data-no-i18n></p>
   <p class="credit-line"><span class="credit-tile"><img src="hez-lab-logo.png" alt="HEZ Lab logo"></span>Developed by HEZ Lab</p>
   <p class="support-line">Support: <a href="mailto:hezlabdev@gmail.com">hezlabdev@gmail.com</a></p>
   <p style="margin-top:8px;">
-    <a href="#how-to-use">How to use</a> &middot; <a href="#contact">Contact us</a> &middot; <a href="#donate">Buy a coffee</a> &middot; <a href="#" id="whatsNewLink">What's New</a> &middot; <a href="#terms">Terms and Conditions</a> &middot; <a href="#cookies">Cookie Policy</a> &middot; <a href="https://nes-digital-hub.vercel.app" target="_blank" rel="noopener">Support us at NES Digital Hub</a>
+    <a href="#how-to-use">How to use</a> &middot; <a href="#support">Support</a> &middot; <a href="#" id="whatsNewLink">What's New</a> &middot; <a href="#patchnotes">Patch Notes</a> &middot; <a href="#settings">Settings</a> &middot; <a href="#terms">Terms and Conditions</a> &middot; <a href="#cookies">Cookie Policy</a> &middot; <a href="https://nes-digital-hub.vercel.app" target="_blank" rel="noopener">Support us at NES Digital Hub</a>
   </p>
 </footer>
 
@@ -1640,10 +1690,10 @@ const Core = (() => {
    - App: the startup wiring. Calls each module's init, then Core.
    ================================================================ */
 /* Version rule: bump the version on every deployment. Patch number for fixes, minor number for new features. */
-const APP_VERSION = '1.1.1';
+const APP_VERSION = '1.1.2';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
-const MAINTENANCE = false;
+const MAINTENANCE = true;
 /* Rule for future updates: add a new WHATS_NEW entry and bump APP_VERSION, the dialog appears by itself after the update. */
 const WHATS_NEW = {
   '1.1.0': [
@@ -1660,7 +1710,21 @@ const WHATS_NEW = {
     'PDF Viewer fixed: pages now show in the main view, not just in the thumbnails.',
     'Media Player fixed: audio files now play with the proper audio controls and show their length.',
     'Maintenance screen now shows a countdown timer while the app updates.'
+  ],
+  '1.1.2': [
+    'Media Player fixed: files picked from the Files app now show up in the playlist, even when the phone does not tell the app what kind of file they are.',
+    'Files that are not audio or video now show a message naming the file instead of disappearing silently.',
+    'New red tools icon beside the logo.',
+    'Patch Notes page added: the full version history on a timeline, newest first.',
+    'Free accent themes in Settings: Red, Blue, Green, Purple, and Orange.',
+    'Contact us and Buy a coffee now live together on one Support page instead of repeating on every page.'
   ]
+};
+/* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
+const PATCH_DATES = {
+  '1.1.0': '9 Dec 2026',
+  '1.1.1': '9 Dec 2026',
+  '1.1.2': '10 Dec 2026'
 };
 function renderWhatsNew(versions) {
   const body = $('#wnBody');
@@ -1684,6 +1748,24 @@ function closeWhatsNew() {
   if (m) m.classList.add('hidden');
   settings.lastSeenVersion = APP_VERSION;
   saveSettingsNow();
+}
+/* Patch Notes: the full version history, newest first, driven by the
+   same WHATS_NEW data as the What's New dialog. A vertical timeline:
+   a hairline line, one dot per version, a version badge pill, a Latest
+   tag on the newest version only, a date chip, and dot-marked bullets. */
+function renderPatchNotes() {
+  const el = $('#patchNotesList');
+  if (!el) return;
+  const vers = Object.keys(WHATS_NEW).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+  el.innerHTML = '<div class="pn-timeline">' + vers.map((v, i) =>
+    '<article class="pn-item' + (i === 0 ? ' latest' : '') + '">' +
+    '<span class="pn-dot" aria-hidden="true"></span>' +
+    '<div class="pn-head"><span class="pn-ver">v' + esc(v) + '</span>' +
+    (i === 0 ? '<span class="pn-latest">' + esc(t('Latest')) + '</span>' : '') +
+    '<span class="pn-date">' + esc(PATCH_DATES[v] || '') + '</span></div>' +
+    '<ul class="pn-list">' + (WHATS_NEW[v] || []).map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' +
+    '</article>'
+  ).join('') + '</div>';
 }
 function maybeShowWhatsNew() {
   if (settings.lastSeenVersion !== APP_VERSION && WHATS_NEW[APP_VERSION]) {
@@ -1749,7 +1831,7 @@ function debounce(fn, ms) { let t = null; return function () { const a = argumen
 /* ---------------- Settings (one key) ---------------- */
 const SETTINGS_KEY = 'nes_tools_settings';
 const DEFAULT_SETTINGS = {
-  theme: 'light', lang: 'en', dlConcurrency: 3, lastSeenVersion: '',
+  theme: 'light', lang: 'en', accent: 'red', dlConcurrency: 3, lastSeenVersion: '',
   termsAccepted: false, termsVersion: '', termsDate: '',
   playerVolume: 1, playerSpeed: 1, pdfZoom: 1,
   fonts: { family: 'Anton', size: 64, bold: false, italic: false, color: '#dc2626', bgOn: true, bg: '#ffffff', align: 'center', spacing: 0, leading: 120, text: 'Make it beautiful' },
@@ -2109,7 +2191,24 @@ const I18N_MY = {
   'Developed by HEZ Lab': 'HEZ Lab မှ ဖန်တီးထားသည်',
   'Email us': 'အီးမေးလ်ပို့ပါ',
   'Email:': 'အီးမေးလ်:',
-  'Support:': 'အကူအညီ:'
+  'Support:': 'အကူအညီ:',
+  'Patch Notes': 'ဗားရှင်းမှတ်တမ်းများ',
+  'Every version of NES Tools, newest first.': 'NES Tools ရဲ့ ဗားရှင်းတိုင်း၊ အသစ်ဆုံးက အရင်ဆုံး။',
+  'Latest': 'အသစ်ဆုံး',
+  'is not an audio or video file': 'အသံ သို့မဟုတ် ဗီဒီယိုဖိုင် မဟုတ်ပါ',
+  'Settings': 'ဆက်တင်',
+  'Make NES Tools yours.': 'NES Tools ကို ကိုယ့်အကြိုက်လုပ်ပါ။',
+  'App theme': 'အက်ပ်အရောင်',
+  'Pick an accent color for the whole app. Every theme is free.': 'အက်ပ်တစ်ခုလုံးအတွက် အရောင်ရွေးပါ။ အရောင်တိုင်း အခမဲ့ပါ။',
+  'Red': 'အနီ',
+  'Blue': 'အပြာ',
+  'Green': 'အစိမ်း',
+  'Purple': 'ခရမ်း',
+  'Orange': 'လိမ္မော်',
+  'Free': 'အခမဲ့',
+  'Support': 'အကူအညီ',
+  'Questions, or a coffee to keep the app free.': 'မေးခွန်းရှိရင် မေးပါ၊ အက်ပ်ကို အခမဲ့ဆက်သုံးနိုင်အောင် ကော်ဖီတစ်ခွက် ဝယ်ပေးပါ။',
+  'Ask us anything, we will get back to you.': 'ဘာမဆိုမေးပါ၊ ကျွန်တော်တို့ ပြန်ဖြေပါမယ်။'
 };
 function t(s) { return (settings.lang === 'my' && I18N_MY[s]) ? I18N_MY[s] : s; }
 /* Version display: rendered from APP_VERSION through applyLang, so it stays correct when the language changes. */
@@ -2188,6 +2287,41 @@ function applyTheme() {
   if (moon) moon.classList.toggle('hidden', dark);
   if (sun) sun.classList.toggle('hidden', !dark);
 }
+/* ---------------- Accent themes ----------------
+   Free accent themes, picked in Settings. One token family (--red,
+   --red-dark, --red-soft, --red-ring) drives the whole app, so the
+   accent is a single data-accent attribute on <html>. Red is the
+   default and has no attribute. The choice is saved on-device. */
+const ACCENTS = [
+  { id: 'red', name: 'Red', color: '#dc2626' },
+  { id: 'blue', name: 'Blue', color: '#2563eb' },
+  { id: 'green', name: 'Green', color: '#15803d' },
+  { id: 'purple', name: 'Purple', color: '#7c3aed' },
+  { id: 'orange', name: 'Orange', color: '#ea580c' }
+];
+function applyAccent() {
+  const a = settings.accent || 'red';
+  if (a === 'red') document.documentElement.removeAttribute('data-accent');
+  else document.documentElement.setAttribute('data-accent', a);
+}
+function renderThemePicker() {
+  const el = $('#themePicker');
+  if (!el) return;
+  const cur = settings.accent || 'red';
+  el.innerHTML = ACCENTS.map(a =>
+    '<button type="button" class="theme-opt' + (a.id === cur ? ' on' : '') + '" data-accent-pick="' + a.id + '" aria-pressed="' + (a.id === cur) + '">' +
+    '<span class="theme-swatch" style="background: ' + a.color + ';">' +
+    (a.id === cur ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' : '') +
+    '</span><span class="theme-name">' + esc(t(a.name)) + '</span>' +
+    '<span class="theme-free">' + esc(t('Free')) + '</span></button>'
+  ).join('');
+  el.querySelectorAll('[data-accent-pick]').forEach(b => b.addEventListener('click', () => {
+    settings.accent = b.getAttribute('data-accent-pick');
+    saveSettingsNow();
+    applyAccent();
+    renderThemePicker();
+  }));
+}
 
 /* ---------------- Router ---------------- */
 /* Tool registry: modules register a small API here (init, onLang,
@@ -2195,9 +2329,10 @@ function applyTheme() {
    reaching into a tool's functions or DOM. */
 const tools = {};
 function register(viewId, api) { tools[viewId] = api; }
-const VIEW_IDS = ['home', 'downloader', 'player', 'fonts', 'pdf', 'notes', 'terms', 'cookies', 'how-to-use', 'contact', 'donate'];
+const VIEW_IDS = ['home', 'downloader', 'player', 'fonts', 'pdf', 'notes', 'terms', 'cookies', 'how-to-use', 'support', 'patchnotes', 'settings'];
 function currentView() {
-  const h = (location.hash || '#home').replace('#', '');
+  let h = (location.hash || '#home').replace('#', '');
+  if (h === 'contact' || h === 'donate') h = 'support';
   return VIEW_IDS.indexOf(h) >= 0 ? h : 'home';
 }
 function route() {
@@ -2209,6 +2344,8 @@ function route() {
   window.scrollTo(0, 0);
   const tool = tools[v];
   if (tool && tool.onRoute) tool.onRoute();
+  if (v === 'patchnotes') renderPatchNotes();
+  if (v === 'settings') renderThemePicker();
   updateTermsGate();
 }
 window.addEventListener('hashchange', route);
@@ -2221,6 +2358,7 @@ document.addEventListener('click', e => {
     TERMS_VERSION,
     MAINTENANCE,
     WHATS_NEW,
+    PATCH_DATES,
     settings,
     saveSettings,
     saveSettingsNow,
@@ -2261,6 +2399,9 @@ document.addEventListener('click', e => {
     openWhatsNew,
     closeWhatsNew,
     maybeShowWhatsNew,
+    renderPatchNotes,
+    applyAccent,
+    renderThemePicker,
     register,
     tools,
   };
@@ -2684,7 +2825,7 @@ Core.register('downloader', Downloader);
    Uses Core only: settings, storage, i18n, helpers.
    Exposes: init, onLang. */
 const Player = ((C) => {
-  const { $, ICON_X, currentView, esc, fmtBytes, fmtTime, idbClear, idbDelete, idbGetAll, idbPut, saveSettings, t, uid } = C;
+  const { $, ICON_X, currentView, esc, fmtBytes, fmtTime, idbClear, idbDelete, idbGetAll, idbPut, saveSettings, t, toast, uid } = C;
   const settings = C.settings;
 let plItems = [];
 let plCurrent = -1;
@@ -2789,8 +2930,10 @@ function initPlayer() {
 function addMediaFiles(files) {
   let added = false;
   Array.from(files || []).forEach(f => {
-    if (!f || !(f.type.startsWith('video/') || f.type.startsWith('audio/'))) return;
-    const item = { id: uid(), name: f.name, type: f.type, size: f.size, blob: f, url: URL.createObjectURL(f), duration: null, addedAt: Date.now() };
+    if (!f) return;
+    const type = resolveMediaType(f.name, f.type);
+    if (!type) { toast(f.name + ' ' + t('is not an audio or video file')); return; }
+    const item = { id: uid(), name: f.name, type: type, size: f.size, blob: f, url: URL.createObjectURL(f), duration: null, addedAt: Date.now() };
     plItems.push(item); added = true;
     idbPut('media', { id: item.id, name: item.name, type: item.type, size: item.size, addedAt: item.addedAt, blob: f }).catch(() => {});
   });
@@ -2800,18 +2943,39 @@ function addMediaFiles(files) {
     readMediaDurations();
   }
 }
+/* Media type by file extension. iOS Safari often hands a Files app
+   pick an empty MIME type, so the extension is the fallback that keeps
+   the file playable. One map, used both when a file is added and when
+   a saved item is loaded, so the rule lives in one place. */
+const MEDIA_EXT_MIME = {
+  mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav',
+  oga: 'audio/ogg', ogg: 'audio/ogg', flac: 'audio/flac', opus: 'audio/opus',
+  aif: 'audio/aiff', aiff: 'audio/aiff', wma: 'audio/x-ms-wma', mka: 'audio/x-matroska',
+  mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm',
+  mkv: 'video/x-matroska', ogv: 'video/ogg', avi: 'video/x-msvideo', '3gp': 'video/3gpp'
+};
+function extMime(name) {
+  const ext = (String(name || '').split('.').pop() || '').toLowerCase();
+  return MEDIA_EXT_MIME[ext] || '';
+}
+/* Resolve a real audio or video MIME for a file or a saved item. The
+   browser type wins when it is a real media type; an empty type or
+   application/octet-stream (what iOS Safari reports for Files picks)
+   falls back to the file extension. Returns '' for non-media. */
+function resolveMediaType(name, type) {
+  if (type && type !== 'application/octet-stream' &&
+      (type.startsWith('audio/') || type.startsWith('video/'))) return type;
+  return extMime(name);
+}
 function mimeFor(item) {
-  if (item.type) return item.type;
-  const ext = (item.name.split('.').pop() || '').toLowerCase();
-  const map = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', oga: 'audio/ogg', ogg: 'audio/ogg', flac: 'audio/flac', mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mkv: 'video/x-matroska' };
-  return map[ext] || '';
+  return resolveMediaType(item.name, item.type);
 }
 function loadPlItem(i) {
   if (!plItems[i]) return;
   plCurrent = i;
   const item = plItems[i];
   const video = plVideoEl();
-  const isAudio = item.type.startsWith('audio/');
+  const isAudio = mimeFor(item).startsWith('audio/');
   $('#audioArt').classList.toggle('hidden', !isAudio);
   $('#audioTitle').textContent = item.name;
   $('#playerIdle').classList.add('hidden');
@@ -2934,7 +3098,7 @@ function readMediaDurations() {
   const step = () => {
     if (i >= pending.length) return;
     const item = pending[i];
-    const probe = document.createElement(item.type && item.type.startsWith('audio/') ? 'audio' : 'video');
+    const probe = document.createElement(mimeFor(item).startsWith('audio/') ? 'audio' : 'video');
     probe.preload = 'metadata';
     let done = false;
     const next = () => { if (done) return; done = true; i += 1; updatePlMeta(); renderPlaylist(); step(); };
@@ -4267,7 +4431,6 @@ function initContactOnce() {
 }
   return { onRoute: () => { initContactOnce(); } };
 })(Core);
-Core.register('contact', Contact);
 
 /* ---------------- Buy a coffee ----------------
    Owns: the coffee form, the KBZPay QR, the screenshot upload, and
@@ -4381,14 +4544,16 @@ function initDonateOnce() {
 }
   return { onRoute: () => { initDonateOnce(); renderDonationsList(); } };
 })(Core);
-Core.register('donate', Donate);
+/* Support view: the Contact us block and the Buy a coffee block live
+   together on one page, so both modules init when it opens. */
+Core.register('support', { onRoute: () => { Contact.onRoute(); Donate.onRoute(); } });
 
 /* ---------------- App: startup wiring ----------------
    Owns: the header buttons, the Terms gate and What's New wiring,
    and the startup sequence. Calls each module's init, then Core.
    Exposes: nothing, it runs once. */
 ((C) => {
-  const { $, $$, MAINTENANCE, TERMS_VERSION, WHATS_NEW, applyLang, applyTheme, closeWhatsNew, finishBoot, hideBootLoader, hideTermsGate, maybeShowWhatsNew, openWhatsNew, renderVersion, route, saveSettingsNow, setBootProgress, setTermsReading, t } = C;
+  const { $, $$, MAINTENANCE, TERMS_VERSION, WHATS_NEW, applyAccent, applyLang, applyTheme, closeWhatsNew, finishBoot, hideBootLoader, hideTermsGate, maybeShowWhatsNew, openWhatsNew, renderVersion, route, saveSettingsNow, setBootProgress, setTermsReading, t } = C;
   const settings = C.settings;
 /* Lofi on the maintenance screen: 3 free Pixabay tracks, about 10 minutes
    total. Browsers block sound before any tap, so the user taps Play once;
@@ -4477,6 +4642,7 @@ function init() {
     if (el) el.setAttribute('data-no-i18n', '');
   });
   applyTheme();
+  applyAccent();
   $('#themeBtn').addEventListener('click', () => {
     settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
     saveSettingsNow();
