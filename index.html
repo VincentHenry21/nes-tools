@@ -330,6 +330,12 @@ html.dark .job-error { color: #fca5a5; background: rgba(220,38,38,0.12); border-
 .maintenance h1 { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 .maintenance p { color: var(--muted); font-size: 15px; line-height: 1.55; }
 .maintenance .maintenance-timer { font-size: 22px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.lofi { margin-top: 10px; width: 100%; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; background: var(--surface); }
+.lofi-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+.lofi-row { display: flex; align-items: center; gap: 10px; }
+.lofi-btn { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.lofi-btn:active { transform: scale(.94); }
+.lofi-track { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
 
 /* ---------- Footer blocks: Contact us and Buy a coffee ---------- */
 .footer-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto 28px; text-align: left; }
@@ -798,6 +804,15 @@ html[lang="my"] h1, html[lang="my"] h2, html[lang="my"] h3, html[lang="my"] .dis
     <h1>Under maintenance</h1>
     <p>We're updating NES Tools. We'll be back soon.</p>
     <p class="maintenance-timer" id="maintenanceTimer">Back in about 10:00</p>
+    <div class="lofi" id="lofiPlayer">
+      <p class="lofi-title">Lofi while you wait</p>
+      <div class="lofi-row">
+        <button type="button" class="lofi-btn" id="lofiPlayBtn" aria-label="Play lofi"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <span class="lofi-track" id="lofiTrackName">Tokyo Lofi · ZephiraMusic</span>
+        <button type="button" class="lofi-btn" id="lofiNextBtn" aria-label="Next track"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5v13l8-6.5z"/><path d="M19 5v14"/></svg></button>
+      </div>
+      <audio id="lofiAudio" preload="none"></audio>
+    </div>
   </div>
 </div>
 <script>
@@ -918,7 +933,7 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
 
     <div class="card">
       <h3>Add a download</h3>
-      <p class="sub">Paste a direct file link, such as a PDF, image, zip, or other file hosted on the open web. Some servers block browser downloads, and those will show a clear error with an Open link fallback.</p>
+      <p class="sub">Paste a direct file link, such as a PDF, image, zip, or other file hosted on the open web. If a server blocks the in-app download, use Download with browser to let your browser save the file instead.</p>
       <form class="dl-form" id="dlForm">
         <div class="grow">
           <label class="lbl" for="dlUrl">File URL</label>
@@ -941,6 +956,7 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
         <div class="toolbar-row">
           <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>Add download</button>
           <button class="btn ghost" type="button" id="dlPasteBtn">Paste link</button>
+          <button class="btn ghost" type="button" id="dlBrowserBtn">Download with browser</button>
         </div>
       </form>
     </div>
@@ -1833,7 +1849,7 @@ const I18N_MY = {
   'Support us at NES Digital Hub': 'NES Digital Hub မှာ ကျွန်ုပ်တို့ကို အားပေးပါ',
   'NES Tools runs fully in your browser. Files you download or open stay on your device.': 'NES Tools သည် သင့်ဘရောက်ဆာထဲမှာ အပြည့်အဝ အလုပ်လုပ်ပါတယ်။ သင်ဒေါင်းလုဒ်လုပ်တဲ့ ဒါမှမဟုတ် ဖွင့်တဲ့ ဖိုင်တွေက သင့်စက်ထဲမှာပဲ ရှိပါတယ်။',
   'Add a download': 'ဒေါင်းလုဒ်ထည့်ပါ',
-  'Paste a direct file link, such as a PDF, image, zip, or other file hosted on the open web. Some servers block browser downloads, and those will show a clear error with an Open link fallback.': 'PDF၊ ပုံ၊ zip ဒါမှမဟုတ် အခြားဖိုင်တွေလို တိုက်ရိုက်ဖိုင်လင့်ခ်ကို ကူးထည့်ပါ။ တချို့ဆာဗာတွေက ဘရောက်ဆာဒေါင်းလုဒ်ကို ပိတ်ထားပြီး အဲဒီအခါ အမှားပြပြီး လင့်ခ်ဖွင့်ဖို့ ပြပေးပါတယ်။',
+  'Paste a direct file link, such as a PDF, image, zip, or other file hosted on the open web. If a server blocks the in-app download, use Download with browser to let your browser save the file instead.': 'PDF၊ ပုံ၊ zip ဒါမှမဟုတ် အခြားဖိုင်တွေလို တိုက်ရိုက်ဖိုင်လင့်ခ်ကို ကူးထည့်ပါ။ ဆာဗာက အက်ပ်ထဲက ဒေါင်းလုဒ်ကို ပိတ်ထားရင် Download with browser ခလုတ်နဲ့ ဘရောက်ဆာကနေ ဖိုင်ကို သိမ်းလိုက်ပါ။',
   'File URL': 'ဖိုင်လင့်ခ်',
   'File name (optional)': 'ဖိုင်အမည် (မဖြစ်မနေမဟုတ်)',
   'Leave blank to auto detect': 'အလိုအလျောက် သိဖို့ လွတ်ထားပါ',
@@ -1916,6 +1932,9 @@ const I18N_MY = {
   'Save': 'သိမ်းပါ',
   'Save again': 'ထပ်သိမ်းပါ',
   'Open link': 'လင့်ခ်ဖွင့်ပါ',
+  'Download with browser': 'ဘရောက်ဆာနဲ့ ဒေါင်းလုဒ်လုပ်ပါ',
+  'Browser': 'ဘရောက်ဆာ',
+  'Opened in your browser': 'ဘရောက်ဆာမှာ ဖွင့်ပြီးပါပြီ',
   'Retry': 'ထပ်ကြိုးစားပါ',
   '1 file': '၁ ဖိုင်',
   '2 files': '၂ ဖိုင်',
@@ -2000,10 +2019,10 @@ const I18N_MY = {
   'Download PDF': 'PDF ဒေါင်းလုဒ်လုပ်မယ်',
   'Waiting for the server...': 'ဆာဗာကို စောင့်နေသည်...',
   'No response from the server. The download stalled.': 'ဆာဗာက တုံ့ပြန်မှု မရှိပါ။ ဒေါင်းလုဒ် ရပ်နေသည်။',
-  'This server blocks browser downloads. Use the Open link button to open the file in a new tab.': 'ဒီဆာဗာက ဘရောက်ဆာဒေါင်းလုဒ်ကို ပိတ်ထားပါတယ်။ ဖိုင်ကို တက်ဘ်အသစ်မှာ ဖွင့်ဖို့ Open link ခလုတ်ကို သုံးပါ။',
+  'This server blocks in-app downloads. Use Download with browser to save the file with your browser.': 'ဒီဆာဗာက အက်ပ်ထဲက ဒေါင်းလုဒ်ကို ပိတ်ထားပါတယ်။ ဘရောက်ဆာနဲ့ ဖိုင်သိမ်းဖို့ Download with browser ခလုတ်ကို သုံးပါ။',
   'No response from the server. Check the link and your connection.': 'ဆာဗာက တုံ့ပြန်မှု မရှိပါ။ လင့်ခ်နဲ့ အင်တာနက်ကို စစ်ပါ။',
   'The server refused the file.': 'ဆာဗာက ဖိုင်ကို ငြင်းပယ်လိုက်ပါတယ်။',
-  'Download failed. Try the Open link button.': 'ဒေါင်းလုဒ် မအောင်မြင်ပါ။ Open link ခလုတ်နဲ့ ထပ်ကြိုးစားပါ။',
+  'Download failed. Try Download with browser.': 'ဒေါင်းလုဒ် မအောင်မြင်ပါ။ Download with browser ခလုတ်နဲ့ ထပ်ကြိုးစားပါ။',
   'How to use': 'အသုံးပြုနည်း',
   'How to use NES Tools': 'NES Tools ကို အသုံးပြုနည်း',
   'A quick guide to every tool. Everything runs on your device.': 'တူးလ်တိုင်းအတွက် အမြန်လမ်းညွှန်။ အားလုံး သင့်စက်ပေါ်မှာပဲ အလုပ်လုပ်ပါတယ်။',
@@ -2084,6 +2103,8 @@ const I18N_MY = {
   'Under maintenance': 'ပြုပြင်ထိန်းသိမ်းနေပါသည်',
   "We're updating NES Tools. We'll be back soon.": 'NES Tools ကို အပ်ဒိတ်လုပ်နေပါသည်။ မကြာမီ ပြန်လာပါမည်။',
   'Back in about': 'ပြန်လာရန် ခန့်မှန်းခြေ',
+  'Lofi while you wait': 'စောင့်နေတုန်း Lofi နားထောင်ပါ',
+  'Music unavailable right now': 'ဂီတကို အခုဖွင့်လို့မရသေးပါ',
   'Almost done, checking...': 'ပြီးခါနီးပါပြီ၊ စစ်ဆေးနေပါသည်...',
   'Developed by HEZ Lab': 'HEZ Lab မှ ဖန်တီးထားသည်',
   'Email us': 'အီးမေးလ်ပို့ပါ',
@@ -2276,7 +2297,7 @@ function deriveName(url, override) {
 }
 function hostOf(url) { try { return new URL(url).host; } catch (e) { return ''; } }
 function dlStatusLabel(status) {
-  return { queued: t('Queued'), downloading: t('Downloading'), paused: t('Paused'), done: t('Done'), failed: t('Failed'), cancelled: t('Cancelled') }[status] || status;
+  return { queued: t('Queued'), downloading: t('Downloading'), paused: t('Paused'), done: t('Done'), failed: t('Failed'), cancelled: t('Cancelled'), browser: t('Browser') }[status] || status;
 }
 /* Status icons: every download badge shows an icon, not just a dot,
    so each state is distinct at a glance (Kole Jain). */
@@ -2287,7 +2308,8 @@ function dlStatusIcon(status) {
     paused: '<path d="M9 5v14"/><path d="M15 5v14"/>',
     done: '<path d="M4.5 12.5l5 5 10-11"/>',
     failed: '<path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5"/><path d="M12 17.5v.5"/>',
-    cancelled: '<path d="M6 6l12 12M18 6L6 18"/>'
+    cancelled: '<path d="M6 6l12 12M18 6L6 18"/>',
+    browser: '<path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M20 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5"/>'
   };
   const p = paths[status] || '';
   return '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
@@ -2312,10 +2334,10 @@ function addJob(url, nameOverride) {
 /* Plain word reasons for failed downloads, so a failure always says why. */
 function dlErrorText(job) {
   if (job.errorKey === 'stall') return t('No response from the server. The download stalled.');
-  if (job.errorKey === 'blocked') return t('This server blocks browser downloads. Use the Open link button to open the file in a new tab.');
+  if (job.errorKey === 'blocked') return t('This server blocks in-app downloads. Use Download with browser to save the file with your browser.');
   if (job.errorKey === 'unreachable') return t('No response from the server. Check the link and your connection.');
   if (job.errorKey === 'http') return t('The server refused the file.') + (job.errorHttp ? ' (HTTP ' + job.errorHttp + ')' : '');
-  if (job.errorKey === 'generic') return t('Download failed. Try the Open link button.');
+  if (job.errorKey === 'generic') return t('Download failed. Try Download with browser.');
   return job.error || '';
 }
 /* A no-cors HEAD probe tells a blocked server apart from a dead one. */
@@ -2457,7 +2479,7 @@ function jobActions(job) {
   if (job.status === 'queued') { b.push(['cancel', t('Cancel')]); b.push(['remove', t('Remove')]); }
   if (job.status === 'done' && !job.streamed) b.push(['save', t('Save')]);
   if (job.status === 'done' && job.streamed) b.push(['saved-note', '']);
-  if (job.status === 'failed') { b.push(['retry', t('Retry')]); b.push(['open', t('Open link')]); b.push(['remove', t('Remove')]); }
+  if (job.status === 'failed') { b.push(['retry', t('Retry')]); b.push(['open', t('Download with browser')]); b.push(['remove', t('Remove')]); }
   if (job.status === 'cancelled') { b.push(['remove', t('Remove')]); }
   return b.map(a => {
     if (a[0] === 'saved-note') return '<span class="note">' + esc(t('Saved to disk')) + '</span>';
@@ -2516,13 +2538,13 @@ function renderHistory() {
   }
   wrap.innerHTML = list.map(h => {
     const canSave = h.status === 'done';
-    const canOpen = h.status === 'failed' || h.status === 'cancelled';
+    const canOpen = h.status === 'failed' || h.status === 'cancelled' || h.status === 'browser';
     const reason = h.errorKey ? dlErrorText(h) : '';
     return '<div class="row hist-row"><span class="nm">' + esc(h.name) + '</span>' +
       dlStatusBadge(h.status) +
       '<span class="mt">' + esc(fmtBytes(h.size)) + ' &middot; ' + esc(fmtDate(h.date)) + '</span>' +
       (canSave ? '<button type="button" class="btn soft small" data-hsave="' + h.id + '">' + esc(t('Save again')) + '</button>' : '') +
-      (canOpen ? '<button type="button" class="btn soft small" data-hopen="' + h.id + '">' + esc(t('Open link')) + '</button>' : '') +
+      (canOpen ? '<button type="button" class="btn soft small" data-hopen="' + h.id + '">' + esc(t('Download with browser')) + '</button>' : '') +
       (reason ? '<span class="hist-err">' + esc(reason) + '</span>' : '') +
       '</div>';
   }).join('');
@@ -2568,6 +2590,19 @@ function pushDlJobAction(act, id) {
     }).catch(() => {});
   }
 }
+/* Hand the link to the browser's own download manager, like a download
+   manager app does. The browser downloads the file directly, so servers
+   that block in-app fetch (CORS) still work. Only for direct file links. */
+function browserDownload(url, name) {
+  let parsed;
+  try { parsed = new URL(url); } catch (e) { return false; }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+  try { window.open(url, '_blank', 'noopener'); } catch (e) {}
+  dlHistory.unshift({ id: uid(), name: name || deriveName(url, ''), url: url, size: 0, status: 'browser', date: Date.now() });
+  dlSaveHistory(); renderHistory();
+  toast(t('Opened in your browser'));
+  return true;
+}
 function initDownloader() {
   if (dlInited) return;
   dlInited = true;
@@ -2591,6 +2626,12 @@ function initDownloader() {
       if (txt) $('#dlUrl').value = txt.trim();
     } catch (e) { /* clipboard blocked, user pastes manually */ }
     $('#dlUrl').focus();
+  });
+  $('#dlBrowserBtn').addEventListener('click', () => {
+    const url = $('#dlUrl').value.trim();
+    const name = $('#dlName').value.trim();
+    if (!url) { $('#dlUrl').focus(); return; }
+    browserDownload(url, name);
   });
   $('#dlConcurrency').value = String(settings.dlConcurrency || 3);
   $('#dlConcurrency').addEventListener('change', e => {
@@ -4347,25 +4388,76 @@ Core.register('donate', Donate);
    and the startup sequence. Calls each module's init, then Core.
    Exposes: nothing, it runs once. */
 ((C) => {
-  const { $, $$, MAINTENANCE, TERMS_VERSION, WHATS_NEW, applyLang, applyTheme, closeWhatsNew, finishBoot, hideTermsGate, maybeShowWhatsNew, openWhatsNew, renderVersion, route, saveSettingsNow, setBootProgress, setTermsReading } = C;
+  const { $, $$, MAINTENANCE, TERMS_VERSION, WHATS_NEW, applyLang, applyTheme, closeWhatsNew, finishBoot, hideBootLoader, hideTermsGate, maybeShowWhatsNew, openWhatsNew, renderVersion, route, saveSettingsNow, setBootProgress, setTermsReading, t } = C;
   const settings = C.settings;
+/* Lofi on the maintenance screen: 3 free Pixabay tracks, about 10 minutes
+   total. Browsers block sound before any tap, so the user taps Play once;
+   the player then plays through the list and loops. A track that fails to
+   load is skipped so one dead link never stalls the music. */
+const LOFI_TRACKS = [
+  { title: 'Tokyo Lofi', artist: 'ZephiraMusic', url: 'https://cdn.pixabay.com/download/audio/2026/09/16/audio_d11dc204cf.mp3?filename=zephiramusic-tokyo-lofi-604786.mp3' },
+  { title: 'Lofi', artist: 'Sub_Clair', url: 'https://cdn.pixabay.com/download/audio/2026/08/15/audio_7249b5f798.mp3?filename=sub_clair-lofi-586095.mp3' },
+  { title: 'Lofi Music', artist: 'BLESKSOUND', url: 'https://cdn.pixabay.com/download/audio/2026/11/29/audio_485b046643.mp3?filename=blesksound-lofi-music-643774.mp3' }
+];
+let lofiIndex = 0, lofiErrs = 0;
+function lofiUpdateBtn(playing) {
+  const b = $('#lofiPlayBtn');
+  if (!b) return;
+  b.innerHTML = playing
+    ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7z"/><path d="M13.5 5H17v14h-3.5z"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  b.setAttribute('aria-label', playing ? 'Pause lofi' : 'Play lofi');
+}
+function lofiLoad(i) {
+  const a = $('#lofiAudio'), n = $('#lofiTrackName');
+  if (!a) return;
+  lofiIndex = ((i % LOFI_TRACKS.length) + LOFI_TRACKS.length) % LOFI_TRACKS.length;
+  const tr = LOFI_TRACKS[lofiIndex];
+  if (a.getAttribute('src') !== tr.url) a.setAttribute('src', tr.url);
+  if (n) n.textContent = tr.title + ' · ' + tr.artist;
+}
+function lofiPlay() {
+  const a = $('#lofiAudio');
+  if (!a) return;
+  const p = a.play();
+  if (p && p.catch) p.catch(() => {});
+}
+function initLofi() {
+  const a = $('#lofiAudio'), playBtn = $('#lofiPlayBtn'), nextBtn = $('#lofiNextBtn');
+  if (!a || !playBtn) return;
+  a.volume = 0.7;
+  lofiLoad(0);
+  playBtn.addEventListener('click', () => { if (a.paused) lofiPlay(); else a.pause(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { lofiLoad(lofiIndex + 1); lofiPlay(); });
+  a.addEventListener('play', () => lofiUpdateBtn(true));
+  a.addEventListener('pause', () => lofiUpdateBtn(false));
+  a.addEventListener('playing', () => { lofiErrs = 0; });
+  a.addEventListener('ended', () => { lofiLoad(lofiIndex + 1); lofiPlay(); });
+  a.addEventListener('error', () => {
+    lofiErrs++;
+    if (lofiErrs >= LOFI_TRACKS.length) { const n = $('#lofiTrackName'); if (n) n.textContent = t('Music unavailable right now'); return; }
+    lofiLoad(lofiIndex + 1); lofiPlay();
+  });
+  lofiPlay();
+}
 function startMaintenanceTimer() {
   const el = $('#maintenanceTimer');
   if (!el) return;
-  let left = 600, iv = null;
+  let left = 600;
   const tick = () => {
-    if (left <= 0) {
-      el.textContent = t('Almost done, checking...');
-      clearInterval(iv);
-      setTimeout(() => location.reload(), 3000);
-      return;
-    }
-    const m = Math.floor(left / 60), s = left % 60;
-    el.textContent = t('Back in about') + ' ' + m + ':' + String(s).padStart(2, '0');
-    left--;
+    try {
+      if (left <= 0) {
+        el.textContent = t('Almost done, checking...');
+        setTimeout(() => location.reload(), 3000);
+        return;
+      }
+      const m = Math.floor(left / 60), s = left % 60;
+      el.textContent = t('Back in about') + ' ' + m + ':' + String(s).padStart(2, '0');
+      left--;
+    } catch (e) {}
+    setTimeout(tick, 1000);
   };
   tick();
-  iv = setInterval(tick, 1000);
 }
 function init() {
   if (MAINTENANCE) {
@@ -4374,6 +4466,7 @@ function init() {
     if (m) { m.classList.remove('hidden'); m.removeAttribute('aria-hidden'); }
     hideBootLoader();
     startMaintenanceTimer();
+    initLofi();
     return;
   }
   setBootProgress(55);
