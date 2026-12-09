@@ -12,48 +12,69 @@ try { var __nts = JSON.parse(localStorage.getItem('nes_tools_settings') || '{}')
 <link rel="icon" type="image/png" href="logo-red-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Anton&family=Bebas+Neue&family=Playfair+Display:wght@500;700&family=Oswald:wght@400;600&family=Merriweather:wght@400;700&family=Pacifico&family=Caveat:wght@500;700&family=Special+Elite&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Anton&family=Bebas+Neue&family=Playfair+Display:wght@500;700&family=Oswald:wght@400;600&family=Merriweather:wght@400;700&family=Pacifico&family=Caveat:wght@500;700&family=Special+Elite&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css">
 <style>
 :root {
   --red: #dc2626;
   --red-dark: #991b1b;
   --red-soft: #fef2f2;
-  --red-ring: rgba(220, 38, 38, 0.25);
+  --red-ring: rgba(220, 38, 38, 0.22);
+  --green: #15803d;
+  --green-soft: #dcfce7;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
   --bg: #fafafa;
   --surface: #ffffff;
   --surface-2: #f4f4f5;
+  --surface-3: #ececf1;
   --ink: #18181b;
   --muted: #71717a;
   --line: #e4e4e7;
-  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+  --line-strong: #d4d4d8;
+  --shadow-sm: 0 1px 2px rgba(16,24,40,0.06);
+  --shadow: 0 1px 2px rgba(16,24,40,0.05), 0 1px 3px rgba(16,24,40,0.05);
+  --shadow-lg: 0 12px 32px rgba(16,24,40,0.14), 0 2px 8px rgba(16,24,40,0.08);
+  --radius-lg: 20px;
   --radius: 16px;
-  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
   --header-h: 64px;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, "Noto Sans Myanmar", sans-serif;
 }
 html.dark {
   --red: #ef4444;
   --red-dark: #b91c1c;
   --red-soft: #2a1215;
   --red-ring: rgba(239, 68, 68, 0.3);
+  --green: #4ade80;
+  --green-soft: rgba(22,163,74,0.18);
+  --amber: #fbbf24;
+  --amber-soft: rgba(217,119,6,0.2);
   --bg: #0f1115;
   --surface: #171a21;
   --surface-2: #1f232d;
+  --surface-3: #262b36;
   --ink: #f4f4f5;
   --muted: #9ca3af;
   --line: #262b36;
-  --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.35);
+  --line-strong: #3a4152;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.35);
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.4);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-ui);
   background: var(--bg);
   color: var(--ink);
+  font-size: 15px;
   line-height: 1.55;
   min-height: 100vh;
 }
-h1, h2, h3, .display { font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: -0.01em; }
+h1, h2, h3, .display { font-family: var(--font-head); letter-spacing: -0.01em; }
 a { color: var(--red); }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 input, select, textarea { font: inherit; color: inherit; }
@@ -80,16 +101,16 @@ img, svg { display: block; }
   box-shadow: var(--shadow);
 }
 .brand-tile img { width: 32px; height: 32px; object-fit: contain; }
-.brand-name { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; white-space: nowrap; }
+.brand-name { font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.1; white-space: nowrap; }
 .brand-tag { font-size: 12px; color: var(--muted); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .header-spacer { flex: 1; }
 .icon-btn {
-  width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+  width: 40px; height: 40px; border-radius: var(--radius-md); flex-shrink: 0;
   display: inline-grid; place-items: center;
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  transition: background 0.15s ease, transform 0.1s ease;
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.icon-btn:hover { background: var(--surface-2); }
+.icon-btn:hover { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
 .icon-btn:active { transform: scale(0.92); }
 .icon-btn svg { width: 19px; height: 19px; }
 
@@ -97,10 +118,25 @@ img, svg { display: block; }
 .page { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
 .view { display: none; }
 .view.active { display: block; }
-.hero { margin: 8px 0 22px; }
-.hero h1 { font-size: clamp(26px, 5vw, 38px); font-weight: 700; line-height: 1.15; }
+.hero { margin: 16px 0 28px; }
+.hero-lockup { display: flex; gap: 20px; align-items: flex-start; }
+.hero-logo {
+  width: 76px; height: 76px; flex-shrink: 0; border-radius: 22px;
+  background: #fff; border: 1px solid var(--line);
+  display: grid; place-items: center; box-shadow: var(--shadow);
+}
+.hero-logo img { width: 58px; height: 58px; object-fit: contain; }
+.hero h1 { font-size: clamp(28px, 6vw, 44px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
 .hero h1 .accent { color: var(--red); }
-.hero p { color: var(--muted); margin-top: 6px; font-size: 15px; max-width: 640px; }
+.hero-tag { color: var(--muted); margin-top: 8px; font-size: 16px; line-height: 1.5; max-width: 640px; }
+.hero-note { margin-top: 16px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.hero-note svg { width: 17px; height: 17px; color: var(--red); flex-shrink: 0; }
+.hero-version { margin-top: 6px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) {
+  .hero-lockup { flex-direction: column; gap: 14px; }
+  .hero-logo { width: 64px; height: 64px; border-radius: 18px; }
+  .hero-logo img { width: 48px; height: 48px; }
+}
 .tool-grid {
   display: grid; gap: 16px;
   grid-template-columns: 1fr;
@@ -114,100 +150,300 @@ img, svg { display: block; }
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   text-align: left;
 }
-.tool-card:hover { transform: translateY(-3px); border-color: var(--red); box-shadow: 0 6px 24px rgba(220,38,38,0.14); }
+.tool-card:hover { transform: translateY(-2px); border-color: var(--red); box-shadow: 0 8px 24px rgba(16,24,40,0.08); }
+.tool-card:active { transform: translateY(-1px) scale(0.99); }
 .tool-icon {
   width: 56px; height: 56px; border-radius: 16px;
   background: linear-gradient(135deg, var(--red), var(--red-dark));
   display: grid; place-items: center; color: #fff;
-  box-shadow: 0 4px 14px rgba(220,38,38,0.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 14px rgba(220,38,38,0.3);
 }
 .tool-icon svg { width: 28px; height: 28px; }
-.tool-card h2 { font-size: 18px; font-weight: 700; }
+.tool-card h2 { font-size: 17px; font-weight: 600; line-height: 1.3; }
 .tool-card p { color: var(--muted); font-size: 14px; flex: 1; }
-.tool-card .open-btn { align-self: flex-start; }
+.tool-card .tool-do { color: var(--muted); font-size: 13px; margin-top: -8px; flex: 0; }
+.tool-card .open-btn { align-self: flex-start; margin-top: 2px; }
 
 /* ---------- Buttons, inputs ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 14px;
+  padding: 10px 18px; border-radius: 999px; font-weight: 500; font-size: 15px; letter-spacing: 0.01em; line-height: 1.4;
   background: var(--red); color: #fff; border: 1px solid transparent;
-  transition: background 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 1px 2px rgba(220,38,38,0.3);
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   white-space: nowrap;
 }
-.btn:hover { background: var(--red-dark); }
+.btn:hover { background: var(--red-dark); box-shadow: 0 2px 8px rgba(220,38,38,0.35); }
 .btn:active { transform: scale(0.97); }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
-.btn.ghost:hover { background: var(--surface-2); border-color: var(--red); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: var(--shadow-sm); }
+.btn.ghost:hover { background: var(--surface-2); border-color: var(--red); box-shadow: var(--shadow-sm); }
+.btn.soft { background: var(--red-soft); color: var(--red); border-color: transparent; box-shadow: none; }
+.btn.soft:hover { background: color-mix(in srgb, var(--red) 10%, var(--red-soft)); box-shadow: none; }
+.btn.outline { background: transparent; color: var(--ink); border-color: var(--line-strong); box-shadow: none; }
+.btn.outline:hover { border-color: var(--red); color: var(--red); box-shadow: none; }
 .btn.small { padding: 7px 13px; font-size: 13px; }
-.btn.danger { background: transparent; color: var(--red); border-color: var(--line); }
-.btn.danger:hover { background: var(--red-soft); border-color: var(--red); }
+.btn.danger { background: transparent; color: var(--red); border-color: var(--line); box-shadow: none; }
+.btn.danger:hover { background: var(--red-soft); border-color: var(--red); box-shadow: none; }
 .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 .field {
-  width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+  width: 100%; padding: 12px 14px; border-radius: var(--radius-md);
   border: 1px solid var(--line); background: var(--surface); font-size: 15px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.field:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-ring); }
+.field:hover { border-color: var(--line-strong); }
+.field:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px var(--red-ring); }
 .field::placeholder { color: var(--muted); }
 select.field { width: auto; }
-label.lbl { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+label.lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.4; }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow); padding: 20px;
 }
 .card + .card { margin-top: 16px; }
-.card h3 { font-size: 16px; margin-bottom: 4px; }
+.card h3 { font-size: 17px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
 .card .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
-.empty {
-  border: 1.5px dashed var(--line); border-radius: var(--radius);
-  padding: 36px 20px; text-align: center; color: var(--muted);
-}
 .empty svg { width: 44px; height: 44px; margin: 0 auto 12px; color: var(--red); opacity: 0.75; }
 .empty h3 { color: var(--ink); margin-bottom: 4px; }
-.note { font-size: 13px; color: var(--muted); }
+.note { font-size: 13px; color: var(--muted); line-height: 1.5; }
 .note b { color: var(--ink); }
 .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .view-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-.view-head h1 { font-size: 24px; }
+.view-head h1 { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 .view-head .spacer { flex: 1; }
-.back-btn { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--muted); padding: 8px 12px 8px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
-.back-btn:hover { color: var(--red); border-color: var(--red); }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--muted); padding: 8px 12px 8px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease; }
+.back-btn:hover { color: var(--red); border-color: var(--red); background: var(--surface-2); }
 .back-btn svg { width: 16px; height: 16px; }
-.site-footer { max-width: 1200px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 13px; text-align: center; }
+
+/* ---------- Shared components (OpenUI lesson) ----------
+   One definition each, reused by every view. Tool views are
+   composed from these, not from one-off styles. */
+.row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 8px; border-bottom: 1px solid var(--line);
+  font-size: 14px; border-radius: var(--radius-md);
+}
+.row:last-child { border-bottom: none; }
+.row:hover { background: var(--surface-2); }
+.modal-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 22px;
+}
+.menu-row {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  text-align: left; padding: 12px 14px; font-size: 14px; font-weight: 600;
+  min-height: 44px; border-radius: var(--radius-sm);
+}
+.menu-row:hover { background: var(--surface-2); }
+.menu-row svg { width: 17px; height: 17px; color: var(--red); flex-shrink: 0; }
+.track {
+  height: 8px; border-radius: 99px; background: var(--surface-3);
+  overflow: hidden;
+}
+.track > i { display: block; height: 100%; background: var(--red); border-radius: 99px; }
+.placeholder {
+  border: 1px dashed var(--line); border-radius: var(--radius);
+  padding: 36px 20px; text-align: center; color: var(--muted);
+}
+/* Credit line: "Developed by HEZ Lab" in the footer. The white tile
+   stays white in dark mode so the HEZ Lab mark stays readable. */
+.credit-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-weight: 600; color: var(--ink); }
+.credit-tile { width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+.credit-tile img { width: 20px; height: 20px; object-fit: contain; }
+.support-line { margin-top: 4px; }
+
+.site-footer { max-width: 1200px; margin: 0 auto; padding: 0 16px calc(32px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; }
 .hidden { display: none !important; }
 
 /* ---------- Downloader ---------- */
 .dl-form { display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 700px) { .dl-form { flex-direction: row; align-items: flex-end; } .dl-form .grow { flex: 1; } }
+/* Jobs are rows separated by hairlines, not cards inside the Queue
+   card (Kole Jain: never nest cards). */
 .job {
-  border: 1px solid var(--line); border-radius: var(--radius-sm);
-  padding: 14px; margin-top: 12px; background: var(--surface);
+  padding: 16px 4px; border-top: 1px solid var(--line);
 }
+.job:first-child { border-top: none; }
 .job-top { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
 .job-name { font-weight: 600; font-size: 14px; word-break: break-all; flex: 1; min-width: 140px; }
 .job-host { font-size: 12px; color: var(--muted); word-break: break-all; }
-.job-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 4px; }
-.job-meta .status { font-weight: 700; }
-.status-downloading { color: var(--red); }
-.status-paused { color: #d97706; }
-.status-done { color: #16a34a; }
-.status-failed, .status-cancelled { color: #dc2626; }
-.status-queued { color: var(--muted); }
-.progress { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: 10px; }
-.progress > i { display: block; height: 100%; background: linear-gradient(90deg, var(--red), var(--red-dark)); border-radius: 99px; transition: width 0.2s linear; }
+.job-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; align-items: center; }
+.job-meta .status {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.5;
+}
+.job-meta .status svg { width: 12px; height: 12px; flex-shrink: 0; }
+.hist-row .status svg { width: 12px; height: 12px; flex-shrink: 0; }
+.status-downloading { color: var(--red); background: var(--red-soft); }
+.status-paused { color: var(--amber); background: var(--amber-soft); }
+.status-done { color: var(--green); background: var(--green-soft); }
+.status-failed, .status-cancelled { color: #dc2626; background: #fee2e2; }
+html.dark .status-failed, html.dark .status-cancelled { color: #fca5a5; background: rgba(220,38,38,0.2); }
+.status-queued { color: var(--muted); background: var(--surface-2); }
+.progress { margin-top: 10px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.06); }
+.progress > i { background: linear-gradient(90deg, var(--red), var(--red-dark)); transition: width 0.2s linear; }
 .job-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.job-error { font-size: 13px; color: #dc2626; margin-top: 8px; }
-.hist-row { display: flex; gap: 10px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--line); font-size: 14px; flex-wrap: wrap; }
-.hist-row:last-child { border-bottom: none; }
+.job-error { font-size: 13px; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md); padding: 10px 12px; margin-top: 10px; line-height: 1.5; }
+html.dark .job-error { color: #fca5a5; background: rgba(220,38,38,0.12); border-color: rgba(220,38,38,0.3); }
+.hist-row { flex-wrap: wrap; }
 .hist-row .nm { flex: 1; min-width: 120px; word-break: break-all; font-weight: 600; }
 .hist-row .mt { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.hist-err { flex-basis: 100%; font-size: 12px; color: #dc2626; }
+
+/* ---------- First-run Terms gate ---------- */
+.terms-gate { position: fixed; inset: 0; z-index: 130; background: var(--bg); overflow-y: auto; }
+.terms-gate-inner { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px 16px; }
+.terms-gate-card { width: min(520px, 100%); padding: 26px 22px; }
+.terms-gate-logo { width: 56px; height: 56px; border-radius: 16px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; margin-bottom: 14px; }
+.terms-gate-logo img { width: 44px; height: 44px; object-fit: contain; }
+.terms-gate-card h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.terms-gate-intro { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
+.terms-gate-list { list-style: none; display: grid; gap: 10px; margin-bottom: 16px; }
+.terms-gate-list li { display: flex; gap: 10px; font-size: 14px; line-height: 1.5; }
+.terms-gate-list li::before { content: ""; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-top: 7px; }
+.terms-gate-card p { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.terms-gate-actions { margin-top: 18px; }
+
+/* ---------- What's New modal ---------- */
+.wn-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,0.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.wn-card { width: min(480px, 100%); max-height: 82vh; overflow-y: auto; animation: wnIn 0.25s ease-out both; }
+@keyframes wnIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.wn-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.wn-ver { font-size: 13px; font-weight: 700; color: var(--red); margin: 14px 0 6px; }
+.wn-card ul { list-style: none; display: grid; gap: 8px; }
+.wn-card ul li { display: flex; gap: 9px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.wn-card ul li::before { content: ""; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-top: 7px; }
+
+/* ---------- Loading screen ---------- */
+#bootLoader { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: flex; align-items: center; justify-content: center; transition: opacity 0.35s ease, visibility 0.35s; }
+#bootLoader.boot-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.boot-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 24px; }
+.boot-logo { width: 72px; height: 72px; object-fit: contain; }
+.boot-name { font-family: var(--font-head); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.boot-bar { width: min(220px, 60vw); height: 6px; border: 1px solid var(--line); }
+.boot-bar i { width: 0; transition: width 0.35s ease; }
+
+/* ---------- Maintenance screen: shown only while MAINTENANCE is true ---------- */
+.maintenance { position: fixed; inset: 0; z-index: 300; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 24px 16px; text-align: center; }
+.maintenance-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 420px; }
+.maintenance-logo { width: 72px; height: 72px; object-fit: contain; }
+.maintenance h1 { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.maintenance p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+/* ---------- Footer blocks: Contact us and Buy a coffee ---------- */
+.footer-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto 28px; text-align: left; }
+.footer-block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.footer-block h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.footer-block p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.footer-block .btn { margin-top: 6px; }
+
+/* ---------- Donate: Buy a coffee ---------- */
+.view-title-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-md); background: var(--red-soft); color: var(--red); vertical-align: -8px; margin-right: 8px; }
+.view-title-icon svg { width: 20px; height: 20px; }
+.donate-layout { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+.donate-qr-card { text-align: center; }
+.donate-qr { width: 100%; max-width: 280px; height: auto; border-radius: 12px; border: 1px solid var(--line); margin: 0 auto; }
+.donate-qr-line { font-weight: 600; margin-top: 12px; }
+.donate-qr-name { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.donate-shot-preview { margin-top: 12px; }
+.donate-shot-preview img { max-width: 160px; max-height: 160px; border-radius: 10px; border: 1px solid var(--line); }
+.donate-item { gap: 12px; padding: 12px 8px; }
+.donate-item img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); flex-shrink: 0; }
+.donate-item .di-meta { flex: 1; min-width: 0; }
+.donate-item .di-amt { font-weight: 600; }
+.donate-item .di-date { color: var(--muted); font-size: 13px; }
+/* Brewing state: the cup fills with coffee while the screenshot saves. */
+.brew-cup-wrap { display: flex; justify-content: center; padding: 12px 0 4px; }
+.brew-cup { width: 120px; height: 110px; }
+.brew-coffee { animation: brewFill 1.2s ease-out both; }
+@keyframes brewFill { from { transform: translateY(48px); } to { transform: translateY(0); } }
+.brew-steam { opacity: 0; animation: brewSteam 1.6s ease-in-out infinite; }
+.brew-steam.s2 { animation-delay: 0.5s; }
+@keyframes brewSteam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-8px); } }
+.brew-text { text-align: center; font-weight: 600; margin-top: 8px; }
+/* Thanks state: checkmark draws itself, circle pops, text slides up, shapes burst. */
+#donateThanksCard { text-align: center; }
+.thanks-burst { position: relative; height: 24px; }
+.burst-dot, .burst-plus { position: absolute; left: 50%; top: 18px; opacity: 0; animation: burstRise 0.9s ease-out forwards; }
+.burst-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.burst-dot.b2, .burst-dot.b5 { background: #f59e0b; }
+.burst-plus { color: #f59e0b; font-size: 15px; font-weight: 700; font-style: normal; line-height: 1; }
+.burst-plus.p2, .burst-plus.p4 { color: var(--red); }
+.burst-dot.b1 { --dx: -52px; --dy: -34px; animation-delay: 0.05s; }
+.burst-dot.b2 { --dx: -28px; --dy: -46px; animation-delay: 0.12s; }
+.burst-dot.b3 { --dx: 0px; --dy: -52px; animation-delay: 0.02s; }
+.burst-dot.b4 { --dx: 28px; --dy: -44px; animation-delay: 0.15s; }
+.burst-dot.b5 { --dx: 52px; --dy: -32px; animation-delay: 0.08s; }
+.burst-dot.b6 { --dx: -8px; --dy: -28px; animation-delay: 0.18s; }
+.burst-plus.p1 { --dx: -40px; --dy: -40px; animation-delay: 0.1s; }
+.burst-plus.p2 { --dx: 14px; --dy: -50px; animation-delay: 0.06s; }
+.burst-plus.p3 { --dx: 42px; --dy: -38px; animation-delay: 0.14s; }
+.burst-plus.p4 { --dx: -18px; --dy: -52px; animation-delay: 0.2s; }
+@keyframes burstRise { 0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(1); } }
+.thanks-check { width: 84px; height: 84px; margin: 6px auto 0; animation: thanksPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.thanks-check svg { width: 84px; height: 84px; }
+.thanks-circle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: drawStroke 0.5s ease-out 0.05s forwards; }
+.thanks-tick { stroke-dasharray: 100; stroke-dashoffset: 100; animation: drawStroke 0.35s ease-out 0.45s forwards; }
+@keyframes drawStroke { to { stroke-dashoffset: 0; } }
+@keyframes thanksPop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.thanks-title { font-size: 20px; font-weight: 700; margin-top: 14px; animation: thanksText 0.4s ease-out 0.35s both; }
+@keyframes thanksText { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- View description line ---------- */
+.view-desc { color: var(--muted); font-size: 14px; margin: -10px 0 18px; max-width: 640px; }
+
+/* ---------- How to use: 3D iPad mockup (pure CSS) ---------- */
+.ipad-stage { perspective: 1200px; display: flex; justify-content: center; padding: 12px 8px 40px; overflow: hidden; }
+.ipad { width: min(560px, 100%); aspect-ratio: 4 / 3; background: #1a1a1c; border-radius: 28px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 30px 60px rgba(0,0,0,0.35), 0 4px 12px rgba(0,0,0,0.2); transform: rotateX(8deg) rotateY(-12deg); animation: ipadFloat 6s ease-in-out infinite; }
+.ipad-screen { background: var(--bg); border-radius: 16px; flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; }
+.ipad-mini-head { display: flex; align-items: center; gap: 8px; }
+.ipad-mini-logo { width: 26px; height: 26px; border-radius: 8px; background: #fff; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); flex-shrink: 0; }
+.ipad-mini-logo img { width: 20px; height: 20px; object-fit: contain; }
+.ipad-mini-name { font-family: var(--font-head); font-weight: 700; font-size: 15px; }
+.ipad-mini-hero { font-family: var(--font-head); font-weight: 700; font-size: 17px; line-height: 1.25; margin-top: 14px; }
+.ipad-mini-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+.ipad-mini-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 4px; font-size: 10px; font-weight: 600; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ipad-mini-card i { width: 18px; height: 18px; border-radius: 6px; background: var(--red); display: block; }
+.ipad-home { width: 90px; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.35); margin: 12px auto 0; flex-shrink: 0; }
+@keyframes ipadFloat { 0%, 100% { transform: rotateX(8deg) rotateY(-12deg) translateY(0); } 50% { transform: rotateX(8deg) rotateY(-12deg) translateY(-8px); } }
+.how-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.steps { list-style: none; counter-reset: step; display: grid; gap: 10px; margin-top: 10px; }
+.steps li { counter-increment: step; display: flex; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.steps li::before { content: counter(step); flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.how-grid .card h4 { font-size: 14px; font-weight: 600; margin: 14px 0 4px; }
+.how-grid .card h4:first-of-type { margin-top: 10px; }
+.how-grid .card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+/* ---------- Motion: quick, purposeful, still for reduced motion ---------- */
+.view.active { animation: viewIn 0.28s ease-out both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.job-new { animation: jobIn 0.3s ease-out both; }
+@keyframes jobIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.ce-block, #fallbackEditor .block { animation: blockIn 0.22s ease-out both; }
+@keyframes blockIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.slash-menu { animation: menuPop 0.15s ease-out both; transform-origin: top left; }
+@keyframes menuPop { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+#playBtn svg { animation: icoPop 0.18s ease-out; }
+@keyframes icoPop { from { transform: scale(0.6); opacity: 0.5; } to { transform: scale(1); opacity: 1; } }
+#pdfCanvas { transition: opacity 0.2s ease; }
+#fontPreview { transition: opacity 0.18s ease; }
+.playlist li { transition: background 0.2s ease; }
+.job-meta .status { transition: background-color 0.2s ease, color 0.2s ease; }
+#mediaEl { transition: opacity 0.25s ease; }
+.font-card:active { transform: scale(0.97); }
+.ctrl-btn:active { transform: scale(0.92); }
+#toastWrap { position: fixed; left: 0; right: 0; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 100; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; padding: 0 16px; }
+.toast { background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: var(--shadow-lg); animation: toastIn 0.25s ease-out both, toastOut 0.3s ease-in 2.5s forwards; max-width: 100%; text-align: center; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(8px); } }
+.mini-spin { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--red); animation: spin 0.8s linear infinite; vertical-align: -2px; margin-right: 6px; }
 
 /* ---------- Media player ---------- */
 .drop-zone {
-  border: 1.5px dashed var(--line); border-radius: var(--radius);
-  padding: 28px 18px; text-align: center; color: var(--muted);
+  padding: 28px 18px; background: var(--surface);
   transition: border-color 0.15s ease, background 0.15s ease;
 }
+.drop-zone:hover { border-color: var(--line-strong); }
 .drop-zone.drag { border-color: var(--red); background: var(--red-soft); }
 .drop-zone svg { width: 40px; height: 40px; margin: 0 auto 10px; color: var(--red); }
 .player-grid { display: grid; gap: 16px; }
@@ -224,29 +460,33 @@ label.lbl { display: block; font-size: 13px; font-weight: 600; color: var(--mute
 .controls { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .seek-row { display: flex; align-items: center; gap: 10px; }
 .seek-row .time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); cursor: pointer; }
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 99px; background: var(--surface-3); border: 1px solid var(--line); cursor: pointer; }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--red); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
 input[type="range"]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--red); border: 2px solid #fff; }
 .seek-row input[type="range"] { flex: 1; }
 .ctrl-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .ctrl-btn {
   width: 38px; height: 38px; border-radius: 50%; display: inline-grid; place-items: center;
-  border: 1px solid var(--line); background: var(--surface);
+  border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm);
 }
-.ctrl-btn:hover { border-color: var(--red); color: var(--red); }
-.ctrl-btn.primary { background: var(--red); border-color: var(--red); color: #fff; width: 46px; height: 46px; }
+.ctrl-btn:hover { border-color: var(--red); color: var(--red); box-shadow: var(--shadow); }
+.ctrl-btn.primary { background: var(--red); border-color: var(--red); color: #fff; width: 46px; height: 46px; box-shadow: 0 2px 8px rgba(220,38,38,0.4); }
 .ctrl-btn.primary:hover { background: var(--red-dark); color: #fff; }
 .ctrl-btn.on { background: var(--red-soft); border-color: var(--red); color: var(--red); }
 .ctrl-btn svg { width: 18px; height: 18px; }
 .vol-wrap { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .vol-wrap input[type="range"] { width: 90px; }
 .playlist { list-style: none; }
-.playlist li {
-  display: flex; align-items: center; gap: 10px; padding: 10px 8px;
-  border-bottom: 1px solid var(--line); cursor: pointer; border-radius: 8px;
-}
-.playlist li:hover { background: var(--surface-2); }
+.playlist li { cursor: pointer; }
 .playlist li.active { background: var(--red-soft); }
+/* Playing indicator: three bars on the active row, animated only while playing. */
+.playlist .eq { display: none; width: 16px; height: 16px; flex-shrink: 0; align-items: flex-end; gap: 2px; }
+.playlist li.active .eq { display: inline-flex; }
+.playlist .eq i { width: 3px; height: 30%; background: var(--red); border-radius: 2px; }
+#playlist.playing .eq i { animation: eqBounce 0.9s ease-in-out infinite; }
+#playlist.playing .eq i:nth-child(2) { animation-delay: 0.15s; }
+#playlist.playing .eq i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes eqBounce { 0%, 100% { height: 30%; } 50% { height: 100%; } }
 .playlist li .nm { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .playlist li .du { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .playlist li .rm { color: var(--muted); padding: 4px; border-radius: 6px; flex-shrink: 0; }
@@ -257,20 +497,21 @@ input[type="range"]::-moz-range-thumb { width: 13px; height: 13px; border-radius
 .font-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 @media (min-width: 700px) { .font-grid { grid-template-columns: repeat(5, 1fr); } }
 .font-card {
-  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px;
-  background: var(--surface); text-align: left; min-height: 74px;
+  border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px;
+  background: var(--surface); text-align: left; min-height: 74px; min-width: 0;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.font-card:hover { border-color: var(--red); }
+.font-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
 .font-card.selected { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-ring); }
-.font-card .sample { font-size: 24px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.font-card .fname { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.font-card .sample { display: block; font-size: 24px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.font-card .fname { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .font-controls { display: grid; gap: 14px; }
 @media (min-width: 700px) { .font-controls { grid-template-columns: 1fr 1fr; } }
 .ctl-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-.seg button { padding: 7px 13px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.seg button.on { background: var(--red); color: #fff; }
+.seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; padding: 3px; gap: 2px; }
+.seg button { padding: 7px 13px; font-size: 13px; font-weight: 600; color: var(--muted); border-radius: 999px; transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+.seg button:hover { color: var(--ink); }
+.seg button.on { background: var(--red); color: #fff; box-shadow: 0 1px 3px rgba(220,38,38,0.4); }
 .toggle { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; cursor: pointer; }
 .toggle input { accent-color: var(--red); width: 17px; height: 17px; }
 .color-swatch { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
@@ -285,7 +526,9 @@ html.dark .preview-box.checker { background-color: #1f232d; }
 .slider-row output { font-size: 13px; color: var(--muted); min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ---------- PDF viewer ---------- */
-.pdf-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); position: sticky; top: calc(var(--header-h) + 8px); z-index: 20; box-shadow: var(--shadow); }
+.pdf-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); position: sticky; top: calc(var(--header-h) + 8px); z-index: 20; box-shadow: var(--shadow-sm); }
+.pdf-toolbar-main { display: contents; }
+.pdf-more-btn, .pdf-more-menu { display: none; }
 .pdf-toolbar .grp { display: flex; align-items: center; gap: 4px; }
 .pdf-toolbar .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
 .pdf-page-input { width: 58px; text-align: center; padding: 7px 6px; }
@@ -300,10 +543,10 @@ html.dark .preview-box.checker { background-color: #1f232d; }
   overflow-y: auto; position: sticky; top: calc(var(--header-h) + 76px);
 }
 .pdf-sidebar h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
-.pdf-thumb { display: block; width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 4px; margin-bottom: 8px; background: var(--surface-2); cursor: pointer; text-align: center; }
-.pdf-thumb:hover { border-color: var(--red); }
+.pdf-thumb { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 4px; margin-bottom: 8px; background: var(--surface-2); cursor: pointer; text-align: center; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.pdf-thumb:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
 .pdf-thumb.active { border-color: var(--red); box-shadow: 0 0 0 2px var(--red-ring); }
-.pdf-thumb canvas { width: 100%; height: auto; background: #fff; border-radius: 3px; }
+.pdf-thumb canvas { width: 100%; height: auto; background: #fff; border-radius: 6px; }
 .pdf-thumb .pg { font-size: 11px; color: var(--muted); margin-top: 3px; }
 .pdf-main { flex: 1; min-width: 0; display: flex; justify-content: center; }
 .pdf-page-stage { position: relative; background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.18); border-radius: 4px; line-height: 0; }
@@ -313,8 +556,18 @@ html.dark .preview-box.checker { background-color: #1f232d; }
 .pdf-loading .spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--red); margin: 0 auto 12px; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 767px) {
-  .pdf-sidebar { display: none; position: fixed; left: 12px; top: calc(var(--header-h) + 70px); bottom: 16px; z-index: 40; box-shadow: 0 12px 40px rgba(0,0,0,0.3); max-height: none; }
-  .pdf-sidebar.open { display: block; }
+  .pdf-sidebar { left: 12px; top: calc(var(--header-h) + 12px); bottom: 12px; max-height: none; width: 210px; }
+  .pdf-toolbar { position: relative; flex-direction: column; align-items: stretch; gap: 8px; padding: 8px; }
+  .pdf-toolbar-main { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+  .pdf-toolbar-main::-webkit-scrollbar { display: none; }
+  .pdf-toolbar-main .grp { flex-shrink: 0; }
+  .pdf-toolbar-main .sep { display: none; }
+  .pdf-more-group { display: none; }
+  .pdf-more-btn { display: inline-grid; flex-shrink: 0; }
+  .pdf-toolbar .icon-btn { width: 40px; height: 40px; }
+  .pdf-toolbar .btn.small { padding: 8px 10px; min-height: 40px; }
+  .pdf-find { min-width: 0; width: 100%; order: 0; }
+  .pdf-more-menu { display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; padding: 4px; box-shadow: var(--shadow-lg); }
 }
 
 /* ---------- Notes ---------- */
@@ -325,8 +578,7 @@ html.dark .preview-box.checker { background-color: #1f232d; }
 .notes-side h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .notes-list { list-style: none; overflow-y: auto; max-height: 46vh; }
 @media (min-width: 860px) { .notes-list { max-height: 62vh; } }
-.notes-item { display: flex; align-items: center; gap: 4px; border-radius: 8px; }
-.notes-item:hover { background: var(--surface-2); }
+.notes-item { gap: 4px; }
 .notes-item.active { background: var(--red-soft); }
 .notes-item .tw { width: 22px; height: 22px; flex-shrink: 0; display: grid; place-items: center; color: var(--muted); border-radius: 6px; }
 .notes-item .tw:hover { background: var(--surface); color: var(--ink); }
@@ -361,9 +613,9 @@ html.dark .preview-box.checker { background-color: #1f232d; }
 }
 .block-text:empty::before { content: "Type / for blocks"; color: var(--muted); opacity: 0.55; pointer-events: none; }
 .block-text.done { text-decoration: line-through; color: var(--muted); }
-.block-h1 .block-text { font-family: "Space Grotesk", sans-serif; font-size: 26px; font-weight: 700; line-height: 1.25; }
-.block-h2 .block-text { font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 700; line-height: 1.3; }
-.block-h3 .block-text { font-family: "Space Grotesk", sans-serif; font-size: 18px; font-weight: 700; line-height: 1.35; }
+.block-h1 .block-text { font-family: var(--font-head); font-size: 26px; font-weight: 700; line-height: 1.25; }
+.block-h2 .block-text { font-family: var(--font-head); font-size: 22px; font-weight: 700; line-height: 1.3; }
+.block-h3 .block-text { font-family: var(--font-head); font-size: 18px; font-weight: 700; line-height: 1.35; }
 .block-quote .block-text { color: var(--muted); font-style: italic; }
 .block-code .block-text {
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -378,11 +630,8 @@ html.dark .preview-box.checker { background-color: #1f232d; }
   box-shadow: 0 12px 40px rgba(0,0,0,0.22); padding: 6px;
 }
 .slash-menu .sm-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 6px 10px 4px; }
-.slash-item { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; }
+.slash-item { padding: 8px 10px; font-weight: 400; }
 .slash-item:hover, .slash-item.sel { background: var(--surface-2); }
-.slash-item .ic { width: 30px; height: 30px; flex-shrink: 0; border: 1px solid var(--line); border-radius: 8px; display: grid; place-items: center; color: var(--red); font-weight: 700; font-size: 13px; }
-.slash-item .nm { font-size: 14px; font-weight: 600; }
-.slash-item .ds { font-size: 12px; color: var(--muted); }
 .notes-topbar { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
 
 /* ---------- Plyr (open source player) ---------- */
@@ -406,7 +655,7 @@ html.dark .preview-box.checker { background-color: #1f232d; }
 #editorjsHolder .ce-toolbar__content { max-width: none; }
 #editorjsHolder .codex-editor__redactor { padding-bottom: 120px !important; }
 #editorjsHolder .cdx-checklist__item-checkbox { accent-color: var(--red); }
-.outline-item { display: block; width: 100%; text-align: left; padding: 6px 8px; border-radius: 6px; font-size: 13px; color: var(--ink); }
+.outline-item { padding: 6px 8px; font-size: 13px; font-weight: 400; color: var(--ink); }
 .outline-item:hover { background: var(--surface-2); color: var(--red); }
 .stat-line { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .support-btn svg { width: 15px; height: 15px; }
@@ -414,6 +663,96 @@ html.dark .preview-box.checker { background-color: #1f232d; }
   .support-btn .st { display: none; }
   .support-btn { padding: 7px 10px; }
   .brand-tag { display: none; }
+}
+/* ---------- Terms page ---------- */
+.terms-card h3 { margin-top: 22px; font-size: 17px; }
+.terms-card h3:first-child { margin-top: 0; }
+.terms-card p { margin-top: 8px; }
+.terms-card ul { margin: 8px 0 0 20px; }
+.terms-card li { margin-top: 5px; }
+
+/* ---------- Notes sidebar toggle (phones) ---------- */
+#notesSideToggle { display: none; }
+
+/* ---------- Mobile: 375px audit rules ---------- */
+@media (max-width: 859px) {
+  #notesSideToggle { display: inline-flex; }
+  /* Shared drawer: the closed state, transition, and open state for
+     both phone sidebars (PDF thumbnails, Notes pages). */
+  .drawer {
+    position: fixed; z-index: 40; background: var(--surface);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    transform: translateX(-105%); visibility: hidden;
+    transition: transform 0.25s ease-out, visibility 0.25s;
+  }
+  .drawer.open { transform: translateX(0); visibility: visible; }
+  .notes-side { left: 0; top: var(--header-h); bottom: 0; width: min(300px, 85vw); border-right: 1px solid var(--line); overflow-y: auto; }
+  .notes-shell.side-open .notes-side { transform: translateX(0); visibility: visible; }
+  .notes-side .notes-list { max-height: none; flex: 1; }
+}
+/* Tablets 768-859px: the PDF sidebar stays a visible sticky sidebar
+   here, as before. The drawer behavior starts below 768px only. */
+@media (min-width: 768px) and (max-width: 859px) {
+  .pdf-sidebar.drawer { position: sticky; transform: none; visibility: visible; box-shadow: none; }
+}
+@media (max-width: 700px) {
+  .page { padding: 20px 14px calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .card + .card { margin-top: 20px; }
+  .toggle { min-height: 44px; }
+  .font-card { padding: 14px; }
+  .font-card .sample { font-size: 20px; }
+  .font-grid { gap: 12px; }
+  #editorjsHolder .ce-toolbar__settings-btn { display: none !important; }
+  #editorjsHolder .ce-block__content { padding-left: 34px; }
+  #editorjsHolder .codex-editor__redactor { padding-bottom: 32px !important; }
+  .header-inner { padding: 0 12px; gap: 8px; }
+  .brand-name { font-size: 18px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .header-inner .lang-seg button { padding: 12px 12px; }
+  .field { min-height: 44px; }
+  .seg button { padding: 12px 13px; }
+  .slider-row input[type="range"] { height: 44px; background: transparent; border: none; }
+  .slider-row input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); }
+  .slider-row input[type="range"]::-moz-range-track { height: 6px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); }
+  .toggle input { width: 22px; height: 22px; }
+  .block .todo-box { width: 22px; height: 22px; }
+  .color-swatch input[type="color"] { width: 44px; height: 44px; }
+  .plyr__control { min-height: 44px; min-width: 40px; }
+  .plyr__progress input[type="range"], .plyr__volume input[type="range"] { height: 44px; }
+  .btn { min-height: 44px; }
+  .btn.small { padding: 10px 14px; }
+  .support-btn { min-height: 44px; }
+  .back-btn { padding: 10px 14px 10px 10px; min-height: 44px; }
+  .view-head { gap: 10px; }
+  .view-head h1 { font-size: 22px; }
+  .dl-form select.field { width: 100%; }
+  .dl-form .toolbar-row { width: 100%; }
+  .dl-form .toolbar-row .btn { flex: 1; }
+  #dlFilterSeg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  #dlFilterSeg::-webkit-scrollbar { display: none; }
+  .job-actions .btn { min-height: 44px; }
+  .ctrl-btn { width: 44px; height: 44px; }
+  .ctrl-btn.primary { width: 48px; height: 48px; }
+  .playlist li { padding: 12px 8px; }
+  .playlist li .rm { width: 32px; height: 32px; padding: 8px; display: grid; place-items: center; }
+  .notes-item .mini { width: 32px; height: 32px; }
+  .notes-item .tt { padding: 10px 6px 10px 2px; }
+  .notes-title { font-size: 26px; min-height: 44px; }
+  .donate-layout { grid-template-columns: 1fr; }
+  .wn-backdrop { align-items: flex-end; padding: 0; }
+  .wn-card { border-radius: 20px 20px 0 0; max-height: 86vh; }
+  .ipad { border-radius: 20px; padding: 10px; }
+  .ipad-screen { padding: 10px 12px; border-radius: 12px; }
+  .ipad-mini-hero { font-size: 14px; margin-top: 10px; }
+  .ipad-mini-grid { gap: 5px; margin-top: 10px; }
+  .ipad-mini-card { font-size: 9px; padding: 8px 2px; }
+  .ipad-mini-card i { width: 14px; height: 14px; }
+  .ipad-home { width: 64px; margin-top: 8px; }
+  .notes-editor { padding: 18px 16px 48px; }
+  .block-h1 .block-text { font-size: 24px; }
+  .block-h2 .block-text { font-size: 21px; }
+  .slash-menu { width: calc(100vw - 32px); max-width: 280px; }
+  .pdf-page-input { height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -427,20 +766,44 @@ html[lang="my"] .block-text, html[lang="my"] .block-h1 .block-text,
 html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
   font-family: "Noto Sans Myanmar", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+html[lang="my"] body { line-height: 1.7; }
+html[lang="my"] h1, html[lang="my"] h2, html[lang="my"] h3, html[lang="my"] .display, html[lang="my"] .brand-name { line-height: 1.5; }
 .lang-seg button { font-size: 13px; padding: 8px 11px; }
 
 /* ---------- Reconciliation additions ---------- */
 .video-wrap .plyr { width: 100%; height: 100%; }
 .audio-art { pointer-events: none; }
-.chip { display: inline-flex; align-items: center; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; }
-.chip:hover { border-color: var(--red); }
-#pdfViewer.no-sidebar .pdf-sidebar { display: none; }
+.chip { display: inline-flex; align-items: center; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease; }
+.chip:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.chip.on { background: var(--red-soft); border-color: var(--red); color: var(--red); font-weight: 600; }
+@media (min-width: 768px) { #pdfViewer.no-sidebar .pdf-sidebar { display: none; } }
 .notes-item .mini.fav-on { color: var(--red); }
 .slash-item.sel { background: var(--surface-2); }
 @media (hover: none) { .notes-item .mini { display: grid; } }
 </style>
 </head>
 <body>
+
+<div id="bootLoader" aria-hidden="true">
+  <div class="boot-inner">
+    <img class="boot-logo" src="logo-red.png" alt="">
+    <p class="boot-name">NES Tools</p>
+    <div class="boot-bar track"><i id="bootBarFill"></i></div>
+  </div>
+</div>
+<div id="maintenanceScreen" class="maintenance hidden" aria-hidden="true">
+  <div class="maintenance-inner">
+    <img class="maintenance-logo" src="logo-red.png" alt="">
+    <h1>Under maintenance</h1>
+    <p>We're updating NES Tools. We'll be back soon.</p>
+  </div>
+</div>
+<script>
+/* Loading screen: never sticks, hides at 2.5s even if the app script fails. */
+window.__bootStart = Date.now();
+try { var __bf = document.getElementById('bootBarFill'); if (__bf) __bf.style.width = '15%'; } catch (e) {}
+setTimeout(function () { var el = document.getElementById('bootLoader'); if (el) el.classList.add('boot-done'); }, 2500);
+</script>
 
 <header class="site-header">
   <div class="header-inner">
@@ -469,39 +832,65 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
   <!-- ================= HOME ================= -->
   <section class="view" id="view-home">
     <div class="hero">
-      <h1>Everyday tools, <span class="accent">one red toolbox.</span></h1>
-      <p>Download files with a real queue, play your own media, make text art from fonts, read PDFs, and keep notes. Everything runs in your browser.</p>
+      <div class="hero-lockup">
+        <span class="hero-logo"><img src="logo-red.png" alt="NES Tools logo"></span>
+        <div>
+          <h1>Everyday tools, <span class="accent">one red toolbox.</span></h1>
+          <p class="hero-tag">Download files with a real queue, play your own media, make text art from fonts, read PDFs, and keep notes. Everything runs in your browser.</p>
+        </div>
+      </div>
+      <p class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Five tools. No account. Nothing leaves your device.</p>
+      <p class="hero-version" id="heroVersion" data-no-i18n></p>
     </div>
     <div class="tool-grid">
       <article class="tool-card">
-        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
         <h2>Downloader</h2>
         <p>Download manager for direct file links. Queue, pause, resume, speed and history.</p>
-        <a class="btn open-btn" href="#downloader">Open tool</a>
+        <p class="tool-do">Queue files, pause and resume, and save them again later.</p>
+        <a class="btn ghost open-btn" href="#downloader">Open tool<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="tool-card">
-        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5v15l10-7.5z" fill="currentColor" stroke="none"/><path d="M18 8.5v7"/><path d="M21 6v12"/></svg></span>
         <h2>Media Player</h2>
         <p>Play your own video and audio files with a playlist, seek, speed and fullscreen.</p>
-        <a class="btn open-btn" href="#player">Open tool</a>
+        <p class="tool-do">Drop in video or audio and keep a playlist that survives reloads.</p>
+        <a class="btn ghost open-btn" href="#player">Open tool<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="tool-card">
-        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 16L16 4l2 2L8 18H6v-2z"/><path d="M14 6l2 2"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20L12 4l7 16"/><path d="M7.5 14h9"/><path d="M16 20.5L21 15.5"/></svg></span>
         <h2>Fonts</h2>
         <p>Style text in beautiful fonts, export it as a PNG, or download the font file.</p>
-        <a class="btn open-btn" href="#fonts">Open tool</a>
+        <p class="tool-do">Style text, export PNGs up to 4x, or download the font file.</p>
+        <a class="btn ghost open-btn" href="#fonts">Open tool<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="tool-card">
-        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/><path d="M9 13.5h6"/><path d="M9 17.5h4"/></svg></span>
         <h2>PDF Viewer</h2>
         <p>Read PDFs with thumbnails, search, zoom, rotate and fullscreen, like Preview.</p>
-        <a class="btn open-btn" href="#pdf">Open tool</a>
+        <p class="tool-do">Thumbnails, search, zoom, and rotate, with recent files.</p>
+        <a class="btn ghost open-btn" href="#pdf">Open tool<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="tool-card">
-        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6"/><path d="M9 12h4"/><path d="M9 16.5l1.5 1.5 2.5-3"/></svg></span>
         <h2>Notes</h2>
         <p>Block based notes with pages, todos, and Markdown export. Autosaves locally.</p>
-        <a class="btn open-btn" href="#notes">Open tool</a>
+        <p class="tool-do">Pages and blocks with to dos, autosaved on this device.</p>
+        <a class="btn ghost open-btn" href="#notes">Open tool<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="tool-card">
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M10 9.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <h2>How to use</h2>
+        <p>Learn every tool in a few short steps.</p>
+        <p class="tool-do">See how each tool works.</p>
+        <a class="btn ghost open-btn" href="#how-to-use">Open guide<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="tool-card">
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 10h1a3.5 3.5 0 0 1 0 7h-1"/><path d="M8 2.5c0 1.2 1.2 1.2 1.2 2.4"/><path d="M12.5 2.5c0 1.2 1.2 1.2 1.2 2.4"/></svg></span>
+        <h2>Buy the creator a cup of coffee</h2>
+        <p>Help keep NES Tools free with a cup of coffee.</p>
+        <p class="tool-do">Buy a coffee with KBZPay to support the app.</p>
+        <a class="btn ghost open-btn" href="#donate">Buy a coffee<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
 
@@ -523,6 +912,7 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
       <div class="spacer"></div>
       <span class="note" id="dlCountLabel"></span>
     </div>
+    <p class="view-desc">Paste a direct file link. The app downloads it in your browser and saves finished files on this device.</p>
 
     <div class="card">
       <h3>Add a download</h3>
@@ -556,7 +946,7 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
     <div class="card">
       <h3>Queue</h3>
       <p class="sub">Up to 3 downloads run at once. Pause keeps what is already downloaded, and Resume continues from there when the server allows it.</p>
-      <div id="dlEmpty" class="empty">
+      <div id="dlEmpty" class="empty placeholder">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
         <h3>No downloads yet</h3>
         <p>Add a direct file link above to start your first download.</p>
@@ -596,6 +986,7 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
       <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
       <h1>Media Player</h1>
     </div>
+    <p class="view-desc">Play video and audio from your device. Your playlist is saved in this browser.</p>
 
     <div class="player-grid">
       <div>
@@ -629,7 +1020,7 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
       <div class="card" style="margin-top:0;">
         <h3>Playlist</h3>
         <p class="sub">Files stay on your device and are cleared when you close the tab.</p>
-        <div class="drop-zone" id="dropZone">
+        <div class="drop-zone placeholder" id="dropZone">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
           <p><b>Drop video or audio files here</b></p>
           <p style="font-size:13px;">or</p>
@@ -653,6 +1044,7 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
       <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
       <h1>Fonts</h1>
     </div>
+    <p class="view-desc">Style text, export it as a PNG, or download the font file.</p>
 
     <div class="card">
       <label class="lbl" for="fontText">Your text</label>
@@ -670,9 +1062,12 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
       </div>
     </div>
 
-    <div class="card">
-      <h3>Style</h3>
-      <div class="font-controls">
+    <div class="card" id="fontStyleCard">
+      <div class="toolbar-row" style="justify-content: space-between;">
+        <h3 style="margin: 0;">Style</h3>
+        <button class="btn ghost small" type="button" id="fontStyleToggle" aria-expanded="true">Hide style</button>
+      </div>
+      <div class="font-controls" id="fontControls" style="margin-top: 14px;">
         <div>
           <label class="lbl">Size</label>
           <div class="slider-row"><input type="range" id="fontSize" min="16" max="160" value="64"><output id="fontSizeOut">64 px</output></div>
@@ -739,10 +1134,11 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
       <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
       <h1>PDF Viewer</h1>
     </div>
+    <p class="view-desc">Read PDFs with thumbnails, search, and zoom. Files stay on your device.</p>
 
     <div id="pdfEmpty">
       <div class="card">
-        <div class="drop-zone" id="pdfDropZone">
+        <div class="drop-zone placeholder" id="pdfDropZone">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
           <p><b>Drop a PDF here</b></p>
           <p style="font-size:13px;">or</p>
@@ -761,43 +1157,52 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
 
     <div id="pdfViewer" class="hidden">
       <div class="pdf-toolbar" id="pdfToolbar">
-        <div class="grp">
-          <button class="icon-btn" id="pdfSideToggle" type="button" aria-label="Toggle sidebar" title="Toggle sidebar (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></button>
-          <button class="icon-btn" id="pdfPrev" type="button" aria-label="Previous page" title="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <input class="field pdf-page-input" id="pdfPageInput" type="number" min="1" value="1" aria-label="Page number">
-          <span class="note" id="pdfPageTotal">/ 0</span>
-          <button class="icon-btn" id="pdfNext" type="button" aria-label="Next page" title="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        <div class="pdf-toolbar-main">
+          <div class="grp">
+            <button class="icon-btn" id="pdfSideToggle" type="button" aria-label="Toggle sidebar" title="Toggle sidebar (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></button>
+            <button class="icon-btn" id="pdfPrev" type="button" aria-label="Previous page" title="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <input class="field pdf-page-input" id="pdfPageInput" type="number" min="1" value="1" aria-label="Page number">
+            <span class="note" id="pdfPageTotal">/ 0</span>
+            <button class="icon-btn" id="pdfNext" type="button" aria-label="Next page" title="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+          <div class="sep"></div>
+          <div class="grp">
+            <button class="icon-btn" id="pdfZoomOut" type="button" aria-label="Zoom out" title="Zoom out (-)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+            <span class="pdf-zoom-label" id="pdfZoomLabel">100%</span>
+            <button class="icon-btn" id="pdfZoomIn" type="button" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button class="btn ghost small" id="pdfFitW" type="button">Fit width</button>
+            <button class="btn ghost small" id="pdfFitP" type="button">Fit page</button>
+          </div>
+          <div class="sep pdf-more-sep"></div>
+          <div class="grp pdf-more-group">
+            <button class="icon-btn" id="pdfRotL" type="button" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+            <button class="icon-btn" id="pdfRotR" type="button" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
+          </div>
+          <div class="sep pdf-more-sep"></div>
+          <div class="grp pdf-more-group">
+            <button class="icon-btn" id="pdfFs" type="button" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+            <button class="icon-btn" id="pdfDownload" type="button" aria-label="Download PDF" title="Download this PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>
+            <button class="icon-btn" id="pdfClose" type="button" aria-label="Close file" title="Close file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+          </div>
+          <button class="icon-btn pdf-more-btn" id="pdfMoreBtn" type="button" aria-label="More options" title="More options" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
         </div>
-        <div class="sep"></div>
-        <div class="grp">
-          <button class="icon-btn" id="pdfZoomOut" type="button" aria-label="Zoom out" title="Zoom out (-)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
-          <span class="pdf-zoom-label" id="pdfZoomLabel">100%</span>
-          <button class="icon-btn" id="pdfZoomIn" type="button" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button class="btn ghost small" id="pdfFitW" type="button">Fit width</button>
-          <button class="btn ghost small" id="pdfFitP" type="button">Fit page</button>
-        </div>
-        <div class="sep"></div>
-        <div class="grp">
-          <button class="icon-btn" id="pdfRotL" type="button" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
-          <button class="icon-btn" id="pdfRotR" type="button" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
-        </div>
-        <div class="sep"></div>
         <div class="pdf-find">
           <input class="field" id="pdfFindInput" type="search" placeholder="Find in document" aria-label="Find in document" autocomplete="off">
           <span class="pdf-find-count" id="pdfFindCount"></span>
           <button class="icon-btn" id="pdfFindPrev" type="button" aria-label="Previous match" title="Previous match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
           <button class="icon-btn" id="pdfFindNext" type="button" aria-label="Next match" title="Next match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         </div>
-        <div class="sep"></div>
-        <div class="grp">
-          <button class="icon-btn" id="pdfFs" type="button" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
-          <button class="icon-btn" id="pdfDownload" type="button" aria-label="Download PDF" title="Download this PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>
-          <button class="icon-btn" id="pdfClose" type="button" aria-label="Close file" title="Close file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        <div class="pdf-more-menu hidden" id="pdfMoreMenu">
+          <button type="button" class="menu-row" data-more="rotL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Rotate left</button>
+          <button type="button" class="menu-row" data-more="rotR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Rotate right</button>
+          <button type="button" class="menu-row" data-more="fs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Fullscreen</button>
+          <button type="button" class="menu-row" data-more="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Download PDF</button>
+          <button type="button" class="menu-row" data-more="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Close file</button>
         </div>
       </div>
 
       <div class="pdf-body">
-        <aside class="pdf-sidebar" id="pdfSidebar">
+        <aside class="pdf-sidebar drawer" id="pdfSidebar">
           <h4>Pages</h4>
           <div id="pdfThumbs"></div>
           <div id="pdfOutlineWrap" class="hidden">
@@ -823,11 +1228,13 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
       <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
       <h1>Notes</h1>
       <div class="spacer"></div>
+      <button class="btn ghost" type="button" id="notesSideToggle" aria-label="Toggle pages" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>Pages</button>
       <button class="btn ghost" type="button" id="notesExportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Export Markdown</button>
     </div>
+    <p class="view-desc">Block based notes with pages and to dos. Everything autosaves locally.</p>
 
     <div class="notes-shell">
-      <aside class="notes-side">
+      <aside class="notes-side drawer">
         <div class="toolbar-row" style="justify-content: space-between;">
           <h3>Pages</h3>
           <button class="btn small" type="button" id="notesNewBtn">New page</button>
@@ -855,13 +1262,62 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
       <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
       <h1>Terms and Conditions</h1>
     </div>
-    <div class="card">
-      <p><b>What NES Tools is.</b> NES Tools is a set of small utilities that run fully in your browser: a download manager, a media player, a fonts studio, a PDF viewer, and notes. No account is needed and nothing is uploaded to a server.</p>
-      <p style="margin-top:12px;"><b>Your files stay yours.</b> Files you open or download stay on your device. Notes, download history, and saved files are stored locally in your browser, and you can clear them at any time from the app or your browser settings.</p>
-      <p style="margin-top:12px;"><b>Your responsibility.</b> You are responsible for what you download and for having the right to save it. Only download files you are allowed to keep, and respect the rights of the people who made them.</p>
-      <p style="margin-top:12px;"><b>Third party links.</b> NES Tools is not responsible for files from third party links. If a link points to something harmful or that you do not have the right to use, do not download it.</p>
-      <p style="margin-top:12px;"><b>No warranty.</b> The tools are provided as is, with no warranty of any kind. Use them at your own risk, and keep backups of anything important.</p>
-      <p style="margin-top:12px;"><b>Changes.</b> These terms may change when the app changes. The version in the app is the current one.</p>
+    <div class="card terms-card">
+      <p>Last updated: 9 December 2026. These terms cover your use of NES Tools. Please read them before using the app.</p>
+      <h3>1. Acceptance of terms</h3>
+      <p>By opening or using NES Tools, you agree to these terms. If you do not agree, please do not use the app.</p>
+      <p>You must be old enough to accept terms in your country, or use the app with a parent or guardian.</p>
+      <p>We may update these terms when the app changes. The version shown in the app is the current one.</p>
+      <h3>2. What NES Tools is</h3>
+      <p>NES Tools is a free set of utilities that runs fully in your browser. There is no account, no sign in, and no server that stores your files.</p>
+      <ul>
+        <li><b>Downloader:</b> saves files from direct links you paste, with a queue, pause, resume, speed, and history.</li>
+        <li><b>Media Player:</b> plays video and audio files from your device, with a playlist that is saved in your browser.</li>
+        <li><b>Fonts:</b> styles your text in different fonts, exports it as a PNG, and can download the font file.</li>
+        <li><b>PDF Viewer:</b> opens and reads PDF files with thumbnails, search, zoom, and rotation.</li>
+        <li><b>Notes:</b> block based notes with pages, to dos, and Markdown export, autosaved in your browser.</li>
+      </ul>
+      <h3>3. User responsibilities</h3>
+      <p>Use the tools lawfully and only for things you have the right to do.</p>
+      <p>Only download files you are allowed to keep. Respect the rights of the people who made them.</p>
+      <p>Do not use NES Tools to harm others, to break the law, or to get around the rules of another service.</p>
+      <p>Keep your device and browser up to date, and do not open files from links you do not trust.</p>
+      <h3>4. Downloads and third party links</h3>
+      <p>The Downloader fetches files from links you paste. Those links point to other servers that we do not own or control.</p>
+      <p>Some servers block browser downloads. When that happens the app shows a clear error and an option to open the link instead.</p>
+      <p>We are not responsible for what third party links contain. If a file looks harmful, or you do not have the right to use it, do not download it.</p>
+      <p>Links to the NES Digital Hub store open in a new tab. Buying anything there is covered by that store's own terms, not by these.</p>
+      <h3>5. Your content and files</h3>
+      <p>Everything you open, download, write, or save in NES Tools belongs to you.</p>
+      <p>Your files, notes, playlist, and history are stored only on your device, in your browser. Nothing is uploaded to us.</p>
+      <p>You can export your notes as Markdown and save your downloads again from History. Keep your own backups of anything important.</p>
+      <p>Clearing the app data in your browser deletes your notes, history, and saved files from that browser. Export anything you want to keep first.</p>
+      <h3>6. Intellectual property</h3>
+      <p>The NES Tools name, logo, and design belong to NES. Do not copy them or pass the app off as your own.</p>
+      <p>The fonts in the Fonts tool come from Google Fonts and other open sources. Each font keeps its own license, and the app shows the font name so you can check it.</p>
+      <p>The app uses open source libraries, including PDF.js, Plyr, Editor.js, and StreamSaver. Their licenses are listed with the libraries.</p>
+      <p>Your own content stays yours, and we claim no rights over it.</p>
+      <h3>7. Privacy and data stored on your device</h3>
+      <p>NES Tools does not collect your data. There is no account, no analytics, and no tracking.</p>
+      <p>Settings, notes, download history, playlists, and saved files are kept on your device using localStorage and IndexedDB.</p>
+      <p>Fonts and libraries load from public CDNs. They do not receive your files or notes. See the Cookie Policy for the full picture.</p>
+      <p>Because everything is stored on your device, we cannot recover your notes or files if you clear your browser data.</p>
+      <h3>8. Availability and changes to the app</h3>
+      <p>NES Tools is provided as a free service and may change at any time. Features can be added, changed, or removed.</p>
+      <p>The app needs an internet connection to load its fonts and libraries the first time. After that, most tools work offline except downloads and font loading.</p>
+      <p>We do not promise that the app will always be available or free of errors.</p>
+      <p>When these terms change, the new version applies from the day it appears in the app.</p>
+      <h3>9. Limitation of liability</h3>
+      <p>NES Tools is provided as is, with no warranty of any kind, including that it will work without interruption or error.</p>
+      <p>We are not liable for lost files, lost notes, or damage caused by files you downloaded from third party links.</p>
+      <p>Our total liability, if any, is limited to the amount you paid for NES Tools, which is zero.</p>
+      <p>Nothing in these terms limits liability that cannot be limited by law.</p>
+      <h3>10. Governing law</h3>
+      <p>These terms are governed by the laws of Myanmar.</p>
+      <p>Any dispute about these terms or the app will be handled under the laws of Myanmar.</p>
+      <h3>11. Contact</h3>
+      <p>If you have questions about these terms, contact us through the NES Digital Hub store or on the <a href="#contact">Contact us</a> page.</p>
+      <p>For problems with a purchase from the store, contact the store directly, since store purchases are separate from this app.</p>
     </div>
   </section>
 
@@ -879,12 +1335,211 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
     </div>
   </section>
 
+  <!-- ================= HOW TO USE ================= -->
+  <section class="view" id="view-how-to-use">
+    <div class="view-head">
+      <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
+      <h1>How to use NES Tools</h1>
+    </div>
+    <p class="view-desc">A quick guide to every tool. Everything runs on your device.</p>
+    <div class="ipad-stage" aria-hidden="true">
+      <div class="ipad">
+        <div class="ipad-screen">
+          <div class="ipad-mini-head">
+            <span class="ipad-mini-logo"><img src="logo-red.png" alt=""></span>
+            <span class="ipad-mini-name">NES Tools</span>
+          </div>
+          <p class="ipad-mini-hero">Everyday tools, one red toolbox.</p>
+          <div class="ipad-mini-grid">
+            <span class="ipad-mini-card"><i></i>Download</span>
+            <span class="ipad-mini-card"><i></i>Player</span>
+            <span class="ipad-mini-card"><i></i>Fonts</span>
+            <span class="ipad-mini-card"><i></i>PDF</span>
+            <span class="ipad-mini-card"><i></i>Notes</span>
+          </div>
+        </div>
+        <span class="ipad-home"></span>
+      </div>
+    </div>
+    <div class="how-grid">
+      <div class="card">
+        <h3>Downloader</h3>
+        <ol class="steps">
+          <li>Paste a direct file link into the box.</li>
+          <li>Tap Add download and watch the queue.</li>
+          <li>Pause or resume any download, any time.</li>
+          <li>When it finishes, tap Save to keep the file.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Media Player</h3>
+        <ol class="steps">
+          <li>Tap Add files and pick video or audio from your device.</li>
+          <li>Pick a track from the playlist.</li>
+          <li>Use the controls, or Space to play and pause.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Fonts</h3>
+        <ol class="steps">
+          <li>Type your text in the box.</li>
+          <li>Pick a font from the grid.</li>
+          <li>Adjust size, color, and style.</li>
+          <li>Tap Download PNG to save your text as an image.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>PDF Viewer</h3>
+        <ol class="steps">
+          <li>Tap Choose a PDF file and pick a file.</li>
+          <li>Flip pages with the arrows or the page number.</li>
+          <li>Zoom in and out, or tap Fit width.</li>
+          <li>Use Find to search inside the document.</li>
+          <li>Rotate the page from the More menu.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Notes</h3>
+        <ol class="steps">
+          <li>Tap New page to make a page.</li>
+          <li>Type slash on an empty line to pick a block type.</li>
+          <li>Your notes save themselves on this device.</li>
+          <li>Tap Export Markdown to take a page with you.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Getting around</h3>
+        <h4>Switch language</h4>
+        <p>Use the EN and MY buttons in the header to switch between English and Myanmar.</p>
+        <h4>Dark mode</h4>
+        <p>Tap the moon button in the header to switch between light and dark.</p>
+        <h4>Where your files live</h4>
+        <p>Downloads, media, PDFs, fonts, and notes are saved on this device only. Nothing is uploaded to a server.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="view" id="view-contact">
+    <div class="view-head">
+      <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
+      <h1><span class="view-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg></span>Contact us</h1>
+    </div>
+    <p class="view-desc">Ask us anything, we will get back to you.</p>
+    <div class="card" style="max-width: 560px;">
+      <form id="contactForm">
+        <label class="lbl" for="contactName">Your name (optional)</label>
+        <input class="field" id="contactName" type="text" autocomplete="name">
+        <label class="lbl" for="contactQuestion" style="margin-top: 16px;">Your question</label>
+        <textarea class="field" id="contactQuestion" rows="5" placeholder="Write your question here" required></textarea>
+        <div class="toolbar-row" style="margin-top: 16px;">
+          <button class="btn" type="submit">Send</button>
+          <a class="btn ghost" href="https://t.me/henzofflimits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Message us on Telegram</a>
+          <a class="btn ghost" href="mailto:hezlabdev@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>Email us</a>
+        </div>
+        <p class="note" style="margin-top: 14px;">Your question opens in Telegram. Nothing is sent from this app.</p>
+        <p class="note" style="margin-top: 10px;">Email: <a href="mailto:hezlabdev@gmail.com">hezlabdev@gmail.com</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= DONATE: BUY A COFFEE ================= -->
+  <section class="view" id="view-donate">
+    <div class="view-head">
+      <button class="back-btn" type="button" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All tools</button>
+      <h1><span class="view-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 10h1a3.5 3.5 0 0 1 0 7h-1"/><path d="M8 2.5c0 1.2 1.2 1.2 1.2 2.4"/><path d="M12.5 2.5c0 1.2 1.2 1.2 1.2 2.4"/></svg></span>Buy the creator a cup of coffee</h1>
+    </div>
+    <p class="view-desc">Help keep NES Tools free with a cup of coffee.</p>
+    <div class="donate-layout">
+      <div class="card donate-qr-card">
+        <img class="donate-qr" src="kbzpay-qr.jpg" alt="KBZPay QR code to buy the creator a cup of coffee">
+        <p class="donate-qr-line">Use KBZPay Scan to pay me</p>
+        <p class="donate-qr-name">Thitsar (******2394)</p>
+      </div>
+      <div class="card" id="donateFormCard">
+        <h3>Your coffee</h3>
+        <form id="donateForm">
+          <label class="lbl" for="donateName">Your name (optional)</label>
+          <input class="field" id="donateName" type="text" autocomplete="name">
+          <label class="lbl" for="donateAmount" style="margin-top: 16px;">Coffee amount (MMK, optional)</label>
+          <input class="field" id="donateAmount" type="number" min="0" inputmode="numeric" placeholder="10000">
+          <label class="lbl" for="donateShot" style="margin-top: 16px;">Payment screenshot</label>
+          <div class="toolbar-row">
+            <button class="btn ghost" type="button" id="donateShotBtn">Choose a screenshot</button>
+            <span class="note" id="donateShotName">No file chosen</span>
+          </div>
+          <input class="hidden" id="donateShot" type="file" accept="image/*">
+          <div id="donateShotPreview" class="donate-shot-preview hidden"></div>
+          <div class="toolbar-row" style="margin-top: 16px;">
+            <button class="btn" type="submit">Buy the coffee</button>
+          </div>
+          <p class="note" style="margin-top: 14px;">Nothing is sent to a server. Your coffees are saved only on this device.</p>
+        </form>
+      </div>
+      <div class="card hidden" id="donateBrewingCard">
+        <div class="brew-cup-wrap">
+          <svg class="brew-cup" viewBox="0 0 120 110" fill="none" aria-hidden="true">
+            <defs>
+              <clipPath id="brewClip"><path d="M25 45h70v32a16 16 0 0 1-16 16H41a16 16 0 0 1-16-16z"/></clipPath>
+            </defs>
+            <g clip-path="url(#brewClip)">
+              <rect class="brew-coffee" x="25" y="45" width="70" height="48" fill="#8b5e34"/>
+            </g>
+            <path d="M25 45h70v32a16 16 0 0 1-16 16H41a16 16 0 0 1-16-16z" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M95 52h6a10 10 0 0 1 0 20h-6" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+            <path class="brew-steam s1" d="M45 34c0-6 6-6 6-12" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+            <path class="brew-steam s2" d="M60 34c0-6 6-6 6-12" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+            <path d="M20 100h80" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="brew-text">Brewing your cup of coffee...</p>
+      </div>
+      <div class="card hidden" id="donateThanksCard">
+        <div class="thanks-burst" aria-hidden="true">
+          <i class="burst-dot b1"></i><i class="burst-dot b2"></i><i class="burst-dot b3"></i><i class="burst-dot b4"></i><i class="burst-dot b5"></i><i class="burst-dot b6"></i>
+          <i class="burst-plus p1">+</i><i class="burst-plus p2">+</i><i class="burst-plus p3">+</i><i class="burst-plus p4">+</i>
+        </div>
+        <div class="thanks-check">
+          <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle class="thanks-circle" cx="40" cy="40" r="34" stroke="#dc2626" stroke-width="5" stroke-linecap="round" pathLength="100"/>
+            <path class="thanks-tick" d="M26 41l10 10 18-20" stroke="#dc2626" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+          </svg>
+        </div>
+        <h3 class="thanks-title">Thanks for the coffee</h3>
+        <p class="note" style="text-align: center;">Coffee saved.</p>
+        <div class="toolbar-row" style="justify-content: center; margin-top: 16px;">
+          <a class="btn" href="https://t.me/henzofflimits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Send the screenshot on Telegram</a>
+          <button class="btn ghost" type="button" id="donateAgainBtn">Buy another coffee</button>
+        </div>
+      </div>
+      <div class="card" id="donateListCard">
+        <h3>Your coffees</h3>
+        <div id="donateList"></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
+  <div class="footer-blocks">
+    <div class="footer-block">
+      <h3>Contact us</h3>
+      <p>Ask us anything, we will get back to you.</p>
+      <a class="btn" href="https://t.me/henzofflimits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg>Message us on Telegram</a>
+    </div>
+    <div class="footer-block">
+      <h3>Buy the creator a cup of coffee</h3>
+      <p>Help keep NES Tools free with a cup of coffee.</p>
+      <a class="btn" href="#donate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 10h1a3.5 3.5 0 0 1 0 7h-1"/><path d="M8 2.5c0 1.2 1.2 1.2 1.2 2.4"/><path d="M12.5 2.5c0 1.2 1.2 1.2 1.2 2.4"/></svg>Buy a coffee</a>
+    </div>
+  </div>
   <p>NES Tools runs fully in your browser. Files you download or open stay on your device.</p>
+  <p class="version-line" id="footerVersion" data-no-i18n></p>
+  <p class="credit-line"><span class="credit-tile"><img src="hez-lab-logo.png" alt="HEZ Lab logo"></span>Developed by HEZ Lab</p>
+  <p class="support-line">Support: <a href="mailto:hezlabdev@gmail.com">hezlabdev@gmail.com</a></p>
   <p style="margin-top:8px;">
-    <a href="#terms">Terms and Conditions</a> &middot; <a href="#cookies">Cookie Policy</a> &middot; <a href="https://nes-digital-hub.vercel.app" target="_blank" rel="noopener">Support us at NES Digital Hub</a>
+    <a href="#how-to-use">How to use</a> &middot; <a href="#contact">Contact us</a> &middot; <a href="#donate">Buy a coffee</a> &middot; <a href="#" id="whatsNewLink">What's New</a> &middot; <a href="#terms">Terms and Conditions</a> &middot; <a href="#cookies">Cookie Policy</a> &middot; <a href="https://nes-digital-hub.vercel.app" target="_blank" rel="noopener">Support us at NES Digital Hub</a>
   </p>
 </footer>
 
@@ -899,17 +1554,151 @@ html[lang="my"] .block-h2 .block-text, html[lang="my"] .block-h3 .block-text {
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/code@2.9.4/dist/code.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@editorjs/delimiter@1.4.2/dist/delimiter.umd.js"></script>
 
+<div id="toastWrap" aria-live="polite"></div>
+<div id="whatsNewModal" class="wn-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wnTitleText">
+  <div class="wn-card modal-card">
+    <h2><span id="wnTitleText">What's New in</span> <span id="wnTitleVer" data-no-i18n></span></h2>
+    <div id="wnBody"></div>
+    <div class="toolbar-row" style="justify-content: flex-end; margin-top: 18px;">
+      <button class="btn" type="button" id="wnGotIt">Got it</button>
+    </div>
+  </div>
+</div>
+<div id="termsGate" class="terms-gate hidden" role="dialog" aria-modal="true" aria-labelledby="termsGateTitle">
+  <div class="terms-gate-inner">
+    <div class="terms-gate-card modal-card" id="termsGateMain">
+      <span class="terms-gate-logo"><img src="logo-red.png" alt=""></span>
+      <h2 id="termsGateTitle">Terms and Conditions</h2>
+      <p class="terms-gate-intro">Before you use NES Tools, please read and agree to the terms.</p>
+      <ul class="terms-gate-list">
+        <li>The tools run fully on your device.</li>
+        <li>Files you open or download stay on your device.</li>
+        <li>You are responsible for what you download and for having the right to save it.</li>
+        <li>The tools are provided as is with no warranty.</li>
+      </ul>
+      <p><a href="#terms" id="termsGateFullLink">Read the full Terms and Conditions</a></p>
+      <div class="toolbar-row terms-gate-actions">
+        <button class="btn" type="button" id="termsAgreeBtn">I agree</button>
+        <button class="btn ghost" type="button" id="termsDeclineBtn">I do not agree</button>
+      </div>
+    </div>
+    <div class="terms-gate-card hidden" id="termsDeclineCard">
+      <h2>Terms needed to use the app</h2>
+      <p>NES Tools needs the terms agreed to be used. You can review the terms and agree when you are ready.</p>
+      <div class="toolbar-row" style="margin-top: 16px;">
+        <button class="btn" type="button" id="termsReviewBtn">Review terms</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 'use strict';
+const Core = (() => {
 /* ================================================================
    NES Tools: single file app. Five tools, all client side.
    Settings in localStorage (nes_tools_settings). Files in
    IndexedDB (nes-tools-db). No account, nothing leaves the device.
+
+   MODULES (deep modules: each hides its state behind a small
+   interface, and talks to the rest only through Core):
+   - Core: settings, IndexedDB storage, helpers, language, theme,
+     toasts, hash router, boot screen, Terms gate, What's New, and
+     the tool registry. Every other module uses Core only.
+   - Downloader: the download queue and history, the downloads
+     store, and the no-cors probe. Exposes init, onLang.
+   - Player: the Plyr media player, the playlist, and the media
+     store. Exposes init, onLang.
+   - Fonts: the font picker, the PNG exporter, custom fonts, and
+     the fonts store. Exposes init, onLang, onRoute.
+   - PDF: the PDF.js viewer, thumbnails, outline, search, and the
+     pdfs store. Exposes onLang, onRoute, open.
+   - Notes: the Editor.js notes editor plus the fallback block
+     editor, and the notes pages in localStorage. Exposes onLang,
+     onRoute.
+   - Contact: the Telegram question form. Exposes onRoute.
+   - Donate: the coffee form, the KBZPay QR, and the donations
+     store. Exposes onRoute.
+   - App: the startup wiring. Calls each module's init, then Core.
    ================================================================ */
+/* Version rule: bump the version on every deployment. Patch number for fixes, minor number for new features. */
+const APP_VERSION = '1.1.0';
+const TERMS_VERSION = '1.0';
+/* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
+const MAINTENANCE = true;
+/* Rule for future updates: add a new WHATS_NEW entry and bump APP_VERSION, the dialog appears by itself after the update. */
+const WHATS_NEW = {
+  '1.1.0': [
+    'Better home screen with a roomier layout.',
+    'Mobile friendly tools with more breathing room.',
+    'New How to use page with a 3D iPad mockup.',
+    'Better UI fonts, Inter and Space Grotesk.',
+    'Contact us and Buy the creator a cup of coffee with KBZPay.',
+    'Loading screen while the app opens.',
+    'Smoother animations across every tool.',
+    'Downloader failure messages that actually tell you what went wrong.'
+  ]
+};
+function renderWhatsNew(versions) {
+  const body = $('#wnBody');
+  const verEl = $('#wnTitleVer');
+  if (!body || !verEl) return;
+  const vers = versions.slice().sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+  verEl.textContent = 'v' + vers[0];
+  body.innerHTML = vers.map(v =>
+    '<p class="wn-ver">v' + esc(v) + '</p><ul>' +
+    (WHATS_NEW[v] || []).map(b => '<li>' + esc(b) + '</li>').join('') +
+    '</ul>'
+  ).join('');
+}
+function openWhatsNew(versions) {
+  renderWhatsNew(versions);
+  const m = $('#whatsNewModal');
+  if (m) m.classList.remove('hidden');
+}
+function closeWhatsNew() {
+  const m = $('#whatsNewModal');
+  if (m) m.classList.add('hidden');
+  settings.lastSeenVersion = APP_VERSION;
+  saveSettingsNow();
+}
+function maybeShowWhatsNew() {
+  if (settings.lastSeenVersion !== APP_VERSION && WHATS_NEW[APP_VERSION]) {
+    openWhatsNew([APP_VERSION]);
+  }
+}
+/* First-run Terms gate: the app needs the terms agreed before it can be used. */
+let termsReading = false;
+function termsGateNeeded() { return !settings.termsAccepted; }
+function showTermsGate() { const g = $('#termsGate'); if (g) g.classList.remove('hidden'); }
+function hideTermsGate() { const g = $('#termsGate'); if (g) g.classList.add('hidden'); }
+function updateTermsGate() {
+  if (!termsGateNeeded()) { hideTermsGate(); return; }
+  if (currentView() === 'terms') { hideTermsGate(); return; }
+  termsReading = false;
+  showTermsGate();
+}
+function setTermsReading(v) { termsReading = !!v; }
+/* Loading screen progress and fade out. The 2.5s fallback in the page head covers a failed script. */
+function setBootProgress(p) { const f = $('#bootBarFill'); if (f) f.style.width = Math.min(100, Math.max(0, p)) + '%'; }
+function hideBootLoader() {
+  const el = $('#bootLoader');
+  if (!el || el.classList.contains('boot-done')) return;
+  setBootProgress(100);
+  el.classList.add('boot-done');
+  setTimeout(() => el.remove(), 450);
+}
+function finishBoot() {
+  const elapsed = Date.now() - (window.__bootStart || Date.now());
+  const wait = Math.max(0, 600 - elapsed);
+  setTimeout(hideBootLoader, wait);
+}
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* Shared icon, used by Player, PDF and Notes. */
+const ICON_X = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function fmtBytes(b) {
   if (b == null || isNaN(b)) return '0 B';
   if (b < 1024) return b + ' B';
@@ -937,7 +1726,8 @@ function debounce(fn, ms) { let t = null; return function () { const a = argumen
 /* ---------------- Settings (one key) ---------------- */
 const SETTINGS_KEY = 'nes_tools_settings';
 const DEFAULT_SETTINGS = {
-  theme: 'light', lang: 'en', dlConcurrency: 3,
+  theme: 'light', lang: 'en', dlConcurrency: 3, lastSeenVersion: '',
+  termsAccepted: false, termsVersion: '', termsDate: '',
   playerVolume: 1, playerSpeed: 1, pdfZoom: 1,
   fonts: { family: 'Anton', size: 64, bold: false, italic: false, color: '#dc2626', bgOn: true, bg: '#ffffff', align: 'center', spacing: 0, leading: 120, text: 'Make it beautiful' },
   recentFonts: []
@@ -955,13 +1745,14 @@ let _dbp = null;
 function openDb() {
   if (_dbp) return _dbp;
   _dbp = new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 1);
+    const req = indexedDB.open(DB_NAME, 2);
     req.onupgradeneeded = () => {
       const db = req.result;
       if (!db.objectStoreNames.contains('downloads')) db.createObjectStore('downloads', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('media')) db.createObjectStore('media', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('pdfs')) db.createObjectStore('pdfs', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('fonts')) db.createObjectStore('fonts', { keyPath: 'name' });
+      if (!db.objectStoreNames.contains('donations')) db.createObjectStore('donations', { keyPath: 'id' });
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
@@ -1019,6 +1810,12 @@ const I18N_MY = {
   'Notes': 'မှတ်စုများ',
   'Block based notes with pages, todos, and Markdown export. Autosaves locally.': 'စာမျက်နှာတွေ၊ လုပ်စရာစာရင်းတွေနဲ့ Markdown ထုတ်ယူမှုပါတဲ့ မှတ်စုများ။ အလိုအလျောက် သိမ်းပါတယ်။',
   'Open tool': 'ဖွင့်ပါ',
+  'Five tools. No account. Nothing leaves your device.': 'ကိရိယာ ၅ ခု။ အကောင့်မလိုပါ။ ဘာမှစက်ပြင်ပကို မထွက်ပါ။',
+  'Queue files, pause and resume, and save them again later.': 'ဖိုင်တွေကို အစီအစဉ်တန်းစီပါ၊ ခေတ္တရပ်ပြီး ပြန်စပါ၊ နောက်မှ ထပ်သိမ်းပါ။',
+  'Drop in video or audio and keep a playlist that survives reloads.': 'ဗီဒီယို သို့မဟုတ် အသံဖိုင်တွေ ထည့်ပါ၊ ပြန်ဖွင့်ရင်လည်း မပျက်တဲ့ ဖွင့်မည့်စာရင်း ထားပါ။',
+  'Style text, export PNGs up to 4x, or download the font file.': 'စာသားပုံဖော်ပါ၊ 4x အထိ PNG ထုတ်ပါ၊ ဒါမှမဟုတ် ဖောင့်ဖိုင်ဒေါင်းလုဒ်လုပ်ပါ။',
+  'Thumbnails, search, zoom, and rotate, with recent files.': 'ပုံသေးတွေ၊ ရှာဖွေမှု၊ ဇူးမ်နဲ့ လှည့်ခြင်းတို့နဲ့ မကြာသေးမီက ဖိုင်တွေ။',
+  'Pages and blocks with to dos, autosaved on this device.': 'လုပ်စရာစာရင်းပါတဲ့ စာမျက်နှာနဲ့ ဘလောက်တွေ၊ ဒီစက်မှာ အလိုအလျောက် သိမ်းပါတယ်။',
   'All tools': 'ကိရိယာအားလုံး',
   'Support us': 'ကျွန်ုပ်တို့ကို အားပေးပါ',
   'Support us by shopping at NES Digital Hub': 'NES Digital Hub မှာ ဈေးဝယ်ပြီး ကျွန်ုပ်တို့ကို အားပေးပါ',
@@ -1180,9 +1977,136 @@ const I18N_MY = {
   'Play or pause (Space)': 'ဖွင့်/ရပ် (Space)',
   'of': 'of',
   'files': 'ဖိုင်',
-  'No file chosen': 'ဖိုင်မရွေးရသေးပါ'
+  'No file chosen': 'ဖိုင်မရွေးရသေးပါ',
+  'Paste a direct file link. The app downloads it in your browser and saves finished files on this device.': 'တိုက်ရိုက်ဖိုင်လင့်ခ်ကို ကပ်ပါ။ အက်ပ်က သင့်ဘရောက်ဆာထဲမှာ ဒေါင်းလုဒ်လုပ်ပြီး ပြီးသွားတဲ့ဖိုင်တွေကို ဒီစက်ပေါ်မှာ သိမ်းထားပါတယ်။',
+  'Play video and audio from your device. Your playlist is saved in this browser.': 'သင့်စက်ထဲက ဗီဒီယိုနဲ့ အသံဖိုင်တွေကို ဖွင့်ပါ။ သင့်ဖွင့်စာရင်းကို ဒီဘရောက်ဆာထဲမှာ သိမ်းထားပါတယ်။',
+  'Style text, export it as a PNG, or download the font file.': 'စာသားကို စတိုင်လုပ်ပါ၊ PNG အဖြစ် ထုတ်ယူပါ၊ ဒါမှမဟုတ် ဖောင့်ဖိုင်ကို ဒေါင်းလုဒ်လုပ်ပါ။',
+  'Read PDFs with thumbnails, search, and zoom. Files stay on your device.': 'PDF တွေကို ပုံငယ်တွေ၊ ရှာဖွေမှုနဲ့ ဇူးမ်တို့နဲ့ ဖတ်ပါ။ ဖိုင်တွေက သင့်စက်ပေါ်မှာပဲ ရှိနေပါတယ်။',
+  'Block based notes with pages and to dos. Everything autosaves locally.': 'စာမျက်နှာတွေနဲ့ လုပ်စရာတွေပါတဲ့ ဘလောက်မှတ်စုတွေ။ အားလုံး ဒီစက်ပေါ်မှာ သူ့အလိုလို သိမ်းပါတယ်။',
+  'Download added': 'ဒေါင်းလုဒ် ထည့်ပြီးပါပြီ',
+  'Note saved': 'မှတ်စု သိမ်းပြီးပါပြီ',
+  'Font downloaded': 'ဖောင့် ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ',
+  'Page exported': 'စာမျက်နှာ ထုတ်ယူပြီးပါပြီ',
+  'Hide style': 'စတိုင်ကို ဝှက်မယ်',
+  'Show style': 'စတိုင်ကို ပြမယ်',
+  'More options': 'နောက်ထပ် ရွေးစရာများ',
+  'Download PDF': 'PDF ဒေါင်းလုဒ်လုပ်မယ်',
+  'Waiting for the server...': 'ဆာဗာကို စောင့်နေသည်...',
+  'No response from the server. The download stalled.': 'ဆာဗာက တုံ့ပြန်မှု မရှိပါ။ ဒေါင်းလုဒ် ရပ်နေသည်။',
+  'This server blocks browser downloads. Use the Open link button to open the file in a new tab.': 'ဒီဆာဗာက ဘရောက်ဆာဒေါင်းလုဒ်ကို ပိတ်ထားပါတယ်။ ဖိုင်ကို တက်ဘ်အသစ်မှာ ဖွင့်ဖို့ Open link ခလုတ်ကို သုံးပါ။',
+  'No response from the server. Check the link and your connection.': 'ဆာဗာက တုံ့ပြန်မှု မရှိပါ။ လင့်ခ်နဲ့ အင်တာနက်ကို စစ်ပါ။',
+  'The server refused the file.': 'ဆာဗာက ဖိုင်ကို ငြင်းပယ်လိုက်ပါတယ်။',
+  'Download failed. Try the Open link button.': 'ဒေါင်းလုဒ် မအောင်မြင်ပါ။ Open link ခလုတ်နဲ့ ထပ်ကြိုးစားပါ။',
+  'How to use': 'အသုံးပြုနည်း',
+  'How to use NES Tools': 'NES Tools ကို အသုံးပြုနည်း',
+  'A quick guide to every tool. Everything runs on your device.': 'တူးလ်တိုင်းအတွက် အမြန်လမ်းညွှန်။ အားလုံး သင့်စက်ပေါ်မှာပဲ အလုပ်လုပ်ပါတယ်။',
+  'Learn every tool in a few short steps.': 'တူးလ်တိုင်းကို အဆင့်အနည်းငယ်နဲ့ လေ့လာပါ။',
+  'See how each tool works.': 'တူးလ်တစ်ခုချင်း ဘယ်လိုအလုပ်လုပ်လဲ ကြည့်ပါ။',
+  'Paste a direct file link into the box.': 'တိုက်ရိုက်ဖိုင်လင့်ခ်ကို အကွက်ထဲ ကပ်ပါ။',
+  'Tap Add download and watch the queue.': 'Add download ကို နှိပ်ပြီး တန်းစီနေတာကို ကြည့်ပါ။',
+  'Pause or resume any download, any time.': 'ဒေါင်းလုဒ်တိုင်းကို ဘယ်အချိန်မဆို ရပ်နား ဒါမှမဟုတ် ဆက်လုပ်နိုင်ပါတယ်။',
+  'When it finishes, tap Save to keep the file.': 'ပြီးသွားရင် Save ကို နှိပ်ပြီး ဖိုင်ကို သိမ်းပါ။',
+  'Tap Add files and pick video or audio from your device.': 'Add files ကို နှိပ်ပြီး သင့်စက်ထဲက ဗီဒီယို ဒါမှမဟုတ် အသံကို ရွေးပါ။',
+  'Pick a track from the playlist.': 'ဖွင့်စာရင်းထဲက သီချင်းတစ်ပုဒ်ကို ရွေးပါ။',
+  'Use the controls, or Space to play and pause.': 'ခလုတ်တွေကို သုံးပါ၊ ဒါမှမဟုတ် Space နဲ့ ဖွင့်/ရပ်လုပ်ပါ။',
+  'Type your text in the box.': 'သင့်စာသားကို အကွက်ထဲ ရိုက်ပါ။',
+  'Pick a font from the grid.': 'ဇယားထဲက ဖောင့်တစ်ခု ရွေးပါ။',
+  'Adjust size, color, and style.': 'အရွယ်အစား၊ အရောင်နဲ့ စတိုင်ကို ချိန်ညှိပါ။',
+  'Tap Download PNG to save your text as an image.': 'Download PNG ကို နှိပ်ပြီး သင့်စာသားကို ပုံအဖြစ် သိမ်းပါ။',
+  'Tap Choose a PDF file and pick a file.': 'Choose a PDF file ကို နှိပ်ပြီး ဖိုင်တစ်ခု ရွေးပါ။',
+  'Flip pages with the arrows or the page number.': 'မြှားတွေ ဒါမှမဟုတ် စာမျက်နှာနံပါတ်နဲ့ စာမျက်နှာလှန်ပါ။',
+  'Zoom in and out, or tap Fit width.': 'ဇူးမ် ချဲ့ကြည့်ပါ၊ ဒါမှမဟုတ် Fit width ကို နှိပ်ပါ။',
+  'Use Find to search inside the document.': 'စာရွက်စာတမ်းထဲမှာ ရှာဖို့ Find ကို သုံးပါ။',
+  'Rotate the page from the More menu.': 'More menu ထဲကနေ စာမျက်နှာကို လှည့်ပါ။',
+  'Tap New page to make a page.': 'New page ကို နှိပ်ပြီး စာမျက်နှာအသစ် လုပ်ပါ။',
+  'Type slash on an empty line to pick a block type.': 'ဗလာလိုင်းပေါ်မှာ slash ရိုက်ပြီး ဘလောက်အမျိုးအစား ရွေးပါ။',
+  'Your notes save themselves on this device.': 'သင့်မှတ်စုတွေက ဒီစက်ပေါ်မှာ သူ့အလိုလို သိမ်းပါတယ်။',
+  'Tap Export Markdown to take a page with you.': 'Export Markdown ကို နှိပ်ပြီး စာမျက်နှာကို ယူသွားပါ။',
+  'Getting around': 'အက်ပ်ထဲ သွားလာနည်း',
+  'Switch language': 'ဘာသာစကား ပြောင်းမယ်',
+  'Use the EN and MY buttons in the header to switch between English and Myanmar.': 'အင်္ဂလိပ်နဲ့ မြန်မာကြား ပြောင်းဖို့ ခေါင်းစဉ်ဘားက EN နဲ့ MY ခလုတ်တွေကို သုံးပါ။',
+  'Dark mode': 'အမှောင်မုဒ်',
+  'Tap the moon button in the header to switch between light and dark.': 'အလင်းနဲ့ အမှောင် ပြောင်းဖို့ ခေါင်းစဉ်ဘားက လ ခလုတ်ကို နှိပ်ပါ။',
+  'Where your files live': 'သင့်ဖိုင်တွေ ဘယ်မှာရှိလဲ',
+  'Downloads, media, PDFs, fonts, and notes are saved on this device only. Nothing is uploaded to a server.': 'ဒေါင်းလုဒ်တွေ၊ မီဒီယာ၊ PDF၊ ဖောင့်နဲ့ မှတ်စုတွေကို ဒီစက်ပေါ်မှာပဲ သိမ်းထားပါတယ်။ ဆာဗာကို ဘာမှမတင်ပါဘူး။',
+  'Contact us': 'ကျွန်တော်တို့ကို ဆက်သွယ်ပါ',
+  'Ask us anything, we will get back to you.': 'ဘာမဆို မေးနိုင်ပါတယ်။ ကျွန်တော်တို့ ပြန်ဆက်သွယ်ပေးပါ့မယ်။',
+  'Message us on Telegram': 'Telegram မှာ မက်ဆေ့ချ်ပို့ပါ',
+  'Your name (optional)': 'သင့်နာမည် (မထည့်လဲ ရပါတယ်)',
+  'Your question': 'သင့်မေးခွန်း',
+  'Write your question here': 'သင့်မေးခွန်းကို ဒီမှာ ရေးပါ',
+  'Send': 'ပို့မယ်',
+  'Your question opens in Telegram. Nothing is sent from this app.': 'သင့်မေးခွန်းကို Telegram မှာ ဖွင့်ပေးပါမယ်။ ဒီအက်ပ်ကနေ ဘာမှတိုက်ရိုက် မပို့ပါဘူး။',
+  'Please write your question first.': 'မေးခွန်းကို အရင် ရေးပေးပါ။',
+  'Opening Telegram...': 'Telegram ကို ဖွင့်နေပါတယ်...',
+  'Buy the creator a cup of coffee': 'ဖန်တီးသူကို ကော်ဖီတစ်ခွက် ဝယ်ပေးပါ',
+  'Help keep NES Tools free with a cup of coffee.': 'ကော်ဖီတစ်ခွက်နဲ့ NES Tools ကို အခမဲ့ ဆက်ရှိနေအောင် ကူညီပါ။',
+  'Buy a coffee with KBZPay to support the app.': 'အက်ပ်ကို အားပေးဖို့ KBZPay နဲ့ ကော်ဖီတစ်ခွက် ဝယ်ပေးပါ။',
+  'Buy a coffee': 'ကော်ဖီတစ်ခွက် ဝယ်ပေးမယ်',
+  'Use KBZPay Scan to pay me': 'KBZPay Scan နဲ့ ကျွန်တော့်ကို ပေးချေပါ',
+  'Your coffee': 'သင့်ကော်ဖီ',
+  'Coffee amount (MMK, optional)': 'ကော်ဖီ ပမာဏ (ကျပ်၊ မထည့်လဲ ရပါတယ်)',
+  'Payment screenshot': 'ငွေပေးချေမှု စခရင်ရှော့',
+  'Choose a screenshot': 'စခရင်ရှော့တစ်ခု ရွေးပါ',
+  'Buy the coffee': 'ကော်ဖီ ဝယ်ပေးမယ်',
+  'Please attach your payment screenshot.': 'ငွေပေးချေမှု စခရင်ရှော့ကို တွဲပေးပါ။',
+  'Thanks for the coffee': 'ကော်ဖီအတွက် ကျေးဇူးတင်ပါတယ်',
+  'Send the screenshot on Telegram': 'စခရင်ရှော့ကို Telegram မှာ ပို့မယ်',
+  'Buy another coffee': 'နောက်ထပ် ကော်ဖီတစ်ခွက် ဝယ်ပေးမယ်',
+  'Your coffees': 'သင့်ကော်ဖီများ',
+  'No coffees yet.': 'ကော်ဖီ မရှိသေးပါ။',
+  'Nothing is sent to a server. Your coffees are saved only on this device.': 'ဆာဗာကို ဘာမှမပို့ပါဘူး။ သင့်ကော်ဖီတွေကို ဒီစက်ပေါ်မှာပဲ သိမ်းထားပါတယ်။',
+  'Coffee saved.': 'ကော်ဖီ သိမ်းပြီးပါပြီ။',
+  'Could not save the coffee. Please try again.': 'ကော်ဖီ မသိမ်းနိုင်ပါ။ ထပ်ကြိုးစားပါ။',
+  'Brewing your cup of coffee...': 'ကော်ဖီတစ်ခွက် ဖျော်နေပါတယ်...',
+  'Coffee': 'ကော်ဖီ',
+  'Before you use NES Tools, please read and agree to the terms.': 'NES Tools ကို မသုံးခင် စည်းကမ်းချက်တွေကို ဖတ်ပြီး သဘောတူပေးပါ။',
+  'The tools run fully on your device.': 'တူးလ်တွေက သင့်စက်ပေါ်မှာ အပြည့်အဝ အလုပ်လုပ်ပါတယ်။',
+  'Files you open or download stay on your device.': 'သင်ဖွင့်တဲ့ ဒါမှမဟုတ် ဒေါင်းလုဒ်လုပ်တဲ့ ဖိုင်တွေက သင့်စက်ပေါ်မှာပဲ ရှိနေပါတယ်။',
+  'You are responsible for what you download and for having the right to save it.': 'သင်ဒေါင်းလုဒ်လုပ်တဲ့အရာနဲ့ အဲဒါကို သိမ်းပိုင်ခွင့် ရှိမရှိအတွက် သင်ကိုယ်တိုင် တာဝန်ယူရပါတယ်။',
+  'The tools are provided as is with no warranty.': 'တူးလ်တွေကို ရှိတဲ့အတိုင်း ပေးထားပါတယ်။ အာမခံ မရှိပါ။',
+  'Read the full Terms and Conditions': 'စည်းကမ်းချက်အပြည့်အစုံကို ဖတ်ပါ',
+  'I agree': 'သဘောတူပါတယ်',
+  'I do not agree': 'သဘောမတူပါ',
+  'Terms needed to use the app': 'အက်ပ်သုံးဖို့ စည်းကမ်းချက် လိုအပ်ပါတယ်',
+  'NES Tools needs the terms agreed to be used. You can review the terms and agree when you are ready.': 'NES Tools ကို သုံးဖို့ စည်းကမ်းချက်တွေကို သဘောတူဖို့ လိုပါတယ်။ အဆင်သင့်ဖြစ်ရင် စည်းကမ်းချက်တွေကို ပြန်ကြည့်ပြီး သဘောတူနိုင်ပါတယ်။',
+  'Review terms': 'စည်းကမ်းချက်တွေ ပြန်ကြည့်မယ်',
+  "What's New in": 'ဗားရှင်းအသစ်မှာ ဘာတွေပါလဲ',
+  'Got it': 'ရပါပြီ',
+  "What's New": 'အသစ်အဆန်းများ',
+  'Under maintenance': 'ပြုပြင်ထိန်းသိမ်းနေပါသည်',
+  "We're updating NES Tools. We'll be back soon.": 'NES Tools ကို အပ်ဒိတ်လုပ်နေပါသည်။ မကြာမီ ပြန်လာပါမည်။',
+  'Developed by HEZ Lab': 'HEZ Lab မှ ဖန်တီးထားသည်',
+  'Email us': 'အီးမေးလ်ပို့ပါ',
+  'Email:': 'အီးမေးလ်:',
+  'Support:': 'အကူအညီ:'
 };
 function t(s) { return (settings.lang === 'my' && I18N_MY[s]) ? I18N_MY[s] : s; }
+/* Version display: rendered from APP_VERSION through applyLang, so it stays correct when the language changes. */
+function renderVersion() {
+  const label = 'NES Tools v' + APP_VERSION;
+  const fv = $('#footerVersion'), hv = $('#heroVersion');
+  if (fv) fv.textContent = label;
+  if (hv) hv.textContent = 'v' + APP_VERSION;
+}
+
+/* Small toast messages for actions, slide up and fade out. */
+function toast(msg) {
+  const wrap = $('#toastWrap');
+  if (!wrap) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+const _toastLast = {};
+function toastThrottled(key, msg, ms) {
+  const now = Date.now();
+  if (_toastLast[key] && now - _toastLast[key] < ms) return;
+  _toastLast[key] = now;
+  toast(msg);
+}
 const _origText = new Map();
 const _origAttr = new Map();
 function applyLang(lang, skipSave) {
@@ -1222,17 +2146,8 @@ function applyLang(lang, skipSave) {
   $$('#langSeg button').forEach(b => b.classList.toggle('on', b.getAttribute('data-lang') === settings.lang));
   const slash = $('#slashMenu');
   if (slash) slash.classList.add('hidden');
-  if (typeof renderJobs === 'function') renderJobs();
-  if (typeof renderHistory === 'function') renderHistory();
-  if (typeof renderPlaylist === 'function') renderPlaylist();
-  if (typeof renderFontGrid === 'function') renderFontGrid();
-  if (typeof renderRecentFonts === 'function') renderRecentFonts();
-  if (typeof renderNotesSidebar === 'function') renderNotesSidebar();
-  if (typeof renderPdfRecent === 'function') renderPdfRecent();
-  if (typeof updateDlTotals === 'function') updateDlTotals();
-  if (typeof updatePlMeta === 'function') updatePlMeta();
-  if (typeof updateNotesMeta === 'function') updateNotesMeta();
-  if (typeof updatePdfLabels === 'function') updatePdfLabels();
+  Object.values(tools).forEach(tool => { if (tool.onLang) tool.onLang(); });
+  renderVersion();
 }
 
 /* ---------------- Theme ---------------- */
@@ -1245,7 +2160,12 @@ function applyTheme() {
 }
 
 /* ---------------- Router ---------------- */
-const VIEW_IDS = ['home', 'downloader', 'player', 'fonts', 'pdf', 'notes', 'terms', 'cookies'];
+/* Tool registry: modules register a small API here (init, onLang,
+   onRoute). Core calls tools only through this registry, never by
+   reaching into a tool's functions or DOM. */
+const tools = {};
+function register(viewId, api) { tools[viewId] = api; }
+const VIEW_IDS = ['home', 'downloader', 'player', 'fonts', 'pdf', 'notes', 'terms', 'cookies', 'how-to-use', 'contact', 'donate'];
 function currentView() {
   const h = (location.hash || '#home').replace('#', '');
   return VIEW_IDS.indexOf(h) >= 0 ? h : 'home';
@@ -1257,17 +2177,74 @@ function route() {
     if (el) el.classList.toggle('active', id === v);
   });
   window.scrollTo(0, 0);
-  if (v === 'pdf' && typeof initPdfOnce === 'function') initPdfOnce();
-  if (v === 'notes' && typeof initNotesOnce === 'function') initNotesOnce();
-  if (v === 'fonts' && typeof applyFont === 'function') applyFont();
+  const tool = tools[v];
+  if (tool && tool.onRoute) tool.onRoute();
+  updateTermsGate();
 }
 window.addEventListener('hashchange', route);
 document.addEventListener('click', e => {
   const back = e.target.closest('[data-home]');
   if (back) { e.preventDefault(); location.hash = '#home'; }
 });
+  return {
+    APP_VERSION,
+    TERMS_VERSION,
+    MAINTENANCE,
+    WHATS_NEW,
+    settings,
+    saveSettings,
+    saveSettingsNow,
+    openDb,
+    idbPut,
+    idbGet,
+    idbGetAll,
+    idbDelete,
+    idbClear,
+    $,
+    $$,
+    uid,
+    esc,
+    fmtBytes,
+    fmtTime,
+    fmtDate,
+    fmtDateTime,
+    downloadBlob,
+    debounce,
+    ICON_X,
+    t,
+    renderVersion,
+    applyLang,
+    toast,
+    toastThrottled,
+    applyTheme,
+    currentView,
+    route,
+    setBootProgress,
+    hideBootLoader,
+    finishBoot,
+    termsGateNeeded,
+    showTermsGate,
+    hideTermsGate,
+    updateTermsGate,
+    setTermsReading,
+    renderWhatsNew,
+    openWhatsNew,
+    closeWhatsNew,
+    maybeShowWhatsNew,
+    register,
+    tools,
+  };
+})();
 
-/* ---------------- Downloader ---------------- */
+/* ---------------- Downloader ----------------
+   Owns: the download queue and history, the downloads store in
+   IndexedDB, and the no-cors probe that tells a blocked server
+   from a dead one.
+   Uses Core only: settings, storage, i18n, toast, helpers.
+   Exposes: init, onLang. */
+const Downloader = ((C) => {
+  const { $, $$, downloadBlob, esc, fmtBytes, fmtDate, idbClear, idbGet, idbGetAll, idbPut, saveSettings, t, toast, uid } = C;
+  const settings = C.settings;
 const DL_HISTORY_KEY = 'nes_tools_dl_history';
 const DL_STREAM_MIN = 200 * 1048576; /* files over 200 MB stream straight to disk */
 let dlJobs = [];
@@ -1292,6 +2269,23 @@ function hostOf(url) { try { return new URL(url).host; } catch (e) { return ''; 
 function dlStatusLabel(status) {
   return { queued: t('Queued'), downloading: t('Downloading'), paused: t('Paused'), done: t('Done'), failed: t('Failed'), cancelled: t('Cancelled') }[status] || status;
 }
+/* Status icons: every download badge shows an icon, not just a dot,
+   so each state is distinct at a glance (Kole Jain). */
+function dlStatusIcon(status) {
+  const paths = {
+    queued: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    downloading: '<path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+    paused: '<path d="M9 5v14"/><path d="M15 5v14"/>',
+    done: '<path d="M4.5 12.5l5 5 10-11"/>',
+    failed: '<path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5"/><path d="M12 17.5v.5"/>',
+    cancelled: '<path d="M6 6l12 12M18 6L6 18"/>'
+  };
+  const p = paths[status] || '';
+  return '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+}
+function dlStatusBadge(status) {
+  return '<span class="status status-' + status + '">' + dlStatusIcon(status) + '<span>' + esc(dlStatusLabel(status)) + '</span></span>';
+}
 function addJob(url, nameOverride) {
   let parsed;
   try { parsed = new URL(url); } catch (e) { return null; }
@@ -1299,12 +2293,31 @@ function addJob(url, nameOverride) {
   const job = {
     id: uid(), url: url.trim(), name: deriveName(url, nameOverride), nameLocked: !!(nameOverride && nameOverride.trim()),
     host: hostOf(url), size: null, downloaded: 0, status: 'queued',
-    chunks: [], controller: null, error: null, mime: '', blobUrl: null, blob: null,
-    streamed: false, speed: 0, _winStart: 0, _winBytes: 0, _lastUi: 0, _cancelled: false, startedAt: null, finishedAt: null
+    chunks: [], controller: null, error: null, errorKey: null, errorHttp: null, mime: '', blobUrl: null, blob: null,
+    streamed: false, speed: 0, _winStart: 0, _winBytes: 0, _lastUi: 0, _cancelled: false, _stallTimer: null, _stallAborted: false, _lastByteAt: 0, startedAt: null, finishedAt: null
   };
   dlJobs.push(job);
   renderJobs(); processQueue();
   return job;
+}
+/* Plain word reasons for failed downloads, so a failure always says why. */
+function dlErrorText(job) {
+  if (job.errorKey === 'stall') return t('No response from the server. The download stalled.');
+  if (job.errorKey === 'blocked') return t('This server blocks browser downloads. Use the Open link button to open the file in a new tab.');
+  if (job.errorKey === 'unreachable') return t('No response from the server. Check the link and your connection.');
+  if (job.errorKey === 'http') return t('The server refused the file.') + (job.errorHttp ? ' (HTTP ' + job.errorHttp + ')' : '');
+  if (job.errorKey === 'generic') return t('Download failed. Try the Open link button.');
+  return job.error || '';
+}
+/* A no-cors HEAD probe tells a blocked server apart from a dead one. */
+async function dlServerReachable(url) {
+  try {
+    const c = new AbortController();
+    const to = setTimeout(() => c.abort(), 8000);
+    await fetch(url, { method: 'HEAD', mode: 'no-cors', signal: c.signal, cache: 'no-store' });
+    clearTimeout(to);
+    return true;
+  } catch (e) { return false; }
 }
 function activeDlCount() { return dlJobs.filter(j => j.status === 'downloading').length; }
 function processQueue() {
@@ -1323,8 +2336,19 @@ async function runJob(job) {
   const headers = {};
   if (job.downloaded > 0) headers['Range'] = 'bytes=' + job.downloaded + '-';
   job.controller = new AbortController();
+  /* Stall timeout: no bytes for 15 seconds means the server is not answering. */
+  job._stallAborted = false;
+  job._lastByteAt = Date.now();
+  job._stallTimer = setInterval(() => {
+    if (job.status !== 'downloading') return;
+    if (Date.now() - job._lastByteAt > 15000) {
+      job._stallAborted = true;
+      if (job.controller) job.controller.abort();
+    }
+  }, 1000);
   try {
     const res = await fetch(job.url, { headers: headers, signal: job.controller.signal });
+    job._lastByteAt = Date.now();
     if (!res.ok) throw new Error('Server returned HTTP ' + res.status);
     if (!job.nameLocked) {
       const cd = res.headers.get('content-disposition') || '';
@@ -1351,6 +2375,7 @@ async function runJob(job) {
       else { job.chunks.push(value); }
       job.downloaded += value.byteLength;
       job._winBytes += value.byteLength;
+      job._lastByteAt = Date.now();
       const now = Date.now();
       if (now - job._winStart >= 500) {
         job.speed = job._winBytes / ((now - job._winStart) / 1000);
@@ -1370,14 +2395,28 @@ async function runJob(job) {
     dlSaveHistory();
   } catch (err) {
     if (err && err.name === 'AbortError') {
-      job.status = job._cancelled ? 'cancelled' : 'paused';
+      if (job._stallAborted) {
+        job.status = 'failed'; job.errorKey = 'stall'; job.errorHttp = null;
+        dlHistory.unshift({ id: job.id, name: job.name, url: job.url, size: job.downloaded, status: 'failed', date: Date.now(), errorKey: 'stall', errorHttp: null });
+        dlSaveHistory();
+      } else {
+        job.status = job._cancelled ? 'cancelled' : 'paused';
+      }
     } else {
       job.status = 'failed';
-      job.error = (err && err.message) ? err.message : 'Download failed';
-      dlHistory.unshift({ id: job.id, name: job.name, url: job.url, size: job.downloaded, status: 'failed', date: Date.now() });
+      const m = err && err.message ? String(err.message) : '';
+      const hm = m.match(/HTTP (\d+)/);
+      if (hm) { job.errorKey = 'http'; job.errorHttp = hm[1]; }
+      else {
+        const reachable = await dlServerReachable(job.url);
+        job.errorKey = reachable ? 'blocked' : 'unreachable';
+        job.errorHttp = null;
+      }
+      dlHistory.unshift({ id: job.id, name: job.name, url: job.url, size: job.downloaded, status: 'failed', date: Date.now(), errorKey: job.errorKey, errorHttp: job.errorHttp || null });
       dlSaveHistory();
     }
   } finally {
+    if (job._stallTimer) { clearInterval(job._stallTimer); job._stallTimer = null; }
     job.controller = null;
     renderJobs(); renderHistory(); updateDlTotals(); updateDlStorage();
     processQueue();
@@ -1413,23 +2452,24 @@ function jobActions(job) {
   if (job.status === 'cancelled') { b.push(['remove', t('Remove')]); }
   return b.map(a => {
     if (a[0] === 'saved-note') return '<span class="note">' + esc(t('Saved to disk')) + '</span>';
-    const cls = a[0] === 'save' ? 'btn small' : (a[0] === 'cancel' || a[0] === 'remove' ? 'btn danger small' : 'btn ghost small');
+    const cls = a[0] === 'save' ? 'btn small' : (a[0] === 'cancel' || a[0] === 'remove' ? 'btn danger small' : (a[0] === 'retry' || a[0] === 'open' ? 'btn soft small' : 'btn ghost small'));
     return '<button type="button" class="' + cls + '" data-act="' + a[0] + '" data-id="' + job.id + '">' + esc(a[1]) + '</button>';
   }).join('');
 }
 function jobRowHtml(job) {
   const pct = job.size ? Math.min(100, Math.round(job.downloaded / job.size * 100)) : 0;
-  const speedTxt = job.status === 'downloading' ? fmtBytes(Math.round(job.speed)) + '/s' : '';
+  const speedTxt = job.status === 'downloading' ? (job.downloaded === 0 ? t('Waiting for the server...') : fmtBytes(Math.round(job.speed)) + '/s') : '';
   const sizeTxt = job.size ? fmtBytes(job.downloaded) + ' / ' + fmtBytes(job.size) : fmtBytes(job.downloaded);
+  const errTxt = job.errorKey ? dlErrorText(job) : (job.error || '');
   return '<div class="job" data-job="' + job.id + '">' +
     '<div class="job-top"><span class="job-name">' + esc(job.name) + '</span>' +
     '<span class="job-host">' + esc(job.host) + '</span></div>' +
-    '<div class="job-meta"><span class="status status-' + job.status + '">' + esc(dlStatusLabel(job.status)) + '</span>' +
+    '<div class="job-meta">' + dlStatusBadge(job.status) +
     '<span>' + esc(sizeTxt) + '</span>' +
     (job.size ? '<span>' + pct + '%</span>' : '') +
     (speedTxt ? '<span>' + esc(speedTxt) + '</span>' : '') + '</div>' +
-    '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
-    (job.error ? '<div class="job-error">' + esc(job.error) + '</div>' : '') +
+    '<div class="progress track"><i style="width:' + pct + '%"></i></div>' +
+    (errTxt ? '<div class="job-error">' + esc(errTxt) + '</div>' : '') +
     '<div class="job-actions">' + jobActions(job) + '</div></div>';
 }
 function renderJobs() {
@@ -1451,10 +2491,10 @@ function updateJobRow(job) {
   const meta = row.querySelector('.job-meta');
   if (meta) {
     const sizeTxt = job.size ? fmtBytes(job.downloaded) + ' / ' + fmtBytes(job.size) : fmtBytes(job.downloaded);
-    meta.innerHTML = '<span class="status status-' + job.status + '">' + esc(dlStatusLabel(job.status)) + '</span>' +
+    meta.innerHTML = dlStatusBadge(job.status) +
       '<span>' + esc(sizeTxt) + '</span>' +
       (job.size ? '<span>' + pct + '%</span>' : '') +
-      (job.status === 'downloading' ? '<span>' + esc(fmtBytes(Math.round(job.speed)) + '/s') + '</span>' : '');
+      (job.status === 'downloading' ? '<span>' + esc(job.downloaded === 0 ? t('Waiting for the server...') : fmtBytes(Math.round(job.speed)) + '/s') + '</span>' : '');
   }
 }
 function renderHistory() {
@@ -1467,9 +2507,14 @@ function renderHistory() {
   }
   wrap.innerHTML = list.map(h => {
     const canSave = h.status === 'done';
-    return '<div class="hist-row"><span class="nm">' + esc(h.name) + '</span>' +
-      '<span class="mt">' + esc(fmtBytes(h.size)) + ' &middot; ' + esc(dlStatusLabel(h.status)) + ' &middot; ' + esc(fmtDate(h.date)) + '</span>' +
-      (canSave ? '<button type="button" class="btn ghost small" data-hsave="' + h.id + '">' + esc(t('Save again')) + '</button>' : '') +
+    const canOpen = h.status === 'failed' || h.status === 'cancelled';
+    const reason = h.errorKey ? dlErrorText(h) : '';
+    return '<div class="row hist-row"><span class="nm">' + esc(h.name) + '</span>' +
+      dlStatusBadge(h.status) +
+      '<span class="mt">' + esc(fmtBytes(h.size)) + ' &middot; ' + esc(fmtDate(h.date)) + '</span>' +
+      (canSave ? '<button type="button" class="btn soft small" data-hsave="' + h.id + '">' + esc(t('Save again')) + '</button>' : '') +
+      (canOpen ? '<button type="button" class="btn soft small" data-hopen="' + h.id + '">' + esc(t('Open link')) + '</button>' : '') +
+      (reason ? '<span class="hist-err">' + esc(reason) + '</span>' : '') +
       '</div>';
   }).join('');
 }
@@ -1504,7 +2549,7 @@ function pushDlJobAction(act, id) {
     dlJobs = dlJobs.filter(j => j.id !== id);
     renderJobs(); processQueue();
   }
-  if (act === 'retry') { job.status = 'queued'; job.error = null; job._cancelled = false; renderJobs(); processQueue(); }
+  if (act === 'retry') { job.status = 'queued'; job.error = null; job.errorKey = null; job.errorHttp = null; job._stallAborted = false; renderJobs(); processQueue(); }
   if (act === 'open') { window.open(job.url, '_blank', 'noopener'); }
   if (act === 'save') {
     if (job.blob) { downloadBlob(job.blob, job.name); return; }
@@ -1524,7 +2569,11 @@ function initDownloader() {
     const name = $('#dlName').value.trim();
     if (!url) return;
     const job = addJob(url, name);
-    if (job) { $('#dlUrl').value = ''; $('#dlName').value = ''; }
+    if (job) {
+      toast(t('Download added'));
+      const row = document.querySelector('[data-job="' + job.id + '"]');
+      if (row) row.classList.add('job-new');
+    }
     else { $('#dlUrl').focus(); }
   });
   $('#dlPasteBtn').addEventListener('click', async () => {
@@ -1553,6 +2602,12 @@ function initDownloader() {
     if (b) pushDlJobAction(b.getAttribute('data-act'), b.getAttribute('data-id'));
   });
   $('#dlHistory').addEventListener('click', e => {
+    const op = e.target.closest('button[data-hopen]');
+    if (op) {
+      const h = dlHistory.find(x => x.id === op.getAttribute('data-hopen'));
+      if (h && h.url) window.open(h.url, '_blank', 'noopener');
+      return;
+    }
     const b = e.target.closest('button[data-hsave]');
     if (!b) return;
     const id = b.getAttribute('data-hsave');
@@ -1569,8 +2624,18 @@ function initDownloader() {
   });
   renderJobs(); renderHistory(); updateDlTotals(); updateDlStorage();
 }
+  return { init: initDownloader, onLang: () => { renderJobs(); renderHistory(); updateDlTotals(); } };
+})(Core);
+Core.register('downloader', Downloader);
 
-/* ---------------- Media Player (Plyr) ---------------- */
+/* ---------------- Media Player (Plyr) ----------------
+   Owns: the Plyr player, the playlist, and the media store in
+   IndexedDB.
+   Uses Core only: settings, storage, i18n, helpers.
+   Exposes: init, onLang. */
+const Player = ((C) => {
+  const { $, ICON_X, currentView, esc, fmtBytes, fmtTime, idbClear, idbDelete, idbGetAll, idbPut, saveSettings, t, uid } = C;
+  const settings = C.settings;
 let plItems = [];
 let plCurrent = -1;
 let plyr = null;
@@ -1646,6 +2711,8 @@ function initPlayer() {
     const p1 = $('#playIcoPlay'), p2 = $('#playIcoPause');
     if (p1) p1.classList.toggle('hidden', playing);
     if (p2) p2.classList.toggle('hidden', !playing);
+    const pl = $('#playlist');
+    if (pl) pl.classList.toggle('playing', playing);
   };
   if (plyr) { plyr.on('play', syncPlayIcons); plyr.on('pause', syncPlayIcons); }
   else { video.addEventListener('play', syncPlayIcons); video.addEventListener('pause', syncPlayIcons); }
@@ -1691,6 +2758,9 @@ function loadPlItem(i) {
   $('#audioArt').classList.toggle('hidden', !isAudio);
   $('#audioTitle').textContent = item.name;
   $('#playerIdle').classList.add('hidden');
+  video.style.opacity = '0';
+  video.addEventListener('loadeddata', function onLd() { video.style.opacity = '1'; }, { once: true });
+  setTimeout(() => { video.style.opacity = '1'; }, 600);
   if (plyr) {
     try {
       plyr.source = { type: 'video', sources: [{ src: item.url, type: item.type }] };
@@ -1771,7 +2841,8 @@ function renderPlaylist() {
   const wrap = $('#playlist');
   if (!wrap) return;
   wrap.innerHTML = plItems.map((item, i) =>
-    '<li class="' + (i === plCurrent ? 'active' : '') + '" data-plplay="' + i + '">' +
+    '<li class="row' + (i === plCurrent ? ' active' : '') + '" data-plplay="' + i + '">' +
+    (i === plCurrent ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' : '') +
     '<span class="nm">' + esc(item.name) + '</span>' +
     '<span class="du">' + esc(item.duration != null ? fmtTime(item.duration) : '') + '</span>' +
     '<button type="button" class="icon-btn sm" data-plremove="' + item.id + '" aria-label="' + esc(t('Remove')) + ' ' + esc(item.name) + '">' + ICON_X + '</button>' +
@@ -1819,12 +2890,18 @@ function restoreMedia() {
     readMediaDurations();
   }).catch(() => {});
 }
+  return { init: initPlayer, onLang: () => { renderPlaylist(); updatePlMeta(); } };
+})(Core);
+Core.register('player', Player);
 
-/* ---------------- Shared icons ---------------- */
-const ICON_X = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-const ICON_NOTE = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>';
-
-/* ---------------- Fonts ---------------- */
+/* ---------------- Fonts ----------------
+   Owns: the font picker, the PNG exporter, custom fonts, and the
+   fonts store in IndexedDB.
+   Uses Core only: settings, storage, i18n, toast, helpers.
+   Exposes: init, onLang, onRoute. */
+const Fonts = ((C) => {
+  const { $, $$, downloadBlob, esc, idbGetAll, idbPut, saveSettings, t, toast } = C;
+  const settings = C.settings;
 const FONT_LIST = [
   { name: 'Anton', family: "'Anton', sans-serif" },
   { name: 'Bebas Neue', family: "'Bebas Neue', sans-serif" },
@@ -1874,6 +2951,14 @@ function applyFont() {
   const bold = $('#fontBold'); if (bold) bold.checked = !!f.bold;
   const ital = $('#fontItalic'); if (ital) ital.checked = !!f.italic;
 }
+function updateFontStyleToggle() {
+  const btn = $('#fontStyleToggle');
+  const controls = $('#fontControls');
+  if (!btn || !controls) return;
+  const collapsed = controls.classList.contains('hidden');
+  btn.textContent = collapsed ? t('Show style') : t('Hide style');
+  btn.setAttribute('aria-expanded', String(!collapsed));
+}
 function renderFontGrid() {
   const wrap = $('#fontGrid');
   if (!wrap) return;
@@ -1898,7 +2983,12 @@ function selectFont(name) {
   settings.fonts.family = name;
   settings.recentFonts = [name].concat((settings.recentFonts || []).filter(x => x !== name)).slice(0, 6);
   saveSettings();
+  const pv = $('#fontPreview');
   applyFont(); renderFontGrid(); renderRecentFonts();
+  if (pv) {
+    pv.style.opacity = '0';
+    setTimeout(() => { pv.style.opacity = '1'; }, 150);
+  }
 }
 function wrapText(ctx, paragraphs, maxW) {
   const lines = [];
@@ -1945,7 +3035,7 @@ async function downloadFontPng() {
   ctx.textAlign = f.align;
   const x = f.align === 'center' ? w / 2 : f.align === 'right' ? w - pad : pad;
   lines.forEach((line, i) => ctx.fillText(line, x, pad + i * lineH));
-  cv.toBlob(b => { if (b) downloadBlob(b, f.family.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-text.png'); }, 'image/png');
+  cv.toBlob(b => { if (b) { downloadBlob(b, f.family.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-text.png'); toast(t('Font downloaded')); } }, 'image/png');
 }
 async function downloadFontFile() {
   const name = settings.fonts.family;
@@ -1959,12 +3049,13 @@ async function downloadFontFile() {
     const urls = Array.from(css.matchAll(/url\((https:[^)]+\.woff2)\)/g)).map(m => m[1]);
     if (!urls.length) throw new Error('No woff2 URL found in the Google Fonts CSS');
     const woffUrl = urls[urls.length - 1];
-    setStatus(t('Downloading font file...'));
+    if (status) status.innerHTML = '<span class="mini-spin"></span>' + esc(t('Downloading font file...'));
     const fileRes = await fetch(woffUrl);
     if (!fileRes.ok) throw new Error('Font file returned HTTP ' + fileRes.status);
     const blob = await fileRes.blob();
     downloadBlob(blob, name.replace(/\s+/g, '') + '.woff2');
     setStatus(t('Font file downloaded.'));
+    toast(t('Font downloaded'));
   } catch (e) {
     setStatus(t('Could not download the font file: ') + (e.message || 'network error'));
   }
@@ -2039,6 +3130,20 @@ function initFonts() {
   });
   $('#fontPngBtn').addEventListener('click', downloadFontPng);
   $('#fontFileBtn').addEventListener('click', downloadFontFile);
+  const styleToggle = $('#fontStyleToggle');
+  if (styleToggle) {
+    styleToggle.addEventListener('click', () => {
+      const controls = $('#fontControls');
+      if (!controls) return;
+      controls.classList.toggle('hidden');
+      updateFontStyleToggle();
+    });
+  }
+  if (window.innerWidth <= 700) {
+    const controls = $('#fontControls');
+    if (controls) controls.classList.add('hidden');
+  }
+  updateFontStyleToggle();
   $('#fontUploadBtn').addEventListener('click', () => $('#fontInput').click());
   $('#fontInput').addEventListener('change', e => {
     Array.from(e.target.files || []).forEach(addCustomFont);
@@ -2047,8 +3152,19 @@ function initFonts() {
   renderFontGrid(); renderRecentFonts(); applyFont();
   restoreCustomFonts();
 }
+  return { init: initFonts, onLang: () => { renderFontGrid(); renderRecentFonts(); updateFontStyleToggle(); }, onRoute: () => { applyFont(); } };
+})(Core);
+Core.register('fonts', Fonts);
 
-/* ---------------- PDF Viewer (PDF.js) ---------------- */
+/* ---------------- PDF Viewer (PDF.js) ----------------
+   Owns: the PDF.js viewer, thumbnails, outline, search, and the
+   pdfs store in IndexedDB. Lazy: it starts on the first visit to
+   the PDF view, not at app start.
+   Uses Core only: settings, storage, i18n, helpers.
+   Exposes: onLang, onRoute, open. */
+const PDF = ((C) => {
+  const { $, $$, ICON_X, currentView, downloadBlob, esc, fmtBytes, fmtDate, idbDelete, idbGet, idbGetAll, idbPut, saveSettings, t, uid } = C;
+  const settings = C.settings;
 let pdfDoc = null;
 let pdfFile = null;
 let pdfPage = 1;
@@ -2059,7 +3175,6 @@ let pdfSearch = { query: '', matches: [], current: -1 };
 let pdfInited = false;
 let pdfThumbsDone = false;
 
-function pdfReady() { return !!(window.pdfjsLib && pdfDoc); }
 function updatePdfLabels() {
   const of = $('#pdfPageTotal');
   if (of && pdfDoc) of.textContent = '/ ' + pdfDoc.numPages;
@@ -2127,17 +3242,21 @@ async function renderPdfPage() {
     const viewport = page.getViewport({ scale: pdfZoom * dpr, rotation: pdfRotation });
     const canvas = $('#pdfCanvas');
     const ctx = canvas.getContext('2d');
+    canvas.style.opacity = '0';
     canvas.width = Math.floor(viewport.width);
     canvas.height = Math.floor(viewport.height);
     canvas.style.width = (viewport.width / dpr) + 'px';
     canvas.style.height = (viewport.height / dpr) + 'px';
     await page.render({ canvasContext: ctx, viewport: viewport }).promise;
     if (token !== pdfRenderToken) return;
+    canvas.style.opacity = '1';
     pdfSetPageInput();
     updatePdfLabels();
     markActiveThumb();
     await highlightPdfMatch(page, viewport, dpr);
   } catch (e) {
+    const cv = $('#pdfCanvas');
+    if (cv) cv.style.opacity = '1';
     /* render failed, keep the previous page on screen */
   } finally {
     if (token === pdfRenderToken && loading) loading.classList.add('hidden');
@@ -2226,7 +3345,7 @@ async function renderPdfOutline() {
     items.forEach(item => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'outline-item';
+      b.className = 'outline-item menu-row';
       b.style.paddingLeft = (8 + depth * 14) + 'px';
       b.textContent = item.title || t('Untitled');
       b.addEventListener('click', async () => {
@@ -2340,7 +3459,7 @@ function renderPdfRecent() {
     list.sort((a, b) => (b.date || 0) - (a.date || 0));
     if (!list.length) { wrap.innerHTML = '<p class="note">' + esc(t('No recent files')) + '</p>'; return; }
     wrap.innerHTML = list.map(r =>
-      '<div class="hist-row"><span class="nm">' + esc(r.name) + '</span>' +
+      '<div class="row hist-row"><span class="nm">' + esc(r.name) + '</span>' +
       '<span class="mt">' + esc(fmtBytes(r.size)) + ' &middot; ' + esc(fmtDate(r.date)) + '</span>' +
       '<button type="button" class="btn ghost small" data-pdfopen="' + r.id + '">' + esc(t('Open')) + '</button>' +
       '<button type="button" class="icon-btn sm" data-pdfremove="' + r.id + '" aria-label="' + esc(t('Remove')) + ' ' + esc(r.name) + '">' + ICON_X + '</button></div>'
@@ -2400,14 +3519,53 @@ function initPdfOnce() {
     if (pdfFile) downloadBlob(pdfFile.blob, pdfFile.name);
   });
   $('#pdfClose').addEventListener('click', closePdf);
+  const moreBtn = $('#pdfMoreBtn');
+  const moreMenu = $('#pdfMoreMenu');
+  if (moreBtn && moreMenu) {
+    moreBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = moreMenu.classList.toggle('hidden');
+      moreBtn.setAttribute('aria-expanded', String(!open));
+    });
+    moreMenu.addEventListener('click', e => {
+      const b = e.target.closest('button[data-more]');
+      if (!b) return;
+      const k = b.getAttribute('data-more');
+      moreMenu.classList.add('hidden');
+      moreBtn.setAttribute('aria-expanded', 'false');
+      if (k === 'rotL') { pdfRotation = (pdfRotation - 90 + 360) % 360; renderPdfPage(); }
+      if (k === 'rotR') { pdfRotation = (pdfRotation + 90) % 360; renderPdfPage(); }
+      if (k === 'fs') { const el = $('#pdfMain'); if (document.fullscreenElement) document.exitFullscreen(); else if (el && el.requestFullscreen) el.requestFullscreen(); }
+      if (k === 'dl') { const b2 = $('#pdfDownload'); if (b2) b2.click(); }
+      if (k === 'close') { const b3 = $('#pdfClose'); if (b3) b3.click(); }
+    });
+    document.addEventListener('click', e => {
+      if (!moreMenu.classList.contains('hidden') && !e.target.closest('#pdfMoreMenu') && !e.target.closest('#pdfMoreBtn')) {
+        moreMenu.classList.add('hidden');
+        moreBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
   $('#pdfSideToggle').addEventListener('click', () => {
-    $('#pdfViewer').classList.toggle('no-sidebar');
     const b = $('#pdfSideToggle');
-    if (b) b.setAttribute('aria-pressed', String(!$('#pdfViewer').classList.contains('no-sidebar')));
+    if (window.innerWidth <= 767) {
+      const sb = $('#pdfSidebar');
+      sb.classList.toggle('open');
+      if (b) b.setAttribute('aria-pressed', String(sb.classList.contains('open')));
+    } else {
+      $('#pdfViewer').classList.toggle('no-sidebar');
+      if (b) b.setAttribute('aria-pressed', String(!$('#pdfViewer').classList.contains('no-sidebar')));
+    }
+  });
+  $('#pdfMain').addEventListener('click', () => {
+    if (window.innerWidth <= 767) $('#pdfSidebar').classList.remove('open');
   });
   $('#pdfThumbs').addEventListener('click', e => {
     const th = e.target.closest('[data-thumb-page]');
-    if (th) goPdfPage(parseInt(th.getAttribute('data-thumb-page'), 10));
+    if (th) {
+      goPdfPage(parseInt(th.getAttribute('data-thumb-page'), 10));
+      if (window.innerWidth <= 767) $('#pdfSidebar').classList.remove('open');
+    }
   });
   $('#pdfFindInput').addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); pdfRunSearch(); }
@@ -2443,8 +3601,19 @@ function initPdfOnce() {
   });
   renderPdfRecent();
 }
+  return { init: initPdfOnce, onLang: () => { renderPdfRecent(); updatePdfLabels(); }, onRoute: () => { initPdfOnce(); }, open: openPdf };
+})(Core);
+Core.register('pdf', PDF);
 
-/* ---------------- Notes (Editor.js with fallback) ---------------- */
+/* ---------------- Notes (Editor.js with fallback) ----------------
+   Owns: the Editor.js notes editor plus the fallback block editor,
+   and the notes pages in localStorage. Lazy: it starts on the
+   first visit to the Notes view, not at app start.
+   Uses Core only: settings, i18n, toast, helpers.
+   Exposes: onLang, onRoute. */
+const Notes = ((C) => {
+  const { $, $$, ICON_X, debounce, downloadBlob, esc, fmtDateTime, t, toast, toastThrottled, uid } = C;
+  const settings = C.settings;
 const NOTES_KEY = 'nes_tools_notes';
 let notesData = { pages: [], activeId: null };
 let notesInited = false;
@@ -2467,8 +3636,7 @@ function welcomeBlocks() {
     { type: 'checklist', data: { items: [
       { text: 'Try a to do, click the box to check it', checked: false },
       { text: 'Make a new page from the sidebar', checked: false }
-    ] } },
-    { type: 'quote', data: { text: 'Notes stay on your device. Export any page as Markdown.', caption: '' } }
+    ] } }
   ];
 }
 function loadNotes() {
@@ -2549,6 +3717,7 @@ async function saveNotesCurrent() {
   page.updated = Date.now();
   persistNotes();
   updateNotesMeta();
+  toastThrottled('note-saved', t('Note saved'), 8000);
 }
 function renderNotesSidebar() {
   const favWrap = $('#notesFavList');
@@ -2566,7 +3735,7 @@ function notesRowHtml(p, q) {
   const kids = notesData.pages.filter(x => x.parentId === p.id);
   const hasKids = kids.length > 0;
   const title = p.title || t('Untitled');
-  return '<li class="notes-item' + (p.id === notesData.activeId ? ' active' : '') + (p.collapsed ? ' collapsed' : '') + '" data-page="' + p.id + '">' +
+  return '<li class="row notes-item' + (p.id === notesData.activeId ? ' active' : '') + (p.collapsed ? ' collapsed' : '') + '" data-page="' + p.id + '">' +
     (hasKids
       ? '<button type="button" class="tw" data-toggle="' + p.id + '" aria-label="' + esc(t('Toggle')) + '"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>'
       : '<span class="tw"></span>') +
@@ -2771,7 +3940,7 @@ function fbOpenSlash(row) {
   notesSlashIndex = 0;
   const menu = $('#slashMenu');
   menu.innerHTML = '<div class="sm-title">' + esc(t('Blocks')) + '</div>' + SLASH_TYPES.map((s, i) =>
-    '<button type="button" class="slash-item' + (i === 0 ? ' sel' : '') + '" data-slash="' + s[0] + '">' + esc(t(s[1])) + '</button>'
+    '<button type="button" class="slash-item menu-row' + (i === 0 ? ' sel' : '') + '" data-slash="' + s[0] + '">' + esc(t(s[1])) + '</button>'
   ).join('');
   const r = row.getBoundingClientRect();
   menu.style.left = Math.min(window.innerWidth - 240, Math.max(8, r.left)) + 'px';
@@ -2816,6 +3985,28 @@ function initNotesOnce() {
   if (notesInited) return;
   notesInited = true;
   loadNotes();
+  function closeNotesSideMobile() {
+    if (window.innerWidth < 860) {
+      const sh = document.querySelector('.notes-shell');
+      if (sh) sh.classList.remove('side-open');
+      const tg = $('#notesSideToggle');
+      if (tg) tg.setAttribute('aria-pressed', 'false');
+    }
+  }
+  $('#notesSideToggle').addEventListener('click', () => {
+    const sh = document.querySelector('.notes-shell');
+    if (!sh) return;
+    const open = sh.classList.toggle('side-open');
+    const tg = $('#notesSideToggle');
+    if (tg) tg.setAttribute('aria-pressed', String(open));
+  });
+  document.addEventListener('click', e => {
+    const sh = document.querySelector('.notes-shell');
+    if (!sh || !sh.classList.contains('side-open')) return;
+    if (window.innerWidth >= 860) return;
+    if (e.target.closest('.notes-side') || e.target.closest('#notesSideToggle')) return;
+    closeNotesSideMobile();
+  });
   $('#notesNewBtn').addEventListener('click', async () => {
     const page = newNotesPage(null);
     await openNotesPage(page.id);
@@ -2851,6 +4042,7 @@ function initNotesOnce() {
       if (parent) { parent.collapsed = false; }
       const page = newNotesPage(child.getAttribute('data-child'));
       await openNotesPage(page.id);
+      closeNotesSideMobile();
       return;
     }
     const del = e.target.closest('[data-del]');
@@ -2883,7 +4075,7 @@ function initNotesOnce() {
       return;
     }
     const row = e.target.closest('[data-page]');
-    if (row) openNotesPage(row.getAttribute('data-page'));
+    if (row) { openNotesPage(row.getAttribute('data-page')); closeNotesSideMobile(); }
   };
   $('#notesList').addEventListener('click', sidebarClick);
   $('#notesFavList').addEventListener('click', sidebarClick);
@@ -2893,6 +4085,7 @@ function initNotesOnce() {
     if (!page) return;
     const md = '# ' + (page.title || t('Untitled')) + '\n\n' + blocksToMarkdown(page.blocks);
     downloadBlob(new Blob([md], { type: 'text/markdown' }), (page.title || 'note').replace(/[\\/:*?"<>|]+/g, '').trim() + '.md');
+    toast(t('Page exported'));
   });
   $('#slashMenu').addEventListener('click', e => {
     const item = e.target.closest('[data-slash]');
@@ -2973,11 +4166,169 @@ function initNotesOnce() {
     updateNotesMeta();
   }
 }
+  return { init: initNotesOnce, onLang: () => { renderNotesSidebar(); updateNotesMeta(); }, onRoute: () => { initNotesOnce(); } };
+})(Core);
+Core.register('notes', Notes);
 
-/* ---------------- Init ---------------- */
+/* ---------------- Contact us ----------------
+   Owns: the Telegram question form. Nothing is sent from the app,
+   the form opens Telegram with the question prefilled.
+   Uses Core only: i18n, toast, helpers.
+   Exposes: onRoute. */
+const Contact = ((C) => {
+  const { $, t, toast } = C;
+  const settings = C.settings;
+let contactInited = false;
+function initContactOnce() {
+  if (contactInited) return;
+  contactInited = true;
+  $('#contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = ($('#contactQuestion').value || '').trim();
+    if (!q) { toast(t('Please write your question first.')); $('#contactQuestion').focus(); return; }
+    const name = ($('#contactName').value || '').trim();
+    const msg = name ? 'Name: ' + name + '\nQuestion: ' + q : q;
+    window.open('https://t.me/henzofflimits?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    toast(t('Opening Telegram...'));
+  });
+}
+  return { onRoute: () => { initContactOnce(); } };
+})(Core);
+Core.register('contact', Contact);
+
+/* ---------------- Buy a coffee ----------------
+   Owns: the coffee form, the KBZPay QR, the screenshot upload, and
+   the donations store in IndexedDB. Nothing is sent to a server.
+   Uses Core only: storage, i18n, toast, helpers.
+   Exposes: onRoute. */
+const Donate = ((C) => {
+  const { $, esc, fmtDate, idbGet, idbPut, t, toast, uid } = C;
+  const settings = C.settings;
+const DONATIONS_KEY = 'nes_tools_donations';
+let donateInited = false;
+function loadDonationMeta() {
+  try { const raw = localStorage.getItem(DONATIONS_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch (e) { return []; }
+}
+function saveDonationMeta(rec) {
+  const list = loadDonationMeta();
+  list.unshift(rec);
+  try { localStorage.setItem(DONATIONS_KEY, JSON.stringify(list)); } catch (e) {}
+}
+function showDonateForm() {
+  const f = $('#donateFormCard'), b = $('#donateBrewingCard'), th = $('#donateThanksCard');
+  if (f) f.classList.remove('hidden');
+  if (b) b.classList.add('hidden');
+  if (th) th.classList.add('hidden');
+}
+function showDonateBrewing() {
+  const f = $('#donateFormCard'), b = $('#donateBrewingCard'), th = $('#donateThanksCard');
+  if (f) f.classList.add('hidden');
+  if (th) th.classList.add('hidden');
+  if (b) b.classList.remove('hidden');
+}
+function showDonateThanks() {
+  const f = $('#donateFormCard'), b = $('#donateBrewingCard'), th = $('#donateThanksCard');
+  if (f) f.classList.add('hidden');
+  if (b) b.classList.add('hidden');
+  if (th) th.classList.remove('hidden');
+}
+async function renderDonationsList() {
+  const wrap = $('#donateList');
+  if (!wrap) return;
+  const list = loadDonationMeta();
+  if (!list.length) { wrap.innerHTML = '<p class="note" style="margin-top:10px;">' + esc(t('No coffees yet.')) + '</p>'; return; }
+  const rows = await Promise.all(list.map(async rec => {
+    let thumb = '';
+    if (rec.hasShot) {
+      try { const r = await idbGet('donations', rec.id); if (r && r.blob) thumb = URL.createObjectURL(r.blob); } catch (e) {}
+    }
+    const parts = [];
+    if (rec.name) parts.push(esc(rec.name));
+    if (rec.amount) parts.push(esc(rec.amount) + ' MMK');
+    const label = parts.length ? parts.join(' &middot; ') : esc(t('Coffee'));
+    return '<div class="row donate-item">' + (thumb ? '<img src="' + thumb + '" alt="">' : '') + '<div class="di-meta"><div class="di-amt">' + label + '</div><div class="di-date">' + esc(fmtDate(rec.date)) + '</div></div></div>';
+  }));
+  wrap.innerHTML = rows.join('');
+}
+function initDonateOnce() {
+  if (donateInited) return;
+  donateInited = true;
+  $('#donateShotBtn').addEventListener('click', () => $('#donateShot').click());
+  $('#donateShot').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    const nameEl = $('#donateShotName');
+    const prev = $('#donateShotPreview');
+    if (!f) {
+      if (nameEl) nameEl.textContent = t('No file chosen');
+      if (prev) { prev.classList.add('hidden'); prev.innerHTML = ''; }
+      return;
+    }
+    if (nameEl) nameEl.textContent = f.name;
+    if (prev) {
+      prev.classList.remove('hidden');
+      prev.innerHTML = '<img src="' + URL.createObjectURL(f) + '" alt="">';
+    }
+  });
+  $('#donateForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const file = $('#donateShot').files && $('#donateShot').files[0];
+    if (!file) { toast(t('Please attach your payment screenshot.')); $('#donateShotBtn').focus(); return; }
+    const name = ($('#donateName').value || '').trim();
+    const amount = ($('#donateAmount').value || '').trim();
+    const rec = { id: uid(), name: name, amount: amount, date: Date.now(), hasShot: true };
+    showDonateBrewing();
+    const t0 = Date.now();
+    try {
+      await idbPut('donations', { id: rec.id, name: name, amount: amount, date: rec.date, blob: file, type: file.type || 'image/png' });
+      saveDonationMeta(rec);
+      const wait = Math.max(0, 1200 - (Date.now() - t0));
+      await new Promise(r => setTimeout(r, wait));
+      showDonateThanks();
+      renderDonationsList();
+      toast(t('Coffee saved.'));
+    } catch (err) {
+      const wait = Math.max(0, 1200 - (Date.now() - t0));
+      await new Promise(r => setTimeout(r, wait));
+      showDonateForm();
+      toast(t('Could not save the coffee. Please try again.'));
+    }
+  });
+  $('#donateAgainBtn').addEventListener('click', () => {
+    const form = $('#donateForm');
+    if (form) form.reset();
+    const prev = $('#donateShotPreview');
+    if (prev) { prev.classList.add('hidden'); prev.innerHTML = ''; }
+    const nameEl = $('#donateShotName');
+    if (nameEl) nameEl.textContent = t('No file chosen');
+    showDonateForm();
+    const nm = $('#donateName');
+    if (nm) nm.focus();
+  });
+  renderDonationsList();
+}
+  return { onRoute: () => { initDonateOnce(); renderDonationsList(); } };
+})(Core);
+Core.register('donate', Donate);
+
+/* ---------------- App: startup wiring ----------------
+   Owns: the header buttons, the Terms gate and What's New wiring,
+   and the startup sequence. Calls each module's init, then Core.
+   Exposes: nothing, it runs once. */
+((C) => {
+  const { $, $$, MAINTENANCE, TERMS_VERSION, WHATS_NEW, applyLang, applyTheme, closeWhatsNew, finishBoot, hideTermsGate, maybeShowWhatsNew, openWhatsNew, renderVersion, route, saveSettingsNow, setBootProgress, setTermsReading } = C;
+  const settings = C.settings;
 function init() {
+  if (MAINTENANCE) {
+    applyLang(settings.lang, true);
+    const m = $('#maintenanceScreen');
+    if (m) { m.classList.remove('hidden'); m.removeAttribute('aria-hidden'); }
+    hideBootLoader();
+    return;
+  }
+  setBootProgress(55);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setBootProgress(75)).catch(() => {});
   $$('#view-terms .card, #view-cookies .card').forEach(el => el.setAttribute('data-no-i18n', ''));
-  ['fontPreviewBox', 'editorjsHolder', 'fallbackEditor', 'dlJobs', 'dlHistory', 'playlist', 'pdfRecent', 'notesList', 'notesFavList', 'pdfThumbs', 'pdfOutline', 'fontGrid', 'slashMenu'].forEach(id => {
+  ['fontPreviewBox', 'editorjsHolder', 'fallbackEditor', 'dlJobs', 'dlHistory', 'playlist', 'pdfRecent', 'notesList', 'notesFavList', 'pdfThumbs', 'pdfOutline', 'fontGrid', 'slashMenu', 'donateList', 'wnBody'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.setAttribute('data-no-i18n', '');
   });
@@ -2991,13 +4342,51 @@ function init() {
     const b = e.target.closest('button[data-lang]');
     if (b) applyLang(b.getAttribute('data-lang'));
   });
-  initDownloader();
-  initPlayer();
-  initFonts();
+  Downloader.init();
+  Player.init();
+  Fonts.init();
+  const wnBtn = $('#wnGotIt');
+  if (wnBtn) wnBtn.addEventListener('click', closeWhatsNew);
+  const wnLink = $('#whatsNewLink');
+  if (wnLink) wnLink.addEventListener('click', e => { e.preventDefault(); openWhatsNew(Object.keys(WHATS_NEW)); });
+  const wnModal = $('#whatsNewModal');
+  if (wnModal) wnModal.addEventListener('click', e => { if (e.target === wnModal) closeWhatsNew(); });
+  const agreeBtn = $('#termsAgreeBtn');
+  if (agreeBtn) agreeBtn.addEventListener('click', () => {
+    settings.termsAccepted = true;
+    settings.termsVersion = TERMS_VERSION;
+    settings.termsDate = new Date().toISOString();
+    saveSettingsNow();
+    hideTermsGate();
+    maybeShowWhatsNew();
+  });
+  const declineBtn = $('#termsDeclineBtn');
+  if (declineBtn) declineBtn.addEventListener('click', () => {
+    const main = $('#termsGateMain'), dec = $('#termsDeclineCard');
+    if (main) main.classList.add('hidden');
+    if (dec) dec.classList.remove('hidden');
+  });
+  const reviewBtn = $('#termsReviewBtn');
+  if (reviewBtn) reviewBtn.addEventListener('click', () => {
+    const main = $('#termsGateMain'), dec = $('#termsDeclineCard');
+    if (dec) dec.classList.add('hidden');
+    if (main) main.classList.remove('hidden');
+  });
+  const fullLink = $('#termsGateFullLink');
+  if (fullLink) fullLink.addEventListener('click', () => { setTermsReading(true); });
+  renderVersion();
   applyLang(settings.lang, true);
   route();
+  if (settings.termsAccepted) maybeShowWhatsNew();
+  if (document.readyState === 'complete') { setBootProgress(90); finishBoot(); }
+  else { window.addEventListener('load', () => { setBootProgress(90); finishBoot(); }); }
 }
 init();
+})(Core);
+
+/* One app namespace for debugging and tests. Tools never use it
+   to reach each other; they talk only through Core. */
+window.NESTools = { Core, Downloader, Player, Fonts, PDF, Notes, Contact, Donate };
 </script>
 </body>
 </html>
