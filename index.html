@@ -1624,10 +1624,10 @@ const Core = (() => {
    - App: the startup wiring. Calls each module's init, then Core.
    ================================================================ */
 /* Version rule: bump the version on every deployment. Patch number for fixes, minor number for new features. */
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
-const MAINTENANCE = false;
+const MAINTENANCE = true;
 /* Rule for future updates: add a new WHATS_NEW entry and bump APP_VERSION, the dialog appears by itself after the update. */
 const WHATS_NEW = {
   '1.1.0': [
@@ -1639,6 +1639,11 @@ const WHATS_NEW = {
     'Loading screen while the app opens.',
     'Smoother animations across every tool.',
     'Downloader failure messages that actually tell you what went wrong.'
+  ],
+  '1.1.1': [
+    'PDF Viewer fixed: pages now show in the main view, not just in the thumbnails.',
+    'Media Player fixed: audio files now play with the proper audio controls and show their length.',
+    'Maintenance screen now shows a countdown timer while the app updates.'
   ]
 };
 function renderWhatsNew(versions) {
@@ -2673,6 +2678,7 @@ function initPlayer() {
         i18n: plyrI18n()
       });
       plyr.on('ended', onPlEnded);
+      plyr.on('error', () => { toast(t('This file could not be played.')); });
       plyr.on('ratechange', () => { settings.playerSpeed = plyr.speed; saveSettings(); });
       plyr.on('volumechange', () => { settings.playerVolume = plyr.volume; saveSettings(); });
       if (settings.playerSpeed) plyr.speed = settings.playerSpeed;
@@ -2753,6 +2759,12 @@ function addMediaFiles(files) {
     readMediaDurations();
   }
 }
+function mimeFor(item) {
+  if (item.type) return item.type;
+  const ext = (item.name.split('.').pop() || '').toLowerCase();
+  const map = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', oga: 'audio/ogg', ogg: 'audio/ogg', flac: 'audio/flac', mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mkv: 'video/x-matroska' };
+  return map[ext] || '';
+}
 function loadPlItem(i) {
   if (!plItems[i]) return;
   plCurrent = i;
@@ -2762,18 +2774,23 @@ function loadPlItem(i) {
   $('#audioArt').classList.toggle('hidden', !isAudio);
   $('#audioTitle').textContent = item.name;
   $('#playerIdle').classList.add('hidden');
+  const wrap = $('#videoWrap');
+  if (wrap) wrap.classList.toggle('audio-mode', isAudio);
   video.style.opacity = '0';
   video.addEventListener('loadeddata', function onLd() { video.style.opacity = '1'; }, { once: true });
   setTimeout(() => { video.style.opacity = '1'; }, 600);
+  video.addEventListener('loadedmetadata', function onMd() {
+    if (plItems[plCurrent] === item && item.duration == null && isFinite(video.duration)) { item.duration = video.duration; updatePlMeta(); renderPlaylist(); }
+  }, { once: true });
   if (plyr) {
     try {
-      plyr.source = { type: 'video', sources: [{ src: item.url, type: item.type }] };
+      plyr.source = { type: isAudio ? 'audio' : 'video', sources: [{ src: item.url, type: mimeFor(item) }] };
       if (settings.playerSpeed) plyr.speed = settings.playerSpeed;
-      plyr.play().catch(() => {});
-    } catch (e) { video.src = item.url; video.play().catch(() => {}); }
+      plyr.play().catch(e => { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') toast(t('Could not play this file.')); });
+    } catch (e) { video.src = item.url; video.play().catch(() => { toast(t('Could not play this file.')); }); }
   } else {
     video.src = item.url;
-    video.play().catch(() => {});
+    video.play().catch(() => { toast(t('Could not play this file.')); });
   }
   renderPlaylist();
 }
@@ -2828,6 +2845,8 @@ function removeMediaItem(id) {
     if (plyr) { try { plyr.stop(); } catch (e) {} } else plVideoEl().pause();
     $('#playerIdle').classList.remove('hidden');
     $('#audioArt').classList.add('hidden');
+    const wrap = $('#videoWrap');
+    if (wrap) wrap.classList.remove('audio-mode');
     if (plItems.length) loadPlItem(Math.min(idx, plItems.length - 1));
   } else if (idx < plCurrent) plCurrent -= 1;
   renderPlaylist(); updatePlMeta();
@@ -2839,6 +2858,8 @@ function clearMedia() {
   if (plyr) { try { plyr.stop(); } catch (e) {} } else { const v = plVideoEl(); v.pause(); v.removeAttribute('src'); v.load(); }
   $('#playerIdle').classList.remove('hidden');
   $('#audioArt').classList.add('hidden');
+  const wrap = $('#videoWrap');
+  if (wrap) wrap.classList.remove('audio-mode');
   renderPlaylist(); updatePlMeta();
 }
 function renderPlaylist() {
@@ -2868,17 +2889,20 @@ function updatePlMeta() {
 function readMediaDurations() {
   const pending = plItems.filter(x => x.duration == null);
   if (!pending.length) return;
-  const probe = document.createElement('video');
-  probe.preload = 'metadata';
   let i = 0;
   const step = () => {
     if (i >= pending.length) return;
     const item = pending[i];
+    const probe = document.createElement(item.type && item.type.startsWith('audio/') ? 'audio' : 'video');
+    probe.preload = 'metadata';
+    let done = false;
+    const next = () => { if (done) return; done = true; i += 1; updatePlMeta(); renderPlaylist(); step(); };
     probe.onloadedmetadata = () => {
       if (isFinite(probe.duration)) item.duration = probe.duration;
-      i += 1; updatePlMeta(); renderPlaylist(); step();
+      next();
     };
-    probe.onerror = () => { i += 1; step(); };
+    probe.onerror = () => { next(); };
+    setTimeout(next, 8000);
     probe.src = item.url;
   };
   step();
@@ -3216,6 +3240,8 @@ async function openPdf(blob, name) {
     $('#pdfViewer').classList.remove('hidden');
     const stage = $('#pdfMain');
     if (stage) stage.classList.remove('hidden');
+    const pgStage = $('#pdfStage');
+    if (pgStage) pgStage.classList.remove('hidden');
     pdfThumbsDone = false;
     renderPdfThumbs();
     renderPdfOutline();
@@ -3476,6 +3502,8 @@ function closePdf() {
   pdfSearch = { query: '', matches: [], current: -1 };
   const fi = $('#pdfFindInput'); if (fi) fi.value = '';
   $('#pdfViewer').classList.add('hidden');
+  const pgStage = $('#pdfStage');
+  if (pgStage) pgStage.classList.add('hidden');
   $('#pdfEmpty').classList.remove('hidden');
   updatePdfLabels();
 }
