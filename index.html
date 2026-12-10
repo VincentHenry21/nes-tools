@@ -321,6 +321,9 @@ html.dark .status-failed, html.dark .status-cancelled { color: #fca5a5; backgrou
 .status-queued { color: var(--muted); background: var(--surface-2); }
 .progress { margin-top: 10px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.06); }
 .progress > i { background: linear-gradient(90deg, var(--red), var(--red-dark)); transition: width 0.2s linear; }
+/* The History filter row scrolls sideways on narrow phones instead of
+   pushing the Failed button past the edge (375px overflow). */
+#dlFilterSeg { max-width: 100%; overflow-x: auto; }
 .job-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .job-error { font-size: 13px; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md); padding: 10px 12px; margin-top: 10px; line-height: 1.5; }
 html.dark .job-error { color: #fca5a5; background: rgba(220,38,38,0.12); border-color: rgba(220,38,38,0.3); }
@@ -1017,6 +1020,32 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
     </div>
 
     <div class="card">
+      <h3>Convert MP4 to MP3</h3>
+      <p class="sub">Turn a video file from your device into an MP3. The conversion runs entirely in your browser, nothing is uploaded to any server. Only your own files from this device, it does not download from video sites.</p>
+      <input type="file" id="cvInput" accept="video/*" class="hidden">
+      <div class="toolbar-row">
+        <button class="btn" type="button" id="cvPickBtn">Choose a video file</button>
+        <span class="note" id="cvFileLabel">No file chosen</span>
+      </div>
+      <div style="margin-top:12px;">
+        <label class="lbl" for="cvQuality">Output quality</label>
+        <select class="field" id="cvQuality">
+          <option value="96">96 kbps, smallest file</option>
+          <option value="128" selected>128 kbps, good balance</option>
+          <option value="192">192 kbps, better quality</option>
+          <option value="320">320 kbps, best quality, largest file</option>
+        </select>
+      </div>
+      <p class="note" id="cvEstimate" style="margin-top:10px;">Pick a video file to see the estimated MP3 size.</p>
+      <div class="toolbar-row" style="margin-top:12px;">
+        <button class="btn" type="button" id="cvConvertBtn" disabled>Convert to MP3</button>
+      </div>
+      <div class="progress track hidden" id="cvProgress" style="margin-top:12px;"><i id="cvProgressFill" style="width:0%"></i></div>
+      <div id="cvStatus" style="margin-top:12px;"></div>
+      <div id="cvResult" class="hidden" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
       <h3>Queue</h3>
       <p class="sub">Up to 3 downloads run at once. Pause keeps what is already downloaded, and Resume continues from there when the server allows it.</p>
       <div id="dlEmpty" class="empty placeholder">
@@ -1709,10 +1738,10 @@ const Core = (() => {
    - App: the startup wiring. Calls each module's init, then Core.
    ================================================================ */
 /* Version rule: bump the version on every deployment. Patch number for fixes, minor number for new features. */
-const APP_VERSION = '1.1.4';
+const APP_VERSION = '1.1.5';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
-const MAINTENANCE = false;
+const MAINTENANCE = true;
 /* Rule for future updates: add a new WHATS_NEW entry and bump APP_VERSION, the dialog appears by itself after the update. */
 const WHATS_NEW = {
   '1.1.0': [
@@ -1745,6 +1774,10 @@ const WHATS_NEW = {
   '1.1.4': [
     'Large files now play without being saved: files over 1 GB play for this session only, so a big movie opens instead of failing to save on-device.',
     'Each playlist row now shows the file size next to its length.'
+  ],
+  '1.1.5': [
+    'New MP4 to MP3 converter in the Downloader: pick a video file from your device and turn it into an MP3, right in your browser.',
+    'Choose the output quality: 96, 128, 192, or 320 kbps, with the estimated MP3 size shown before you convert.'
   ]
 };
 /* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
@@ -1753,7 +1786,8 @@ const PATCH_DATES = {
   '1.1.1': '9 Dec 2026',
   '1.1.2': '10 Dec 2026',
   '1.1.3': '10 Dec 2026',
-  '1.1.4': '10 Dec 2026'
+  '1.1.4': '10 Dec 2026',
+  '1.1.5': '10 Dec 2026'
 };
 function renderWhatsNew(versions) {
   const body = $('#wnBody');
@@ -2240,7 +2274,30 @@ const I18N_MY = {
   'Free': 'အခမဲ့',
   'Support': 'အကူအညီ',
   'Questions, or a coffee to keep the app free.': 'မေးခွန်းရှိရင် မေးပါ၊ အက်ပ်ကို အခမဲ့ဆက်သုံးနိုင်အောင် ကော်ဖီတစ်ခွက် ဝယ်ပေးပါ။',
-  'Ask us anything, we will get back to you.': 'ဘာမဆိုမေးပါ၊ ကျွန်တော်တို့ ပြန်ဖြေပါမယ်။'
+  'Ask us anything, we will get back to you.': 'ဘာမဆိုမေးပါ၊ ကျွန်တော်တို့ ပြန်ဖြေပါမယ်။',
+  'Convert MP4 to MP3': 'MP4 ကို MP3 အဖြစ် ပြောင်းပါ',
+  'Turn a video file from your device into an MP3. The conversion runs entirely in your browser, nothing is uploaded to any server. Only your own files from this device, it does not download from video sites.': 'သင့်စက်ထဲက ဗီဒီယိုဖိုင်ကို MP3 အဖြစ် ပြောင်းပါ။ ပြောင်းခြင်းကို သင့်ဘရောက်ဆာထဲမှာပဲ လုပ်ပါတယ်၊ ဘာကိုမှ ဆာဗာပေါ်ကို တင်မထားပါ။ သင့်စက်ထဲက ကိုယ့်ဖိုင်တွေကိုသာ ပြောင်းပါတယ်၊ ဗီဒီယိုဆိုက်တွေကနေ ဒေါင်းလုဒ်မလုပ်ပါ။',
+  'Choose a video file': 'ဗီဒီယိုဖိုင် ရွေးပါ',
+  'No file chosen': 'ဖိုင်မရွေးရသေးပါ',
+  'Output quality': 'အထွက်အရည်အသွေး',
+  '96 kbps, smallest file': '96 kbps၊ ဖိုင်အသေးဆုံး',
+  '128 kbps, good balance': '128 kbps၊ အသင့်တော်ဆုံး',
+  '192 kbps, better quality': '192 kbps၊ အရည်အသွေး ပိုကောင်းတယ်',
+  '320 kbps, best quality, largest file': '320 kbps၊ အရည်အသွေး အကောင်းဆုံး၊ ဖိုင်အကြီးဆုံး',
+  'Pick a video file to see the estimated MP3 size.': 'ခန့်မှန်း MP3 အရွယ်အစား ကြည့်ဖို့ ဗီဒီယိုဖိုင် ရွေးပါ။',
+  'Reading the video length...': 'ဗီဒီယို အရှည် ဖတ်နေပါတယ်...',
+  'Could not read the video length. The MP3 size will be shown after conversion.': 'ဗီဒီယိုအရှည်ကို ဖတ်၍မရပါ။ MP3 အရွယ်အစားကို ပြောင်းပြီးမှ ပြပါမည်။',
+  'Estimated output size: about {size} at {bitrate} kbps': 'ခန့်မှန်း အထွက်အရွယ်အစား - {size} ခန့်၊ {bitrate} kbps ဖြင့်',
+  'Convert to MP3': 'MP3 အဖြစ် ပြောင်းပါ',
+  'Loading converter engine...': 'ပြောင်းစက် ပြင်ဆင်နေပါတယ်...',
+  'Converting... {pct}%': 'ပြောင်းနေပါတယ်... {pct}%',
+  'Done. Your MP3 is ready.': 'ပြီးပါပြီ။ သင့် MP3 အဆင်သင့်ဖြစ်ပါပြီ။',
+  'Download MP3': 'MP3 ဒေါင်းလုဒ်လုပ်ပါ',
+  'Output size: {size}': 'အထွက်အရွယ်အစား - {size}',
+  'Could not load the converter. Check your connection and try again.': 'ပြောင်းစက်ကို ဖွင့်လို့မရပါ။ အင်တာနက်ချိတ်ဆက်မှု စစ်ပြီး ထပ်ကြိုးစားပါ။',
+  'Conversion failed. The file may be damaged or too large for this device.': 'ပြောင်းလို့မရပါ။ ဖိုင်ပျက်နေတာ ဒါမှမဟုတ် ဒီစက်အတွက် အရမ်းကြီးနေတာ ဖြစ်နိုင်ပါတယ်။',
+  'Please choose a video file.': 'ဗီဒီယိုဖိုင် ရွေးပေးပါ။',
+  'This file is large. Conversion runs in memory, so a very large file may fail on a phone.': 'ဒီဖိုင်က ကြီးပါတယ်။ ပြောင်းခြင်းကို မှတ်ဉာဏ်ထဲမှာ လုပ်တာမို့ ဖိုင်အရမ်းကြီးရင် ဖုန်းမှာ မအောင်မြင်နိုင်ပါ။'
 };
 function t(s) { return (settings.lang === 'my' && I18N_MY[s]) ? I18N_MY[s] : s; }
 /* Version display: rendered from APP_VERSION through applyLang, so it stays correct when the language changes. */
@@ -2776,6 +2833,195 @@ function browserDownload(url, name) {
   toast(t('Opened in your browser'));
   return true;
 }
+/* MP4 to MP3 converter: the user's own video files only, converted
+   entirely in the browser with ffmpeg.wasm. No URL is accepted and
+   nothing is uploaded anywhere. The ffmpeg script and core load
+   lazily, only when the user starts a conversion, never on app start.
+   Engine choice: ffmpeg.wasm 0.12 with the single-thread core
+   (@ffmpeg/core 0.12.10). The 0.10 and 0.11 cores need SharedArrayBuffer
+   and do not load on a normal page without cross-origin isolation
+   headers, so they cannot run here; the 0.12 single-thread core loads
+   anywhere. The core and wasm URLs must be absolute: 0.11 resolved a
+   relative corePath against a file:// base and could never fetch it. */
+const CV_FFMPEG_URL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js';
+const CV_CORE_URL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js';
+const CV_WASM_URL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm';
+const CV_LARGE_WARN = 500 * 1048576; /* over 500 MB, warn that in-memory conversion may fail on a phone */
+let cvFile = null, cvDuration = null, cvProbed = false, cvFfmpeg = null, cvLoading = false, cvBusy = false;
+let cvOutBlob = null, cvOutName = '', cvOutSize = 0;
+function cvTpl(key, map) {
+  let s = t(key);
+  Object.keys(map).forEach(k => { s = s.split('{' + k + '}').join(map[k]); });
+  return s;
+}
+function cvEstimateBytes() {
+  if (cvFile == null || cvDuration == null || !isFinite(cvDuration)) return null;
+  const kbps = parseInt(($('#cvQuality') || {}).value || '128', 10) || 128;
+  return Math.round(kbps * 1000 / 8 * cvDuration);
+}
+function cvUpdateEstimate() {
+  const el = $('#cvEstimate');
+  if (!el) return;
+  const est = cvEstimateBytes();
+  if (est == null) {
+    el.textContent = !cvFile ? t('Pick a video file to see the estimated MP3 size.')
+      : cvProbed ? t('Could not read the video length. The MP3 size will be shown after conversion.')
+      : t('Reading the video length...');
+    return;
+  }
+  const kbps = parseInt($('#cvQuality').value, 10) || 128;
+  el.textContent = cvTpl('Estimated output size: about {size} at {bitrate} kbps', { size: fmtBytes(est), bitrate: String(kbps) });
+}
+function cvSetStatus(msg, isError) {
+  const el = $('#cvStatus');
+  if (!el) return;
+  el.innerHTML = msg ? '<div class="' + (isError ? 'job-error' : 'note') + '">' + esc(msg) + '</div>' : '';
+}
+function cvSetBusy(busy) {
+  cvBusy = busy;
+  const btn = $('#cvConvertBtn');
+  if (btn) btn.disabled = busy || !cvFile;
+  const pick = $('#cvPickBtn');
+  if (pick) pick.disabled = busy;
+  const q = $('#cvQuality');
+  if (q) q.disabled = busy;
+  const bar = $('#cvProgress');
+  if (bar) bar.classList.toggle('hidden', !busy);
+  const fill = $('#cvProgressFill');
+  if (fill && !busy) fill.style.width = '0%';
+}
+function cvProbeDuration(file) {
+  return new Promise((resolve) => {
+    const v = document.createElement('video');
+    v.preload = 'metadata';
+    let done = false;
+    const finish = (d) => { if (done) return; done = true; try { URL.revokeObjectURL(v.src); } catch (e) {} resolve(d); };
+    const to = setTimeout(() => finish(null), 10000);
+    v.onloadedmetadata = () => { clearTimeout(to); finish(isFinite(v.duration) ? v.duration : null); };
+    v.onerror = () => { clearTimeout(to); finish(null); };
+    try { v.src = URL.createObjectURL(file); } catch (e) { clearTimeout(to); finish(null); }
+  });
+}
+function cvLoadEngine() {
+  if (cvFfmpeg) return Promise.resolve(cvFfmpeg);
+  if (cvLoading) return cvLoading;
+  cvLoading = (async () => {
+    if (!window.FFmpegWASM) {
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = CV_FFMPEG_URL;
+        const to = setTimeout(() => reject(new Error('ffmpeg script timed out')), 20000);
+        s.onload = () => { clearTimeout(to); resolve(); };
+        s.onerror = () => { clearTimeout(to); reject(new Error('ffmpeg script failed to load')); };
+        document.head.appendChild(s);
+      });
+    }
+    if (!window.FFmpegWASM || !window.FFmpegWASM.FFmpeg) throw new Error('ffmpeg unavailable');
+    const ff = new window.FFmpegWASM.FFmpeg();
+    ff.on('progress', ({ progress }) => {
+      const pct = Math.max(0, Math.min(100, Math.round((progress || 0) * 100)));
+      const fill = $('#cvProgressFill');
+      if (fill) fill.style.width = pct + '%';
+      cvSetStatus(cvTpl('Converting... {pct}%', { pct: String(pct) }), false);
+    });
+    await ff.load({ coreURL: CV_CORE_URL, wasmURL: CV_WASM_URL });
+    cvFfmpeg = ff;
+    return ff;
+  })();
+  cvLoading.catch(() => { cvLoading = false; });
+  return cvLoading;
+}
+function cvOutNameFor(name) {
+  const base = String(name || 'video').replace(/\.[^.]*$/, '');
+  return (base || 'video') + '.mp3';
+}
+function cvRenderResult() {
+  const res = $('#cvResult');
+  if (!res) return;
+  if (!cvOutBlob) { res.classList.add('hidden'); res.innerHTML = ''; return; }
+  res.innerHTML = '<div class="job-meta"><span class="job-name">' + esc(cvOutName) + '</span><span>' +
+    esc(cvTpl('Output size: {size}', { size: fmtBytes(cvOutSize) })) + '</span></div>' +
+    '<div class="toolbar-row" style="margin-top:10px;"><button class="btn" type="button" id="cvDownloadBtn">' + esc(t('Download MP3')) + '</button></div>';
+  res.classList.remove('hidden');
+  const dl = $('#cvDownloadBtn');
+  if (dl) dl.addEventListener('click', () => { if (cvOutBlob) downloadBlob(cvOutBlob, cvOutName); });
+}
+async function cvConvert() {
+  if (cvBusy || !cvFile) return;
+  const kbps = String(parseInt($('#cvQuality').value, 10) || 128);
+  cvSetBusy(true);
+  cvSetStatus(t('Loading converter engine...'), false);
+  cvOutBlob = null;
+  cvRenderResult();
+  try {
+    const ff = await cvLoadEngine();
+    cvSetStatus(cvTpl('Converting... {pct}%', { pct: '0' }), false);
+    const bytes = new Uint8Array(await cvFile.arrayBuffer());
+    await ff.writeFile('input.mp4', bytes);
+    await ff.exec(['-i', 'input.mp4', '-vn', '-b:a', kbps + 'k', 'output.mp3']);
+    const data = await ff.readFile('output.mp3');
+    try { await ff.deleteFile('input.mp4'); } catch (e) {}
+    try { await ff.deleteFile('output.mp3'); } catch (e) {}
+    cvOutBlob = new Blob([data], { type: 'audio/mpeg' });
+    cvOutSize = cvOutBlob.size;
+    cvOutName = cvOutNameFor(cvFile.name);
+    cvSetStatus(t('Done. Your MP3 is ready.'), false);
+    cvRenderResult();
+  } catch (e) {
+    const engineFailed = !cvFfmpeg;
+    cvSetStatus(engineFailed ? t('Could not load the converter. Check your connection and try again.') : t('Conversion failed. The file may be damaged or too large for this device.'), true);
+  } finally {
+    cvSetBusy(false);
+  }
+}
+function cvPickFile(file) {
+  const input = $('#cvInput');
+  if (!file) return;
+  const okType = (file.type || '').indexOf('video/') === 0;
+  const okExt = /\.(mp4|m4v|mov|webm|mkv|avi|3gp|ts|m2ts|mts|wmv|mpg|mpeg|flv|ogv)$/i.test(file.name || '');
+  if (!okType && !okExt) {
+    cvSetStatus(t('Please choose a video file.'), true);
+    cvFile = null;
+    cvDuration = null;
+    cvProbed = false;
+    cvOutBlob = null;
+    cvRenderResult();
+    const lbl0 = $('#cvFileLabel');
+    if (lbl0) lbl0.textContent = t('No file chosen');
+    const btn0 = $('#cvConvertBtn');
+    if (btn0) btn0.disabled = true;
+    cvUpdateEstimate();
+    if (input) input.value = '';
+    return;
+  }
+  cvFile = file;
+  cvDuration = null;
+  cvProbed = false;
+  cvOutBlob = null;
+  cvRenderResult();
+  const lbl = $('#cvFileLabel');
+  if (lbl) lbl.textContent = file.name + ' (' + fmtBytes(file.size) + ')';
+  const btn = $('#cvConvertBtn');
+  if (btn) btn.disabled = false;
+  if (file.size > CV_LARGE_WARN) cvSetStatus(t('This file is large. Conversion runs in memory, so a very large file may fail on a phone.'), false);
+  else cvSetStatus('', false);
+  cvUpdateEstimate();
+  cvProbeDuration(file).then(d => { if (cvFile === file) { cvDuration = d; cvProbed = true; cvUpdateEstimate(); } });
+}
+function cvOnLang() {
+  if (cvFile) {
+    const lbl = $('#cvFileLabel');
+    if (lbl) lbl.textContent = cvFile.name + ' (' + fmtBytes(cvFile.size) + ')';
+  }
+  cvUpdateEstimate();
+  cvRenderResult();
+}
+function initConverter() {
+  $('#cvPickBtn').addEventListener('click', () => $('#cvInput').click());
+  $('#cvInput').addEventListener('change', e => { cvPickFile(e.target.files && e.target.files[0]); e.target.value = ''; });
+  $('#cvQuality').addEventListener('change', cvUpdateEstimate);
+  $('#cvConvertBtn').addEventListener('click', cvConvert);
+}
 function initDownloader() {
   if (dlInited) return;
   dlInited = true;
@@ -2845,9 +3091,10 @@ function initDownloader() {
   $('#dlClearSaved').addEventListener('click', () => {
     idbClear('downloads').then(() => { updateDlStorage(); renderHistory(); }).catch(() => {});
   });
+  initConverter();
   renderJobs(); renderHistory(); updateDlTotals(); updateDlStorage();
 }
-  return { init: initDownloader, onLang: () => { renderJobs(); renderHistory(); updateDlTotals(); } };
+  return { init: initDownloader, onLang: () => { renderJobs(); renderHistory(); updateDlTotals(); cvOnLang(); } };
 })(Core);
 Core.register('downloader', Downloader);
 
