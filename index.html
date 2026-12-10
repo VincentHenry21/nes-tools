@@ -489,6 +489,18 @@ html.dark .job-error { color: #fca5a5; background: rgba(220,38,38,0.12); border-
 .drop-zone:hover { border-color: var(--line-strong); }
 .drop-zone.drag { border-color: var(--red); background: var(--red-soft); }
 .drop-zone svg { width: 40px; height: 40px; margin: 0 auto 10px; color: var(--red); }
+/* Persistent skip note under the drop zone. A toast disappears in 3
+   seconds and silence is what made skipped files so confusing, so a
+   skipped pick stays listed here until files are added or it is dismissed. */
+.skip-note { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; padding: 10px 12px; background: var(--red-soft); border: 1px solid var(--red-ring); border-radius: var(--radius-md); color: var(--ink); font-size: 13.5px; line-height: 1.5; }
+.skip-note .sk { flex: 1; min-width: 0; }
+.skip-note .sk div { overflow-wrap: anywhere; }
+.skip-note .sk b { font-weight: 700; }
+.skip-note .sk span { color: var(--muted); }
+.skip-note .icon-btn { flex-shrink: 0; }
+/* Session-only note: same layout as the skip note, but a neutral surface
+   because it is information, not a warning. */
+.skip-note.info { background: var(--surface-2); border-color: var(--line); }
 .player-grid { display: grid; gap: 16px; }
 @media (min-width: 900px) { .player-grid { grid-template-columns: 1fr 320px; align-items: start; } }
 .video-wrap {
@@ -1087,6 +1099,13 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
           <p style="font-size:13px;">or</p>
           <button class="btn small" type="button" id="pickMediaBtn" style="margin-top:8px;">Choose files</button>
           <input type="file" id="mediaInput" accept="video/*,audio/*" multiple class="hidden">
+        </div>
+        <div class="skip-note hidden" id="mediaSkipNote" role="status">
+          <div class="sk" id="mediaSkipText"></div>
+          <button type="button" class="icon-btn sm" id="mediaSkipDismiss" aria-label="Dismiss"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="skip-note info hidden" id="mediaSessionNote" role="status">
+          <div class="sk" id="mediaSessionText"></div>
         </div>
         <div class="toolbar-row" style="justify-content: space-between; margin: 12px 0 4px;">
           <span class="note" id="plCount">0 files</span>
@@ -1690,10 +1709,10 @@ const Core = (() => {
    - App: the startup wiring. Calls each module's init, then Core.
    ================================================================ */
 /* Version rule: bump the version on every deployment. Patch number for fixes, minor number for new features. */
-const APP_VERSION = '1.1.2';
+const APP_VERSION = '1.1.4';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
-const MAINTENANCE = false;
+const MAINTENANCE = true;
 /* Rule for future updates: add a new WHATS_NEW entry and bump APP_VERSION, the dialog appears by itself after the update. */
 const WHATS_NEW = {
   '1.1.0': [
@@ -1718,13 +1737,23 @@ const WHATS_NEW = {
     'Patch Notes page added: the full version history on a timeline, newest first.',
     'Free accent themes in Settings: Red, Blue, Green, Purple, and Orange.',
     'Contact us and Buy a coffee now live together on one Support page instead of repeating on every page.'
+  ],
+  '1.1.3': [
+    'Media Player now accepts more video and audio formats, including .ts, .m2ts, .wmv, .mpg, .flv, and .mxf files.',
+    'Files that are not audio or video now stay listed under the drop zone with the file name and the reason, until you add files or dismiss the note.'
+  ],
+  '1.1.4': [
+    'Large files now play without being saved: files over 1 GB play for this session only, so a big movie opens instead of failing to save on-device.',
+    'Each playlist row now shows the file size next to its length.'
   ]
 };
 /* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
 const PATCH_DATES = {
   '1.1.0': '9 Dec 2026',
   '1.1.1': '9 Dec 2026',
-  '1.1.2': '10 Dec 2026'
+  '1.1.2': '10 Dec 2026',
+  '1.1.3': '10 Dec 2026',
+  '1.1.4': '10 Dec 2026'
 };
 function renderWhatsNew(versions) {
   const body = $('#wnBody');
@@ -2196,6 +2225,9 @@ const I18N_MY = {
   'Every version of NES Tools, newest first.': 'NES Tools ရဲ့ ဗားရှင်းတိုင်း၊ အသစ်ဆုံးက အရင်ဆုံး။',
   'Latest': 'အသစ်ဆုံး',
   'is not an audio or video file': 'အသံ သို့မဟုတ် ဗီဒီယိုဖိုင် မဟုတ်ပါ',
+  'is not a supported audio or video file': 'ပံ့ပိုးထားသော အသံ သို့မဟုတ် ဗီဒီယိုဖိုင် မဟုတ်ပါ',
+  'Large files play for this session only and are not saved on-device.': 'ဖိုင်အကြီးများကို ဤအချိန်တွင်သာ ဖွင့်နိုင်ပြီး စက်ပေါ်တွင် သိမ်းဆည်းထားမည် မဟုတ်ပါ',
+  'Dismiss': 'ပိတ်ပါ',
   'Settings': 'ဆက်တင်',
   'Make NES Tools yours.': 'NES Tools ကို ကိုယ့်အကြိုက်လုပ်ပါ။',
   'App theme': 'အက်ပ်အရောင်',
@@ -2828,6 +2860,7 @@ const Player = ((C) => {
   const { $, ICON_X, currentView, esc, fmtBytes, fmtTime, idbClear, idbDelete, idbGetAll, idbPut, saveSettings, t, toast, uid } = C;
   const settings = C.settings;
 let plItems = [];
+let plSkipped = [];
 let plCurrent = -1;
 let plyr = null;
 let plShuffle = false, plRepeat = 0;
@@ -2878,6 +2911,8 @@ function initPlayer() {
   }
   $('#mediaInput').addEventListener('change', e => { addMediaFiles(e.target.files); e.target.value = ''; });
   $('#pickMediaBtn').addEventListener('click', () => $('#mediaInput').click());
+  const skipBtn = $('#mediaSkipDismiss');
+  if (skipBtn) skipBtn.addEventListener('click', () => { plSkipped = []; renderMediaSkipNote(); });
   const drop = $('#dropZone');
   ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
@@ -2927,32 +2962,78 @@ function initPlayer() {
   });
   restoreMedia();
 }
+/* Large files are never saved to IndexedDB: on iOS Safari a multi-GB
+   put can fail on quota or take extremely long, which is what stopped
+   big movies from opening. A large file plays from its in-memory blob
+   URL for this session only and is gone when the tab closes, which is
+   honest because the blob URL dies with the tab anyway. */
+const LARGE_FILE_BYTES = 1073741824; /* 1 GB */
 function addMediaFiles(files) {
   let added = false;
+  const skipped = [];
   Array.from(files || []).forEach(f => {
     if (!f) return;
     const type = resolveMediaType(f.name, f.type);
-    if (!type) { toast(f.name + ' ' + t('is not an audio or video file')); return; }
-    const item = { id: uid(), name: f.name, type: type, size: f.size, blob: f, url: URL.createObjectURL(f), duration: null, addedAt: Date.now() };
+    if (!type) { skipped.push(f.name); toast(f.name + ' ' + t('is not an audio or video file')); return; }
+    const large = f.size > LARGE_FILE_BYTES;
+    const item = { id: uid(), name: f.name, type: type, size: f.size, blob: f, url: URL.createObjectURL(f), duration: null, addedAt: Date.now(), sessionOnly: large };
     plItems.push(item); added = true;
-    idbPut('media', { id: item.id, name: item.name, type: item.type, size: item.size, addedAt: item.addedAt, blob: f }).catch(() => {});
+    if (!large) idbPut('media', { id: item.id, name: item.name, type: item.type, size: item.size, addedAt: item.addedAt, blob: f }).catch(() => {});
   });
+  if (files && files.length) { plSkipped = skipped; renderMediaSkipNote(); }
   if (added) {
-    renderPlaylist(); updatePlMeta();
-    if (plCurrent < 0) loadPlItem(0);
+    renderPlaylist(); updatePlMeta(); renderSessionOnlyNote();
+    if (plCurrent < 0) loadPlItem(0, plItems[0] && plItems[0].sessionOnly ? { autoplay: false } : undefined);
     readMediaDurations();
   }
+}
+/* Persistent skip note under the drop zone. One line per skipped file
+   with the file name and the reason. It stays visible until the next
+   pick adds files (a pick with no skips clears it) or the user
+   dismisses it. The 3-second toast stays as well. */
+function renderMediaSkipNote() {
+  const note = $('#mediaSkipNote');
+  if (!note) return;
+  const text = $('#mediaSkipText');
+  const btn = $('#mediaSkipDismiss');
+  if (btn) btn.setAttribute('aria-label', t('Dismiss'));
+  if (!plSkipped.length) { note.classList.add('hidden'); if (text) text.innerHTML = ''; return; }
+  note.classList.remove('hidden');
+  if (text) text.innerHTML = plSkipped.map(n =>
+    '<div><b>' + esc(n) + '</b> <span>' + esc(t('is not a supported audio or video file')) + '</span></div>'
+  ).join('');
+}
+/* Session-only note under the drop zone. Shown while any playlist item
+   is a large file that plays for this session only and was not saved
+   on-device. It hides itself when the last such file is removed. */
+function renderSessionOnlyNote() {
+  const note = $('#mediaSessionNote');
+  if (!note) return;
+  const has = plItems.some(x => x.sessionOnly);
+  note.classList.toggle('hidden', !has);
+  const text = $('#mediaSessionText');
+  if (text) text.textContent = has ? t('Large files play for this session only and are not saved on-device.') : '';
 }
 /* Media type by file extension. iOS Safari often hands a Files app
    pick an empty MIME type, so the extension is the fallback that keeps
    the file playable. One map, used both when a file is added and when
-   a saved item is loaded, so the rule lives in one place. */
+   a saved item is loaded, so the rule lives in one place. Wider
+   containers are listed too: Safari cannot play some of them, but the
+   file still appears in the playlist and the player says so honestly
+   instead of dropping it silently. */
 const MEDIA_EXT_MIME = {
   mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav',
   oga: 'audio/ogg', ogg: 'audio/ogg', flac: 'audio/flac', opus: 'audio/opus',
   aif: 'audio/aiff', aiff: 'audio/aiff', wma: 'audio/x-ms-wma', mka: 'audio/x-matroska',
+  m4b: 'audio/mp4',
   mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm',
-  mkv: 'video/x-matroska', ogv: 'video/ogg', avi: 'video/x-msvideo', '3gp': 'video/3gpp'
+  mkv: 'video/x-matroska', ogv: 'video/ogg', avi: 'video/x-msvideo', '3gp': 'video/3gpp',
+  ts: 'video/mp2t', m2ts: 'video/mp2t', mts: 'video/mp2t', m2t: 'video/mp2t',
+  vob: 'video/mpeg', wmv: 'video/x-ms-wmv', asf: 'video/x-ms-asf',
+  mpg: 'video/mpeg', mpeg: 'video/mpeg', mpe: 'video/mpeg',
+  flv: 'video/x-flv', f4v: 'video/mp4', rm: 'application/vnd.rn-realmedia',
+  rmvb: 'application/vnd.rn-realmedia', divx: 'video/divx', '3g2': 'video/3gpp2',
+  mxf: 'application/mxf'
 };
 function extMime(name) {
   const ext = (String(name || '').split('.').pop() || '').toLowerCase();
@@ -2970,11 +3051,15 @@ function resolveMediaType(name, type) {
 function mimeFor(item) {
   return resolveMediaType(item.name, item.type);
 }
-function loadPlItem(i) {
+/* Load a playlist item into the player. opts.autoplay === false sets the
+   source up and leaves it paused, used when a large file is added so the
+   user taps play when ready. Every other call site plays as before. */
+function loadPlItem(i, opts) {
   if (!plItems[i]) return;
   plCurrent = i;
   const item = plItems[i];
   const video = plVideoEl();
+  const autoplay = !(opts && opts.autoplay === false);
   const isAudio = mimeFor(item).startsWith('audio/');
   $('#audioArt').classList.toggle('hidden', !isAudio);
   $('#audioTitle').textContent = item.name;
@@ -2991,11 +3076,11 @@ function loadPlItem(i) {
     try {
       plyr.source = { type: isAudio ? 'audio' : 'video', sources: [{ src: item.url, type: mimeFor(item) }] };
       if (settings.playerSpeed) plyr.speed = settings.playerSpeed;
-      plyr.play().catch(e => { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') toast(t('Could not play this file.')); });
-    } catch (e) { video.src = item.url; video.play().catch(() => { toast(t('Could not play this file.')); }); }
+      if (autoplay) plyr.play().catch(e => { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') toast(t('Could not play this file.')); });
+    } catch (e) { video.src = item.url; if (autoplay) video.play().catch(() => { toast(t('Could not play this file.')); }); }
   } else {
     video.src = item.url;
-    video.play().catch(() => { toast(t('Could not play this file.')); });
+    if (autoplay) video.play().catch(() => { toast(t('Could not play this file.')); });
   }
   renderPlaylist();
 }
@@ -3054,18 +3139,19 @@ function removeMediaItem(id) {
     if (wrap) wrap.classList.remove('audio-mode');
     if (plItems.length) loadPlItem(Math.min(idx, plItems.length - 1));
   } else if (idx < plCurrent) plCurrent -= 1;
-  renderPlaylist(); updatePlMeta();
+  renderPlaylist(); updatePlMeta(); renderSessionOnlyNote();
 }
 function clearMedia() {
   plItems.forEach(x => URL.revokeObjectURL(x.url));
   plItems = []; plCurrent = -1;
+  plSkipped = []; renderMediaSkipNote();
   idbClear('media').catch(() => {});
   if (plyr) { try { plyr.stop(); } catch (e) {} } else { const v = plVideoEl(); v.pause(); v.removeAttribute('src'); v.load(); }
   $('#playerIdle').classList.remove('hidden');
   $('#audioArt').classList.add('hidden');
   const wrap = $('#videoWrap');
   if (wrap) wrap.classList.remove('audio-mode');
-  renderPlaylist(); updatePlMeta();
+  renderPlaylist(); updatePlMeta(); renderSessionOnlyNote();
 }
 function renderPlaylist() {
   const wrap = $('#playlist');
@@ -3074,7 +3160,7 @@ function renderPlaylist() {
     '<li class="row' + (i === plCurrent ? ' active' : '') + '" data-plplay="' + i + '">' +
     (i === plCurrent ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' : '') +
     '<span class="nm">' + esc(item.name) + '</span>' +
-    '<span class="du">' + esc(item.duration != null ? fmtTime(item.duration) : '') + '</span>' +
+    '<span class="du">' + esc(fmtBytes(item.size)) + (item.duration != null ? ' · ' + esc(fmtTime(item.duration)) : '') + '</span>' +
     '<button type="button" class="icon-btn sm" data-plremove="' + item.id + '" aria-label="' + esc(t('Remove')) + ' ' + esc(item.name) + '">' + ICON_X + '</button>' +
     '</li>'
   ).join('');
@@ -3119,11 +3205,11 @@ function restoreMedia() {
       if (!rec.blob) return;
       plItems.push({ id: rec.id, name: rec.name, type: rec.type, size: rec.size, blob: rec.blob, url: URL.createObjectURL(rec.blob), duration: null, addedAt: rec.addedAt || Date.now() });
     });
-    renderPlaylist(); updatePlMeta();
+    renderPlaylist(); updatePlMeta(); renderSessionOnlyNote();
     readMediaDurations();
   }).catch(() => {});
 }
-  return { init: initPlayer, onLang: () => { renderPlaylist(); updatePlMeta(); } };
+  return { init: initPlayer, onLang: () => { renderPlaylist(); updatePlMeta(); renderMediaSkipNote(); renderSessionOnlyNote(); } };
 })(Core);
 Core.register('player', Player);
 
